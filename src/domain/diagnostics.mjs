@@ -54,6 +54,24 @@ export function buildDiagnostics({ snapshot, evaluation, commitId }) {
     else if (L.result === 'not_entailed') push({ target: id, code: 'LOGIC_NOT_ENTAILED', state: 'red', evaluator: nat, message: `conclusion does not follow under ${nat}`, explanation: { detected: `${L.expression} is unknown from ${L.checked.join(', ')}`, why: 'Open world: the premises neither derive the conclusion nor its negation. This is a formal gap, not a claim that the conclusion is false.', checked: L.checked, missingCondition: L.missingCondition, options: ['Add premise', 'Show proof attempt', 'Challenge flag', 'Change evaluator'] } });
     else push({ target: id, code: 'LOGIC_OUTSIDE_COVERAGE', state: 'yellow', evaluator: nat, message: 'outside evaluator coverage', explanation: { detected: (L.missing ?? []).map((m) => `${m.claim}: ${m.reason}`).join('; '), why: 'The native evaluator only checks arguments whose premises and conclusion all have a valid, fully grounded Logic IR expression.', checked: L.checked, options: ['Formalise the claims', 'Ground the terms', 'Leave informal'] } });
   }
+  // Categorical syllogisms: the form of the argument, read from its sentences.
+  for (const [id, S] of Object.entries(evaluation.syllogisms ?? {})) {
+    const syl = `${S.evaluator}@${S.evaluatorVersion}`;
+    const checked = [...S.premises, S.conclusion];
+    if (!S.applicable) {
+      push({ target: id, code: 'SYLLOGISM_FOUR_TERMS', state: 'yellow', evaluator: syl, message: `four terms where a syllogism has three: ${S.unshared.map((t) => `"${t}"`).join(' and ')} each appear only once`, explanation: { detected: `terms: ${S.terms.map((t) => `"${t}"`).join(', ')}`, why: 'A categorical syllogism links two terms through one shared middle term. With four terms nothing connects the premises to the conclusion. If two of these are meant as the same term, word them the same.', checked, options: ['Word the shared term the same way', 'Add the premise that connects the terms', 'Leave informal'] } });
+      continue;
+    }
+    const label = `${S.form}${S.name ? ` ${S.name}` : ''}`;
+    const shape = `major "${S.terms.major}", minor "${S.terms.minor}", middle "${S.terms.middle}"`;
+    const sound = S.soundness ? `${S.soundness.status}: ${S.soundness.reason}` : null;
+    if (S.validity === 'valid') push({ target: id, code: 'SYLLOGISM_VALID', state: 'green', evaluator: syl, message: `valid syllogism ${label}; ${S.soundness.status === 'sound' ? 'sound in this case' : `soundness ${S.soundness.status}`}`, explanation: { detected: `${label} (${shape})`, why: 'The form passes every rule of distribution and quality, so the conclusion follows whenever the premises hold. Validity is about form only.', checked, soundness: sound, options: ['Challenge a premise'] } });
+    else if (S.validity === 'conditionally_valid') push({ target: id, code: 'SYLLOGISM_CONDITIONAL', state: 'yellow', evaluator: syl, message: `syllogism ${label} is valid only if the term "${S.existentialImport.term}" has members`, explanation: { detected: `${label} (${shape})`, why: S.fallacies[0].message, checked, soundness: sound, options: [`Add a premise that the term "${S.existentialImport.term}" has members`, 'Weaken to a universal conclusion'] } });
+    else {
+      const deductive = S.scheme === 'deductive';
+      push({ target: id, code: 'SYLLOGISM_INVALID', state: deductive ? 'red' : 'yellow', evaluator: syl, message: `invalid syllogism ${S.form}: ${S.fallacies.map((f) => f.name.toLowerCase()).join('; ')}${deductive ? '' : ` (declared ${S.scheme}, so this is a note: the form does not guarantee the conclusion)`}`, explanation: { detected: `${S.form} (${shape}): ${S.fallacies.map((f) => `${f.name}: ${f.message}`).join(' ')}`, why: 'The form breaks a rule every valid categorical syllogism obeys, so the premises can all be true while the conclusion is false. This is about form, not about whether the conclusion happens to be true.', checked, fallacies: S.fallacies, soundness: sound, options: ['Add or restate a premise', 'Weaken the conclusion', deductive ? 'Change the scheme if the argument is not meant to be deductive' : 'Leave as non-deductive'] } });
+    }
+  }
   // Grounding per claim
   for (const [id, g] of Object.entries(evaluation.grounding ?? {})) {
     if (g.state === 'none') continue;

@@ -10,6 +10,7 @@
  *   truth verify    <fixture-dir>
  *   truth compile   <case.json> [--out patch.json] [--message TEXT]
  *   truth fallacies [--verbose]
+ *   truth syllogism "<premise>" "<premise>" "<conclusion>" [--json]   exit 0 valid, 1 invalid, 2 not a syllogism
  *   truth ksg-push  <fixture-dir> [--live] [--expect-release vX.Y.Z]
  *   truth compare   <fixture-dir> <ref> <ref>        ref = branch | branch@n | commit id
  *   truth logic     <fixture-dir> [claim id] [--ref R] [--datalog] [--json]
@@ -28,6 +29,7 @@ import { toProlog, toDatalog } from './logic/text.mjs';
 import { claimExpression } from './logic/kb.mjs';
 import { buildBundle } from './services/bundle.mjs';
 import { compose } from './services/compose.mjs';
+import { analyzeSyllogism, describeSyllogism } from './logic/syllogism.mjs';
 import { assertValidPatch, snapshotProblems } from './domain/validate.mjs';
 import { applyPatch, emptySnapshot } from './domain/truth-patch.mjs';
 import { createFakeKsgClient, createKsgAdapter, createKsgClientFromEnv } from './adapters/ksg.mjs';
@@ -98,6 +100,11 @@ const commands = {
     for (const id of Object.keys(r.labels)) {
       const a = snap.units[id];
       console.log(`  ${LABEL_WORD[r.labels[id]].padEnd(9)} ${id.padEnd(14)} [${(a.positionRef ?? '-').replace('position:', '')}] ${a.title}  — ${r.derivation[id].reason}`);
+    }
+    const syl = Object.entries(r.syllogisms ?? {});
+    if (syl.length) {
+      console.log('\nsyllogisms:');
+      for (const [id, S] of syl) console.log(`  ${id.padEnd(14)} ${describeSyllogism(S)}${S.soundness ? `  — ${S.soundness.status}` : ''}`);
     }
     console.log('\nfindings:');
     for (const f of r.findings) {
@@ -234,6 +241,17 @@ const commands = {
   async fallacies({ flags }) {
     for (const d of Object.values(FALLACIES)) { console.log(`${d.name.padEnd(26)} ${d.category.padEnd(12)} ${d.definition}`); if (flags.verbose) console.log(`${''.padEnd(26)} test: ${d.test}`); }
     return 0;
+  },
+
+  async syllogism({ positional, flags }) {
+    if (positional.length !== 3) throw new Error('syllogism needs three sentences: two premises and a conclusion');
+    const a = analyzeSyllogism({ premises: positional.slice(0, 2), conclusion: positional[2] });
+    if (flags.json) { console.log(JSON.stringify(a, null, 2)); return a.applicable ? (a.validity === 'invalid' ? 1 : 0) : 2; }
+    console.log(describeSyllogism(a));
+    if (!a.applicable) { if (a.unparsed?.length) console.log(`  could not read: ${a.unparsed.map((t) => JSON.stringify(t)).join(', ')}`); return 2; }
+    console.log(`  major "${a.terms.major}" · minor "${a.terms.minor}" · middle "${a.terms.middle}"`);
+    for (const f of a.fallacies) console.log(`  ${f.name}: ${f.message}`);
+    return a.validity === 'invalid' ? 1 : 0;
   },
 
   async 'ksg-push'({ positional, flags }) {

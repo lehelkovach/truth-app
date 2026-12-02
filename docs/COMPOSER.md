@@ -41,8 +41,10 @@ One statement per line. Indented lines are properties of the statement above.
 | red `INVALID` | The compiled patch fails the schema or a reference does not resolve (an undefined claim id, an unknown predicate in `logic:`). |
 | red `LOGIC_NOT_ENTAILED` | The native evaluator could not derive the conclusion from the premises; the tip names the missing condition. |
 | red `LOGIC_CONTRADICTED`, `W001`, `CIRCULAR`, `ARG_REJECTED` | Contradiction, equivocation, circular support, defeated argument. |
+| red `SYLLOGISM_INVALID` | Two premises and a conclusion written as categorical sentences (`All / No / Some … are …`, `Some … are not …`, `Socrates is a man`) form an invalid syllogism; the message names the mood, figure and the rule broken (undistributed middle, illicit major or minor, exclusive premises, affirmative from a negative, negative from affirmatives). Yellow when the argument is not declared deductive. No `logic:` line is needed. |
+| yellow `SYLLOGISM_CONDITIONAL`, `SYLLOGISM_FOUR_TERMS` | Valid only if a named term has members; or four terms where a syllogism has three. |
 | yellow `GROUNDING_*`, `MODAL_OVERREACH`, `UNSOURCED_PREMISE`, `LOGIC_OUTSIDE_COVERAGE`, `STANDOFF` | Review: something is ambiguous, unsupported, or beyond the evaluator's coverage. |
-| green `LOGIC_ENTAILED`, `ARG_ACCEPTED`, `GROUNDING_RESOLVED`, `EVIDENCE_PRESENT` | Verified under the named evaluator. |
+| green `SYLLOGISM_VALID`, `LOGIC_ENTAILED`, `ARG_ACCEPTED`, `GROUNDING_RESOLVED`, `EVIDENCE_PRESENT` | Verified under the named evaluator. |
 
 Clicking a mark opens the full explanation in the inspector: what was
 detected, why it matters, what was checked, the proof or missing condition,

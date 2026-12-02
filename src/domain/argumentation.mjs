@@ -21,9 +21,10 @@ import { equivocations, groundingReport } from './grounding.mjs';
 import { buildDiagnostics, dimensions } from './diagnostics.mjs';
 import { entails, evaluateClaim } from '../logic/evaluate.mjs';
 import { buildKb, saturate } from '../logic/kb-saturate.mjs';
+import { analyzeSyllogism, soundnessOf } from '../logic/syllogism.mjs';
 
 export const EVALUATOR_ID = 'truth.native';
-export const EVALUATOR_VERSION = '0.2.0';
+export const EVALUATOR_VERSION = '0.3.0';
 
 export const MODALITIES = ['speculative', 'possible', 'plausible', 'probable', 'certain'];
 const ATTACK_OPERATORS = ['attacks', 'rebut', 'undercut', 'undermine'];
@@ -236,6 +237,23 @@ export function evaluateSnapshot(snapshot, options = {}) {
   const kb = buildKb(snapshot);
   const saturated = saturate(kb);
   for (const c of unitsOfKind(snapshot, 'claim')) logic.claims[c.id] = evaluateClaim(snapshot, c.id, { kb, saturated });
+  // Categorical syllogisms, read from the claims' own sentences. Only a real
+  // three-term syllogism, or the four-term near miss, is recorded.
+  const syllogisms = {};
+  for (const a of args) {
+    if (a.premiseRefs.length !== 2) continue;
+    const texts = [...a.premiseRefs, a.conclusionRef].map((id) => snapshot.units[id]?.text);
+    if (texts.some((t) => typeof t !== 'string')) continue;
+    const analysis = analyzeSyllogism({ premises: texts.slice(0, 2), conclusion: texts[2] });
+    if (!analysis.applicable && analysis.reason !== 'four_terms') continue;
+    const standing = {};
+    for (const p of a.premiseRefs) {
+      const underminers = edges.filter((e) => e.to === a.id && e.operator === 'undermine' && e.targetRef === p).map((e) => result.labels[e.from]);
+      const own = result.claims[p] ?? (independent.has(p) ? 'established' : 'open');
+      standing[p] = own === 'defeated' || underminers.includes('accepted') ? 'defeated' : own === 'open' || underminers.includes('undecided') ? 'open' : 'established';
+    }
+    syllogisms[a.id] = { argument: a.id, scheme: a.scheme, premises: a.premiseRefs, conclusion: a.conclusionRef, ...analysis, ...(analysis.applicable ? { premiseStanding: standing, soundness: soundnessOf(analysis, standing) } : {}) };
+  }
   const issue = unitsOfKind(snapshot, 'issue')[0] ?? null;
   const thesis = issue?.thesisRef ? { claim: issue.thesisRef, status: result.claims[issue.thesisRef] ?? (independent.has(issue.thesisRef) ? 'established' : 'open'), supporting: verdicts[issue.thesisRef]?.supporting ?? [] } : null;
   const evaluation = {
@@ -252,7 +270,8 @@ export function evaluateSnapshot(snapshot, options = {}) {
     thesis,
     findings,
     grounding,
-    logic
+    logic,
+    syllogisms
   };
   evaluation.diagnostics = buildDiagnostics({ snapshot, evaluation, commitId: options.commitId ?? null });
   evaluation.dimensions = dimensions({ snapshot, evaluation });

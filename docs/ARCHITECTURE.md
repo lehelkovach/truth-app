@@ -102,6 +102,7 @@ analyst's belief and not a probability.
 | `kb.mjs` | Claim → expression (`logicIr`, else `proposition` roles → one predicate), grounding state from `terms`, KB of facts and rules with claim provenance. |
 | `evaluate.mjs` | Bounded forward chaining (UMP, MP, conjunction), Kleene three-valued evaluation with quantifiers over the snapshot's entities, `entails(argument)` → entailed / contradicted / not_entailed / outside_coverage with a proof trace and a missing-condition hint. |
 | `infer.mjs` | Byte-faithful mirror of KSG `infer.js`: `inferArgument` (universal modus ponens, modus ponens, hypothetical syllogism, reiteration) → valid / invalid / unresolved. Parity-tested; the fake KSG client decides through it. |
+| `syllogism.mjs` | Categorical syllogisms from plain sentences: `parseCategorical` (A/E/I/O and singular statements), `analyzeSyllogism` (terms, mood, figure, validity by the rules of distribution, the fallacy named, existential import), `soundnessOf` (validity plus the standing of the premises in the case). Pure; tested against the traditional tables over all 256 forms. Does not guess `All S are not P`, verbs other than is/are, or synonyms. |
 | `formalize.mjs` | Shapes a claim for KSG's `Proposition` / `Claim` prototypes (the property names KSG's matcher reads) and remaps local `concept:` refs in `logicIr` / `terms` to KSG object uuids. |
 
 Results carry `evaluator: logic.native@0.1.0`, the claims checked, the proof

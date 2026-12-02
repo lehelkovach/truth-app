@@ -83,6 +83,7 @@ UI shows them side by side rather than folding them into one score:
 |---|---|---|
 | Argument state | stands / defeated / contested | grounded argumentation over declared attacks |
 | Logical result | entailed / not entailed / contradicted / outside coverage | native evaluator over KnowShowGo Logic IR, with a proof or a missing condition |
+| Syllogistic form | valid / valid only with existential import / invalid, with mood, figure and the rule broken; soundness kept apart | categorical syllogism evaluator, read from the plain sentences (no hand-written logic) |
 | Grounding | resolved / ambiguous / unresolved | exact label or alias match to concepts; ambiguity stops |
 | Evidence | present / missing / retracted | source presence, not source quality |
 | Lifecycle, parser | proposed / accepted / retracted; human / imported / AI-proposed | the unit's own status and provenance |
@@ -100,7 +101,7 @@ missing premise, and `truth compare fixtures/hermione main repair` prints:
 + claim:C7 (claim)
 ~ argument:A2 (argument) premiseRefs, warrant [inference]
 EVALUATION argument:A2 [logical logic.native]: not_entailed → entailed
-DIAGNOSTICS red 1→0 · yellow 2→3 · green 9→11
+DIAGNOSTICS red 1→0 · yellow 2→3 · green 10→12
 ```
 
 In the AI-risk case, "intelligence" is grounded to two senses (task
@@ -175,6 +176,7 @@ Full details: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md),
 | `truth verify <fixture>` | Replay and re-hash every commit. |
 | `truth compile <case.json> --out patch.json` | Compact case → TruthPatch. |
 | `truth fallacies [-v]` | Catalogue with tests. |
+| `truth syllogism "<premise>" "<premise>" "<conclusion>"` | Check three sentences: mood, figure, validity, the named fallacy. Exit 0 valid, 1 invalid, 2 not a syllogism. |
 | `truth ksg-push <fixture> [--live] [--expect-release vX]` | Mirror into KnowShowGo. |
 | `truth compare <fixture> <ref> <ref>` | Semantic diff plus evaluation diff between branches or commits (`main`, `repair@1`, commit id). |
 | `truth logic <fixture> [claim]` | Logic IR rendering and Prolog projection per claim. |
@@ -189,8 +191,8 @@ Full details: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md),
 
 Done in this release: schemas, hashing, patch/revision/commit/diff, grounded
 evaluator, KSG Logic IR mirror with parity tests, native logic evaluator,
-concept grounding and equivocation, explained diagnostics, fixture branches
-and compare, KSG adapter with contract check, three fixtures, CLI,
+concept grounding and equivocation, categorical syllogisms (mood, figure, named formal fallacies, soundness), explained diagnostics, fixture branches
+and compare, KSG adapter with contract check, four fixtures, CLI,
 HTML/Markdown reports, static UI, CI on Node 18/20/22.
 
 Not yet: proposal-review flow, AI translator, debate ingestion,

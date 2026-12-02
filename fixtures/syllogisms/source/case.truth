@@ -1,0 +1,57 @@
+# Categorical syllogisms in plain sentences. No logic: lines are needed; the
+# evaluator reads the form from the sentences and names it.
+issue: Which of these arguments are valid, and which rule does each invalid one break?
+title: Which of these follow? (categorical syllogism fixture)
+thesis: C3
+party author: Author
+
+C1 [certain, definition]: All men are mortal.
+C2 [certain, assumption]: Socrates is a man.
+C3 [certain, derived]: Socrates is mortal.
+
+C4 [certain, definition]: All dogs are mammals.
+C5 [certain, definition]: All cats are mammals.
+C6 [certain, derived]: All cats are dogs.
+
+C7 [certain, definition]: No cats are dogs.
+C8 [certain, derived]: No cats are mammals.
+
+C9 [certain, definition]: All mammals are animals.
+C10 [certain, derived]: All animals are cats.
+C11 [certain, derived]: Some cats are animals.
+
+C12 [certain, definition]: No fish are mammals.
+C13 [certain, assumption]: Some dogs are not fish.
+C14 [certain, derived]: Some dogs are not mammals.
+C15 [certain, definition]: All trout are fish.
+C16 [certain, derived]: All trout are mammals.
+C17 [certain, derived]: Some mammals are not trout.
+C18 [probable, derived]: Socrates is wise.
+
+A1 [deductive]: C1, C2 => C3
+  title: Barbara
+  warrant: Every man is mortal and Socrates is one.
+A2 [deductive]: C4, C5 => C6
+  title: Undistributed middle
+  warrant: Dogs and cats are both mammals.
+A3 [deductive]: C4, C7 => C8
+  title: Illicit major
+  warrant: Dogs are mammals and cats are not dogs.
+A4 [deductive]: C5, C9 => C10
+  title: Illicit minor
+  warrant: Cats are mammals and mammals are animals.
+A5 [deductive]: C9, C5 => C11
+  title: Valid only if there are cats
+  warrant: Cats are mammals and mammals are animals.
+A6 [deductive]: C12, C13 => C14
+  title: Exclusive premises
+  warrant: Fish are not mammals and some dogs are not fish.
+A7 [deductive]: C12, C15 => C16
+  title: Affirmative conclusion from a negative premise
+  warrant: Trout are fish and fish are not mammals.
+A8 [deductive]: C15, C1 => C17
+  title: Not a syllogism
+  warrant: Trout are fish and men are mortal.
+A9 [deductive]: C1, C2 => C18
+  title: Four terms
+  warrant: Socrates is a mortal man.

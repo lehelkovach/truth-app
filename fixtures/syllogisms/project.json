@@ -1,0 +1,8 @@
+{
+  "id": "repo:syllogisms",
+  "title": "Which of these follow? (categorical syllogism fixture)",
+  "question": "Is each argument a valid categorical syllogism, and if not, which rule does it break?",
+  "description": "Plain-sentence arguments with no hand-written logic. The syllogism evaluator reads the three sentences, names the mood and figure, and decides validity by the rules of distribution: one valid form (Barbara), one of each named formal fallacy, one form that is valid only if its minor term has members, and one four-term near miss.",
+  "authorRef": "actor:demo-user",
+  "createdAt": "2026-12-02T00:00:00Z"
+}
