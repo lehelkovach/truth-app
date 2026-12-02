@@ -183,6 +183,7 @@ Full details: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md),
 | `truth compare <fixture> <ref> <ref>` | Semantic diff plus evaluation diff between branches or commits (`main`, `repair@1`, commit id). |
 | `truth logic <fixture> [claim]` | Logic IR rendering and Prolog projection per claim. |
 | `truth concept <fixture> [concept]` | Where a concept is used, which arguments a regrounding touches, competing senses. |
+| `truth map <fixture> [node id]` | The argument map: thesis, the assumptions it rests on, the problem steps; with a node id, what a click shows (premises, form, verdict, counterexample, terms) and the trace back to what a claim rests on. `--json` for the map itself. |
 | `truth bundle <fixture> --out F` | Precomputed bundle for the UI. |
 | `truth compose <file.truth> [--show] [--out patch.json]` | Compile, validate and evaluate a composer file; diagnostics with line numbers. |
 | `truth demo <fixture>` | All of the above in order. |

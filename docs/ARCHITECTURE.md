@@ -115,6 +115,7 @@ steps and the domain used, so every green or red can be re-derived.
 |---|---|
 | `grounding.mjs` | `resolveTerm` (exact/alias, stop on ambiguity), `groundingReport`, `equivocations` (W001 within an argument, W002 across an attack), `conceptUsage` (where used, which arguments a regrounding touches, competing senses). |
 | `diagnostics.mjs` | `buildDiagnostics`: every argument label, native logic result, grounding state, structural finding and evidence check becomes `{ state: green|yellow|red, code, target, evaluator, scope, message, explanation: { detected, why, checked, options, proof?, missingCondition? } }`. `dimensions`: lifecycle / logical / argument / evidence / grounding / parser per unit. |
+| `services/argument-map.mjs` | `buildArgumentMap({ snapshot, evaluation, ksgIds })`: the plain-JSON map a viewer draws. Nodes are claims, inferences and terms, each with `ids: { local, ksg }`; edges carry the roles `premise`, `concludes`, `attacks`, `supports`, `uses` (KnowShowGo's logic-substrate vocabulary). Verdicts are copied from the named evaluators, never computed here. `drill(map, id)` is what a click shows; `trace(map, claimId)` walks back to what a claim rests on. Carried in every bundle commit and composer result. |
 
 ## UI (public/)
 

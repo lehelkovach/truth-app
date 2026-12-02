@@ -228,6 +228,7 @@ export function compose(text, { evaluate = true } = {}) {
   for (const d of r.diagnostics) out.diagnostics.push({ ...d, line: lineFor(spans, d.target, d.message) ?? undefined });
   out.evaluation = { labels: r.labels, claims: r.claims, thesis: r.thesis, logic: r.logic, syllogisms: r.syllogisms, forms: r.forms, grounding: r.grounding, dimensions: r.dimensions, derivation: r.derivation, edges: r.edges, findings: r.findings, evaluator: evaluation.evaluator, evaluatorVersion: evaluation.evaluatorVersion };
   out.snapshot = { units: snapshot.units, relations: snapshot.relations };
+  out.map = buildArgumentMap({ snapshot, evaluation: r });
   out.summary = { units: Object.keys(snapshot.units).length, relations: Object.keys(snapshot.relations).length, accepted: r.accepted.length, rejected: r.rejected.length, undecided: r.undecided.length, red: r.diagnostics.filter((d) => d.state === 'red').length, yellow: r.diagnostics.filter((d) => d.state === 'yellow').length, green: r.diagnostics.filter((d) => d.state === 'green').length, thesis: r.thesis?.status ?? null };
   out.ok = true;
   const order = { red: 0, yellow: 1, green: 2 };
@@ -236,3 +237,4 @@ export function compose(text, { evaluate = true } = {}) {
 }
 
 import * as storeCommit from '../domain/commit.mjs';
+import { buildArgumentMap } from './argument-map.mjs';

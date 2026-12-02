@@ -15,6 +15,7 @@
  *   truth compare   <fixture-dir> <ref> <ref>        ref = branch | branch@n | commit id
  *   truth logic     <fixture-dir> [claim id] [--ref R] [--datalog] [--json]
  *   truth concept   <fixture-dir> [concept id] [--ref R]
+ *   truth map       <fixture-dir> [node id] [--ref R] [--json]   the argument map; with a claim id, its trace back to what it rests on
  *   truth compose   <file.truth> [--json] [--out patch.json] [--all] [--show]
  *   truth bundle    <fixture-dir> --out public/data/<name>.json
  *   truth demo      <fixture-dir>
@@ -29,6 +30,7 @@ import { toProlog, toDatalog } from './logic/text.mjs';
 import { claimExpression } from './logic/kb.mjs';
 import { buildBundle } from './services/bundle.mjs';
 import { compose } from './services/compose.mjs';
+import { buildArgumentMap, drill, trace } from './services/argument-map.mjs';
 import { analyzeSyllogism, describeSyllogism } from './logic/syllogism.mjs';
 import { assertValidPatch, snapshotProblems } from './domain/validate.mjs';
 import { applyPatch, emptySnapshot } from './domain/truth-patch.mjs';
@@ -245,6 +247,38 @@ const commands = {
 
   async fallacies({ flags }) {
     for (const d of Object.values(FALLACIES)) { console.log(`${d.name.padEnd(26)} ${d.category.padEnd(12)} ${d.definition}`); if (flags.verbose) console.log(`${''.padEnd(26)} test: ${d.test}`); }
+    return 0;
+  },
+
+  async map({ positional, flags }) {
+    const [dir, nodeId] = positional;
+    const { store } = await withFixture(dir);
+    const commitId = store.resolveRef(flags.ref ?? 'main');
+    const map = buildArgumentMap({ snapshot: store.getSnapshot(commitId), evaluation: store.evaluate(commitId).result });
+    if (flags.json) { console.log(JSON.stringify(nodeId ? { drill: drill(map, nodeId), trace: trace(map, nodeId) } : map, null, 2)); return 0; }
+    const line = (n) => (n.kind === 'claim' ? `${n.id}  [${n.basis}, ${n.standing}]  ${n.label}` : n.kind === 'inference' ? `${n.id}  [${n.reasoning}${n.verdict ? `, ${n.verdict}` : ''}, ${n.label}]  ${n.form ?? n.title}${n.fallacies.length ? `  — ${n.fallacies.map((f) => f.name).join('; ')}` : ''}` : `${n.id}  [${n.termKind ?? 'term'}]  ${n.label}${n.definition ? `: ${n.definition}` : ''}`);
+    if (!nodeId) {
+      const s = map.summary;
+      console.log(`${s.counts.claims} claims, ${s.counts.inferences} inferences, ${s.counts.terms} terms, ${s.counts.attacks} attacks`);
+      if (s.thesis) console.log(`thesis ${s.thesis}: ${s.thesisStanding}`);
+      if (s.assumptions.length) { console.log('assumptions the thesis rests on:'); for (const a of s.assumptions) console.log(`  ${a.id}  ${a.label}`); }
+      if (s.problems.length) { console.log('problem steps:'); for (const p of s.problems) console.log(`  ${p.id}  ${p.title}  [${p.label}${p.verdict ? `, ${p.verdict}` : ''}]${p.fallacies.length ? `  — ${p.fallacies.join('; ')}` : ''}`); }
+      return 0;
+    }
+    const d = drill(map, nodeId);
+    if (!d) { console.log(`${nodeId}: not in the map`); return 1; }
+    console.log(line(d.node));
+    if (d.node.kind === 'claim') {
+      for (const i of d.supportedBy) { console.log(`  from ${line(i)}`); for (const p of i.premises) console.log(`    ${line(p)}`); }
+      for (const t of d.terms) console.log(`  term ${line(t)}`);
+      const t = trace(map, nodeId);
+      if (t.restsOn.length) { console.log('  rests on:'); for (const c of t.restsOn) console.log(`    ${line(c)}`); }
+    } else if (d.node.kind === 'inference') {
+      for (const p of d.premises) console.log(`  premise ${line(p)}`);
+      if (d.conclusion) console.log(`  so ${line(d.conclusion)}`);
+      if (d.node.counterexample) console.log(`  counterexample: ${Object.entries(d.node.counterexample).map(([k, v]) => `${k} = ${v}`).join(', ')}`);
+      for (const a of d.attackers) console.log(`  attacked (${a.operator}) by ${line(a)}`);
+    } else for (const c of d.usedBy) console.log(`  used by ${line(c)}`);
     return 0;
   },
 

@@ -1,12 +1,29 @@
 # Development plan: gates to the North Star
 
-## North Star (the owner, 2026-12-02)
+## North Stars (the owner, 2026-12-02)
 
-Upload someone's argument — a transcript, a YouTube video, a debate — and get
-a viewer where you can click into the logic: the claims, what each rests on,
-the assumptions, the definitions of terms, any fallacies, whether each step is
-valid (deductive) or strong (inductive), and follow the reasoning to see
-whether it holds. KnowShowGo is the data-model backend.
+1. **Follow the logic.** Upload someone's argument — a transcript, a YouTube
+   video, a debate — and get a viewer where you can click into the logic: the
+   claims, what each rests on, the assumptions, the definitions of terms, any
+   fallacies, whether each step is valid (deductive) or strong (inductive),
+   and follow the reasoning to see whether it holds.
+2. **Everything is a KnowShowGo graph object.** Every argument, claim or
+   proposition, concept (the noun, the verb, its definition), rule and
+   derivation has an id in KnowShowGo and is visible on knowshowgo.com, with
+   the logic drawn there as a flow chart. KnowShowGo is the store the viewer
+   reads; TruthApp's local files are a working copy.
+
+## Side project, not on these gates
+
+The owner also wants Logic IR to grow into one representation for language,
+reasoning and code, rendered and translated between languages. That is
+already a ladder in KnowShowGo: `knowshowgo/docs/DEVELOPMENT-PLAN.md` §3j, "the
+LS ladder" (opened on his words of 2026-11-16; LS0–LS10 open, the code rungs
+LS11–LS13 and the argument rendering LS14 held). TruthApp is its first
+argument consumer and stays aligned with it in two ways: the map uses that
+ladder's edge roles (`premise`, `concludes`, `supports`, `attacks`), and G3
+stores arguments on KnowShowGo's existing prototypes so they move onto the LS
+core types when LS1 lands. Nothing here builds a language or code renderer.
 
 ## Rules for every gate
 
@@ -28,13 +45,23 @@ whether it holds. KnowShowGo is the data-model backend.
 | **G0** Categorical syllogisms | Type three plain sentences; get mood, figure, valid / invalid, the fallacy named, soundness kept apart | `test/syllogism.test.mjs` | ✅ 2026-12-02 |
 | **G0b** Real KnowShowGo engine | Push a case into KnowShowGo's own server (in memory) and get its casts and inference verdicts | `test/ksg-engine.test.mjs` | ✅ 2026-12-02 |
 | **G1** Argument forms | Propositional arguments (if/then, or, not) judged by truth table, with modus ponens / tollens, hypothetical and disjunctive syllogism named, affirming the consequent and denying the antecedent named as fallacies with a counterexample. Inductive arguments (statistical syllogism, generalization from a sample) rated strong / moderate / weak with the reason and the open critical questions, never a probability | `test/forms.test.mjs` | ✅ 2026-12-02 |
-| **G2** Argument map view-model | One function turns a case and its evaluation into a map: nodes (claims, inferences, terms), edges (premise-of, concludes, attacks, defines), each with verdict, colour, assumptions flagged, and the drill-down for a click. Pure, so it is tested without a browser | `test/argument-map.test.mjs` | next |
-| **G3** Clickable viewer | The map on screen: click a conclusion to see its premises, click an inference to see form, verdict, fallacy and counterexample, click a term to see its definition and every claim using it. Browser test drives the clicks | `test/viewer.e2e.test.mjs` (Playwright) | after G2 |
-| **G4** KnowShowGo as the backend | Save a case to KnowShowGo and load it back unchanged: terms as Concepts, claims as subject / predicate / object propositions, arguments with premises and conclusion, premises as rules; the viewer shows KnowShowGo's own derivation tree. Tested against the real engine | `test/ksg-roundtrip.test.mjs` | after G3 |
+| **G2** Argument map view-model | One function turns a case and its evaluation into a map: nodes (claims, inferences, terms) each with its ids (local and KnowShowGo), edges with roles (`premise`, `concludes`, `supports`, `attacks`, `uses`), verdict and colour per node, assumptions flagged, and the drill-down and the trace back to assumptions for a click. Pure, so it is tested without a browser | `test/argument-map.test.mjs` | ✅ 2026-12-02 |
+| **G3** KnowShowGo is the store | Save a case to KnowShowGo and build the same map from KnowShowGo alone: terms as Concepts (noun, verb, definition), claims as Propositions with subject / predicate / object, arguments with premises and conclusion, attacks as relations, every node carrying its KnowShowGo id. Tested against the real engine in memory | `test/ksg-roundtrip.test.mjs` | next |
+| **G4** Logic flow chart | The map drawn as a flow chart you click through: a conclusion opens its premises, an inference opens its form, verdict, fallacy and counterexample, a term opens its definition and every claim using it. One self-contained component, driven by a browser test | `test/viewer.e2e.test.mjs` (Playwright) | after G3 |
+| **G4b** On knowshowgo.com | The same component mounted in the KnowShowGo viewer (`knowshowgo-token-viewer`): open an argument by its KnowShowGo id and see the flow chart built from the stored objects. Deploying it to knowshowgo.com needs the owner's word | viewer integration test in that repo | after G4 |
 | **G5** Answer keys | Three hand-authored cases with every claim, term, argument, attack and verdict checked by hand: a short deductive debate, an inductive one, and the mind-body case (materialism, idealism, dualism). These are what extraction is scored against | `test/answer-keys.test.mjs` | after G4 |
 | **G6** Transcript in | Paste a transcript: a model proposes claims, terms, arguments and attacks, each tied to the span of text it came from; you accept or edit; only accepted units are judged. Scored against G5 (claims found, arguments matched, spans correct) with n and method in a report. First gate that spends model budget | `test/extract.test.mjs` + `.AGENT/reports/` | after G5 |
-| **G7** Debates and video | Speakers as parties, replies as attacks, the attack graph stored in KnowShowGo; a YouTube link fetched to a transcript and run through G6 | `test/debate.test.mjs` | after G6 |
-| **G8** Shareable | A hosted, read-only link to a mapped argument | — | after G7; needs the owner's word to publish |
+| **G7** Debates and video | Speakers as parties, replies as attacks, the attack graph stored in KnowShowGo (its rung IR4); a YouTube link fetched to a transcript and run through G6 | `test/debate.test.mjs` | after G6 |
+| **G8** Shareable | A public, read-only link to a mapped argument | — | after G7; needs the owner's word to publish |
+
+### Where the viewer lives
+
+The flow chart is built once, in this repository, as a component that takes a
+map (G2) and draws it. TruthApp's own page uses it (G4) and the KnowShowGo
+viewer mounts the same component (G4b), so there is one drawing of the logic,
+not two. `knowshowgo-token-viewer` today is a small page (one server, one
+script, no graph drawing); it gains a route per argument id. A separate third
+viewer is not planned.
 
 ## What each verdict means (kept apart on purpose)
 
