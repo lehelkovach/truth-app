@@ -26,6 +26,7 @@ node src/cli.mjs compare fixtures/hermione main repair
 node src/cli.mjs logic fixtures/hermione   # Logic IR + Prolog projection per claim
 npm run serve                              # bundles + static UI + POST /api/compose on http://127.0.0.1:8787
 node src/cli.mjs compose fixtures/hermione/source/case.truth --show   # the composer from the terminal
+npm run ksg:engine                         # the real KnowShowGo server, in memory, from ../knowshowgo (npm ci there first); skipped when absent
 npm run vectors                            # regenerate Logic IR parity vectors from ../knowshowgo
 ```
 

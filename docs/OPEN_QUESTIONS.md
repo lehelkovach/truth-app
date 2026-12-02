@@ -20,8 +20,9 @@
    the evaluator add the reverse edge automatically (Pollock) or leave it to
    the author? v0.1 leaves it to the author and reports STANDOFF only when
    both directions exist.
-5. **Client pin.** Pinned to `v0.2.20-client` from GitHub (package is not on
-   npm). Confirm this is the intended release channel for TruthApp.
+5. **Client pin.** Pinned to commit `8e221bd` (0.2.40) from GitHub since
+   2026-12-02: releases after `v0.2.28-client` carry no tag. Tagging client
+   releases again would let this be a tag pin.
 6. **Comparisons in Logic IR.** Spec v1.1 §6.1 lists comparisons in the
    first-slice subset. KSG's v0.0.1 AST has no comparison node and adding one
    here would fork the IR (D14). Proposal for KSG: a `Compare` kind

@@ -4,6 +4,12 @@ Assessed 2026-09-17, re-audited 2026-09-21, against `lehelkovach/knowshowgo` `de
 0.2.20 and carries the same Logic IR code) and `knowshowgo-client` v0.2.20.
 Source of truth for the ladder: `knowshowgo/docs/DEVELOPMENT-PLAN.md` v7.2.1.
 
+## Update 2026-12-02
+
+- The client pin moved to 0.2.40 (commit `8e221bd`; the last release tag is `v0.2.28-client`). It exposes the whole engine: rules, fixpoint, closure, joins, derivation trees, the binder and `assert_proposition`. C1 below is therefore met.
+- The "still unverified" gap under T7 is closed for KnowShowGo's own code: `npm run ksg:engine` boots the real server (0.2.75, in-memory store) from a sibling checkout and the hermione push gets the same casts and inference verdicts as the offline fake (`test/ksg-engine.test.mjs`). A deployed instance (`api.knowshowgo.com`) is still untested; that needs a token.
+- TruthApp still calls only `infer` and the prototype matcher. Rules, fixpoint and derivation trees are the next rung (ROADMAP S4b).
+
 ## Verdict
 
 **Yes: KSG has a propositional object, and the Logic IR v0.0.1 handoff is

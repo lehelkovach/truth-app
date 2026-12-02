@@ -257,10 +257,13 @@ test('RELEASE-001 the pinned client still exposes every surface the adapter call
 
   // The pin in package.json is the contract the adapter was written against.
   const pinned = readJson(join(root, 'package.json')).dependencies['@lehelkovach/knowshowgo-client'];
-  assert.match(pinned, /#v0\.2\.20-client$/, 'the client pin moved — re-run this suite against the new release');
-  assert.equal(pkg.version, '0.2.20', 'installed client is the pinned release');
+  // 0.2.40 has no release tag (the last tag is v0.2.28-client), so the pin is the commit that released it.
+  assert.match(pinned, /#8e221bd38d5ab46f0b05c50cc0cd2ed8efb2e4a8$/, 'the client pin moved — re-run this suite and `npm run ksg:engine` against the new release');
+  assert.equal(pkg.version, '0.2.40', 'installed client is the pinned release');
 
-  for (const method of ['connect', 'seed_logic_ir_primitives', 'upsert_object', 'evaluatePrototypeMatch', 'evaluateLogicInference', 'create_assertion', 'create_syllogism']) {
+  for (const method of ['connect', 'seed_logic_ir_primitives', 'upsert_object', 'evaluatePrototypeMatch', 'evaluateLogicInference', 'create_assertion', 'create_syllogism',
+    // The engine surfaces the next rungs build on (rules, fixpoint, closure, joins, derivations, binder, propositions).
+    'evaluate_logic_ir', 'create_rule', 'saturate_rules', 'close_relation', 'evaluate_joins', 'get_derivation_tree', 'bind_pattern', 'assert_proposition', 'resolve_concept']) {
     assert.equal(typeof KnowShowGoClient.prototype[method], 'function', `client is missing ${method}`);
   }
 });
