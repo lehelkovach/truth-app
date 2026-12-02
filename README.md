@@ -84,6 +84,8 @@ UI shows them side by side rather than folding them into one score:
 | Argument state | stands / defeated / contested | grounded argumentation over declared attacks |
 | Logical result | entailed / not entailed / contradicted / outside coverage | native evaluator over KnowShowGo Logic IR, with a proof or a missing condition |
 | Syllogistic form | valid / valid only with existential import / invalid, with mood, figure and the rule broken; soundness kept apart | categorical syllogism evaluator, read from the plain sentences (no hand-written logic) |
+| Propositional form | valid / invalid, with the form (modus ponens, modus tollens, hypothetical or disjunctive syllogism) or the fallacy (affirming the consequent, denying the antecedent, affirming a disjunct) named and a counterexample | truth table over if / then / or / not read from the plain sentences |
+| Inductive strength | strong / moderate / weak, with the reason and the open critical questions; never a probability | statistical syllogism and generalization from a sample |
 | Grounding | resolved / ambiguous / unresolved | exact label or alias match to concepts; ambiguity stops |
 | Evidence | present / missing / retracted | source presence, not source quality |
 | Lifecycle, parser | proposed / accepted / retracted; human / imported / AI-proposed | the unit's own status and provenance |
@@ -192,12 +194,12 @@ Full details: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md),
 Done in this release: schemas, hashing, patch/revision/commit/diff, grounded
 evaluator, KSG Logic IR mirror with parity tests, native logic evaluator,
 concept grounding and equivocation, categorical syllogisms (mood, figure, named formal fallacies, soundness), explained diagnostics, fixture branches
-and compare, KSG adapter with contract check, four fixtures, CLI,
+and compare, KSG adapter with contract check, five fixtures, CLI,
 HTML/Markdown reports, static UI, CI on Node 18/20/22.
 
 Not yet: proposal-review flow, AI translator, debate ingestion,
 merge / pull requests, Datalog or Prolog execution, casting units to KSG's
-seeded prototypes, ASP / Bayesian / LNN evaluators, multi-user auth. See
+seeded prototypes, ASP / Bayesian / LNN evaluators, multi-user auth. The gated plan toward the goal (upload an argument, click through its logic) is [`docs/DEVELOPMENT-PLAN.md`](docs/DEVELOPMENT-PLAN.md). See
 [`docs/ROADMAP.md`](docs/ROADMAP.md) and [`docs/OPEN_QUESTIONS.md`](docs/OPEN_QUESTIONS.md).
 
 ## License

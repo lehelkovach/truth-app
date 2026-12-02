@@ -1,0 +1,8 @@
+{
+  "id": "repo:forms",
+  "title": "Does it follow, and how strongly? (argument forms fixture)",
+  "question": "Which arguments are valid by form, which commit a formal fallacy, and how strong is the inductive support?",
+  "description": "Plain-sentence arguments with no hand-written logic. If/then, or and not are judged by truth table with the form or fallacy named and a counterexample for the invalid ones; statistical syllogisms and generalizations from a sample are rated strong, moderate or weak with the open critical questions.",
+  "authorRef": "actor:demo-user",
+  "createdAt": "2026-12-02T00:00:00Z"
+}

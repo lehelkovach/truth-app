@@ -1,0 +1,590 @@
+{
+  "patchVersion": "0.1",
+  "id": "patch:composed-initial",
+  "baseCommitRef": null,
+  "message": "Composed",
+  "provenance": {
+    "sourceType": "user",
+    "sourceRef": "composer",
+    "method": "manual_authoring"
+  },
+  "operations": [
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "issue:composed",
+        "kind": "issue",
+        "title": "Does it follow, and how strongly? (argument forms fixture)",
+        "question": "Which of these hold, and how strongly?",
+        "thesisRef": "claim:C5"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "position:author",
+        "kind": "position",
+        "issueRef": "issue:composed",
+        "name": "Author"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C1",
+        "kind": "claim",
+        "text": "If it is raining, the ground is wet.",
+        "claimKind": "empirical",
+        "modality": "certain",
+        "basis": "assumption",
+        "positionRef": "position:author"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C2",
+        "kind": "claim",
+        "text": "The ground is wet.",
+        "claimKind": "empirical",
+        "modality": "certain",
+        "basis": "assumption",
+        "positionRef": "position:author"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C3",
+        "kind": "claim",
+        "text": "It is raining.",
+        "claimKind": "empirical",
+        "modality": "certain",
+        "basis": "derived",
+        "positionRef": "position:author"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C4",
+        "kind": "claim",
+        "text": "It is raining.",
+        "claimKind": "empirical",
+        "modality": "certain",
+        "basis": "assumption",
+        "positionRef": "position:author"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C5",
+        "kind": "claim",
+        "text": "The ground is wet.",
+        "claimKind": "empirical",
+        "modality": "certain",
+        "basis": "derived",
+        "positionRef": "position:author"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C6",
+        "kind": "claim",
+        "text": "The ground is not wet.",
+        "claimKind": "empirical",
+        "modality": "certain",
+        "basis": "assumption",
+        "positionRef": "position:author"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C7",
+        "kind": "claim",
+        "text": "It is not raining.",
+        "claimKind": "empirical",
+        "modality": "certain",
+        "basis": "derived",
+        "positionRef": "position:author"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C8",
+        "kind": "claim",
+        "text": "Either the butler did it or the maid did it.",
+        "claimKind": "empirical",
+        "modality": "certain",
+        "basis": "assumption",
+        "positionRef": "position:author"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C9",
+        "kind": "claim",
+        "text": "It is not the case that the butler did it.",
+        "claimKind": "empirical",
+        "modality": "certain",
+        "basis": "assumption",
+        "positionRef": "position:author"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C10",
+        "kind": "claim",
+        "text": "The maid did it.",
+        "claimKind": "empirical",
+        "modality": "certain",
+        "basis": "derived",
+        "positionRef": "position:author"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C11",
+        "kind": "claim",
+        "text": "Most labradors are friendly.",
+        "claimKind": "empirical",
+        "modality": "probable",
+        "basis": "assumption",
+        "positionRef": "position:author"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C12",
+        "kind": "claim",
+        "text": "Rex is a labrador.",
+        "claimKind": "empirical",
+        "modality": "certain",
+        "basis": "assumption",
+        "positionRef": "position:author"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C13",
+        "kind": "claim",
+        "text": "Rex is friendly.",
+        "claimKind": "empirical",
+        "modality": "probable",
+        "basis": "derived",
+        "positionRef": "position:author"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C14",
+        "kind": "claim",
+        "text": "Rex is friendly.",
+        "claimKind": "empirical",
+        "modality": "certain",
+        "basis": "derived",
+        "positionRef": "position:author"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C15",
+        "kind": "claim",
+        "text": "3 of 4 surveyed voters are undecided.",
+        "claimKind": "empirical",
+        "modality": "certain",
+        "basis": "assumption",
+        "positionRef": "position:author"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C16",
+        "kind": "claim",
+        "text": "Most voters are undecided.",
+        "claimKind": "empirical",
+        "modality": "probable",
+        "basis": "derived",
+        "positionRef": "position:author"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C17",
+        "kind": "claim",
+        "text": "480 of 500 sampled swans are white.",
+        "claimKind": "empirical",
+        "modality": "certain",
+        "basis": "assumption",
+        "positionRef": "position:author"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C18",
+        "kind": "claim",
+        "text": "Most swans are white.",
+        "claimKind": "empirical",
+        "modality": "probable",
+        "basis": "derived",
+        "positionRef": "position:author"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C19",
+        "kind": "claim",
+        "text": "All swans are white.",
+        "claimKind": "empirical",
+        "modality": "certain",
+        "basis": "derived",
+        "positionRef": "position:author"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:A1",
+        "kind": "argument",
+        "title": "Affirming the consequent",
+        "premiseRefs": [
+          "claim:C1",
+          "claim:C2"
+        ],
+        "conclusionRef": "claim:C3",
+        "scheme": "deductive",
+        "strict": true,
+        "warrant": "Rain makes the ground wet and the ground is wet.",
+        "positionRef": "position:author"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:A2",
+        "kind": "argument",
+        "title": "Modus ponens",
+        "premiseRefs": [
+          "claim:C1",
+          "claim:C4"
+        ],
+        "conclusionRef": "claim:C5",
+        "scheme": "deductive",
+        "strict": true,
+        "warrant": "Rain makes the ground wet and it is raining.",
+        "positionRef": "position:author"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:A3",
+        "kind": "argument",
+        "title": "Modus tollens",
+        "premiseRefs": [
+          "claim:C1",
+          "claim:C6"
+        ],
+        "conclusionRef": "claim:C7",
+        "scheme": "deductive",
+        "strict": true,
+        "warrant": "Rain would make the ground wet and it is not wet.",
+        "positionRef": "position:author"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:A4",
+        "kind": "argument",
+        "title": "Disjunctive syllogism",
+        "premiseRefs": [
+          "claim:C8",
+          "claim:C9"
+        ],
+        "conclusionRef": "claim:C10",
+        "scheme": "deductive",
+        "strict": true,
+        "warrant": "One of the two did it and it was not the butler.",
+        "positionRef": "position:author"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:A5",
+        "kind": "argument",
+        "title": "Statistical syllogism",
+        "premiseRefs": [
+          "claim:C11",
+          "claim:C12"
+        ],
+        "conclusionRef": "claim:C13",
+        "scheme": "inductive",
+        "strict": false,
+        "warrant": "Rex is a labrador and most labradors are friendly.",
+        "positionRef": "position:author"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:A6",
+        "kind": "argument",
+        "title": "An inductive form declared deductive",
+        "premiseRefs": [
+          "claim:C11",
+          "claim:C12"
+        ],
+        "conclusionRef": "claim:C14",
+        "scheme": "deductive",
+        "strict": true,
+        "warrant": "Rex is a labrador and most labradors are friendly.",
+        "positionRef": "position:author"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:A7",
+        "kind": "argument",
+        "title": "Hasty generalization",
+        "premiseRefs": [
+          "claim:C15"
+        ],
+        "conclusionRef": "claim:C16",
+        "scheme": "inductive",
+        "strict": false,
+        "warrant": "Three of the four people asked were undecided.",
+        "positionRef": "position:author"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:A8",
+        "kind": "argument",
+        "title": "Generalization from a large sample",
+        "premiseRefs": [
+          "claim:C17"
+        ],
+        "conclusionRef": "claim:C18",
+        "scheme": "inductive",
+        "strict": false,
+        "warrant": "Nearly all the swans sampled were white.",
+        "positionRef": "position:author"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:A9",
+        "kind": "argument",
+        "title": "Overstated generalization",
+        "premiseRefs": [
+          "claim:C17"
+        ],
+        "conclusionRef": "claim:C19",
+        "scheme": "inductive",
+        "strict": false,
+        "warrant": "Nearly all the swans sampled were white.",
+        "positionRef": "position:author"
+      }
+    }
+  ]
+}

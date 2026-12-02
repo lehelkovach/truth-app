@@ -106,6 +106,11 @@ const commands = {
       console.log('\nsyllogisms:');
       for (const [id, S] of syl) console.log(`  ${id.padEnd(14)} ${describeSyllogism(S)}${S.soundness ? `  — ${S.soundness.status}` : ''}`);
     }
+    const forms = Object.entries(r.forms ?? {});
+    if (forms.length) {
+      console.log('\nforms:');
+      for (const [id, F] of forms) console.log(`  ${id.padEnd(14)} ${F.kind === 'deductive' ? `${F.validity.padEnd(11)} ${F.name ?? F.fallacy?.name ?? 'by truth table'}` : `${F.strength.padEnd(11)} ${F.family.replace(/_/g, ' ')}${F.fallacy ? `: ${F.fallacy.name}` : ''}`}`);
+    }
     console.log('\nfindings:');
     for (const f of r.findings) {
       if (flags.quiet && f.severity === 'info') continue;

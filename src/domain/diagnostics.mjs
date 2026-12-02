@@ -72,6 +72,21 @@ export function buildDiagnostics({ snapshot, evaluation, commitId }) {
       push({ target: id, code: 'SYLLOGISM_INVALID', state: deductive ? 'red' : 'yellow', evaluator: syl, message: `invalid syllogism ${S.form}: ${S.fallacies.map((f) => f.name.toLowerCase()).join('; ')}${deductive ? '' : ` (declared ${S.scheme}, so this is a note: the form does not guarantee the conclusion)`}`, explanation: { detected: `${S.form} (${shape}): ${S.fallacies.map((f) => `${f.name}: ${f.message}`).join(' ')}`, why: 'The form breaks a rule every valid categorical syllogism obeys, so the premises can all be true while the conclusion is false. This is about form, not about whether the conclusion happens to be true.', checked, fallacies: S.fallacies, soundness: sound, options: ['Add or restate a premise', 'Weaken the conclusion', deductive ? 'Change the scheme if the argument is not meant to be deductive' : 'Leave as non-deductive'] } });
     }
   }
+  // Propositional and inductive forms.
+  for (const [id, F] of Object.entries(evaluation.forms ?? {})) {
+    const ev = `${F.evaluator}@${F.evaluatorVersion}`;
+    const checked = [...F.premises, F.conclusion];
+    const deductive = F.scheme === 'deductive';
+    if (F.kind === 'deductive') {
+      const shape = `${F.formulas.premises.join('; ')} ⊢ ${F.formulas.conclusion}`;
+      if (F.validity === 'valid') push({ target: id, code: 'FORM_VALID', state: 'green', evaluator: ev, message: `valid${F.name ? `: ${F.name.toLowerCase()}` : ' by truth table'}`, explanation: { detected: shape, why: 'No assignment of true and false to the atomic sentences makes every premise true and the conclusion false. Validity is about form only.', checked, options: ['Challenge a premise'] } });
+      else push({ target: id, code: 'FORM_INVALID', state: deductive ? 'red' : 'yellow', evaluator: ev, message: `invalid: ${F.fallacy.name.toLowerCase()}`, explanation: { detected: `${shape}. ${F.fallacy.name}: ${F.fallacy.message}`, why: 'The premises can all be true while the conclusion is false; the counterexample shows one way.', checked, counterexample: F.counterexample, fallacies: [F.fallacy], options: ['Add the missing premise', 'Weaken the conclusion', 'Change the scheme if the argument is not meant to be deductive'] } });
+    } else {
+      const family = F.family.replace(/_/g, ' ');
+      push({ target: id, code: `INDUCTIVE_${F.strength.toUpperCase()}`, state: F.strength === 'strong' ? 'green' : 'yellow', evaluator: ev, message: `${F.strength} inductive support (${family})${F.fallacy ? `: ${F.fallacy.name.toLowerCase()}` : ''}`, explanation: { detected: `${family}: ${F.reason}`, why: 'An inductive argument makes its conclusion more or less likely; it is never valid, and this rating is not a probability.', checked, questions: F.questions, ...(F.fallacy ? { fallacies: [F.fallacy] } : {}), options: ['Answer the open questions with a premise or a source', 'Weaken the conclusion'] } });
+      if (deductive) push({ target: id, code: 'SCHEME_MISMATCH', state: 'yellow', evaluator: ev, message: `declared deductive, but the form is a ${family}: the premises can make the conclusion likely, not certain`, explanation: { detected: `scheme "deductive" on a ${family}`, why: 'A deductive argument claims the conclusion cannot be false if the premises are true. This form cannot deliver that.', checked, options: ['Change the scheme to inductive', 'Hedge the conclusion (probably …)', 'Replace the premise with a universal one, if it is true'] } });
+    }
+  }
   // Grounding per claim
   for (const [id, g] of Object.entries(evaluation.grounding ?? {})) {
     if (g.state === 'none') continue;

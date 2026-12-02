@@ -22,6 +22,7 @@ import { buildDiagnostics, dimensions } from './diagnostics.mjs';
 import { entails, evaluateClaim } from '../logic/evaluate.mjs';
 import { buildKb, saturate } from '../logic/kb-saturate.mjs';
 import { analyzeSyllogism, soundnessOf } from '../logic/syllogism.mjs';
+import { analyzeInductive, analyzePropositional } from '../logic/forms.mjs';
 
 export const EVALUATOR_ID = 'truth.native';
 export const EVALUATOR_VERSION = '0.3.0';
@@ -254,6 +255,20 @@ export function evaluateSnapshot(snapshot, options = {}) {
     }
     syllogisms[a.id] = { argument: a.id, scheme: a.scheme, premises: a.premiseRefs, conclusion: a.conclusionRef, ...analysis, ...(analysis.applicable ? { premiseStanding: standing, soundness: soundnessOf(analysis, standing) } : {}) };
   }
+  // Propositional and inductive forms, for arguments that are not categorical syllogisms.
+  const forms = {};
+  for (const a of args) {
+    if (syllogisms[a.id]?.applicable) continue;
+    const premiseTexts = a.premiseRefs.map((id) => snapshot.units[id]?.text);
+    const conclusionText = snapshot.units[a.conclusionRef]?.text;
+    if (!premiseTexts.length || [...premiseTexts, conclusionText].some((t) => typeof t !== 'string')) continue;
+    const input = { premises: premiseTexts, conclusion: conclusionText };
+    const inductive = analyzeInductive(input);
+    const found = inductive.applicable ? { kind: 'inductive', ...inductive } : (() => { const p = analyzePropositional(input); return p.applicable ? { kind: 'deductive', ...p } : null; })();
+    if (!found) continue;
+    forms[a.id] = { argument: a.id, scheme: a.scheme, premises: a.premiseRefs, conclusion: a.conclusionRef, ...found };
+    delete syllogisms[a.id]; // a four-term note is noise once the real form is known
+  }
   const issue = unitsOfKind(snapshot, 'issue')[0] ?? null;
   const thesis = issue?.thesisRef ? { claim: issue.thesisRef, status: result.claims[issue.thesisRef] ?? (independent.has(issue.thesisRef) ? 'established' : 'open'), supporting: verdicts[issue.thesisRef]?.supporting ?? [] } : null;
   const evaluation = {
@@ -271,7 +286,8 @@ export function evaluateSnapshot(snapshot, options = {}) {
     findings,
     grounding,
     logic,
-    syllogisms
+    syllogisms,
+    forms
   };
   evaluation.diagnostics = buildDiagnostics({ snapshot, evaluation, commitId: options.commitId ?? null });
   evaluation.dimensions = dimensions({ snapshot, evaluation });

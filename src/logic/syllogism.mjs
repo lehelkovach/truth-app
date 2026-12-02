@@ -82,6 +82,8 @@ export function parseCategorical(text) {
   }
   if ((m = /^no\s+(.+?)\s+(?:are|is)\s+(.+)$/i.exec(s))) return prop('E', normalizeTerm(m[1]), normalizeTerm(m[2]), 'explicit', raw);
   if ((m = /^some\s+(.+?)\s+(?:are|is)\s+(not\s+)?(.+)$/i.exec(s))) return prop(m[2] ? 'O' : 'I', normalizeTerm(m[1]), normalizeTerm(m[3]), 'explicit', raw);
+  // Other quantities ("most", "many", "90% of", "3 of 4") are not categorical forms; they belong to induction.
+  if (/^(?:most|many|few|a few|several|almost|nearly|the (?:vast )?majority|\d)/i.test(s)) return null;
   if ((m = /^(.+?)\s+is\s+(not\s+)?(.+)$/i.exec(s))) return prop(m[2] ? 'E' : 'A', normalizeTerm(m[1], { keepNumber: true }), normalizeTerm(m[3]), 'singular', raw);
   if ((m = /^(.+?)\s+are\s+(not\s+)?(.+)$/i.exec(s))) return prop(m[2] ? 'E' : 'A', normalizeTerm(m[1]), normalizeTerm(m[3]), 'implicit', raw);
   return null;

@@ -1,5 +1,7 @@
 # Roadmap (from the master handoff, Appendix A)
 
+**The working plan is [`DEVELOPMENT-PLAN.md`](DEVELOPMENT-PLAN.md)** (gates G0–G8 toward the owner's goal of 2026-12-02). The S rows below are folded into it: S1 = G0, S4a = G0b, S2 = G1 (done), S3 = G2–G3, S4b = G4, S4c = G7.
+
 | PR | Scope | State |
 |---|---|---|
 | 1 | ESM scaffold + CI, schemas + AJV, canonical hashing, patch/revision/commit/diff, fixtures + tests, architecture docs, grounded evaluator, KSG adapter with fake transport | ✅ this branch |

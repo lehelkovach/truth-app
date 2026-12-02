@@ -226,7 +226,7 @@ export function compose(text, { evaluate = true } = {}) {
   const evaluation = store.evaluate(record.id);
   const r = evaluation.result;
   for (const d of r.diagnostics) out.diagnostics.push({ ...d, line: lineFor(spans, d.target, d.message) ?? undefined });
-  out.evaluation = { labels: r.labels, claims: r.claims, thesis: r.thesis, logic: r.logic, syllogisms: r.syllogisms, grounding: r.grounding, dimensions: r.dimensions, derivation: r.derivation, edges: r.edges, findings: r.findings, evaluator: evaluation.evaluator, evaluatorVersion: evaluation.evaluatorVersion };
+  out.evaluation = { labels: r.labels, claims: r.claims, thesis: r.thesis, logic: r.logic, syllogisms: r.syllogisms, forms: r.forms, grounding: r.grounding, dimensions: r.dimensions, derivation: r.derivation, edges: r.edges, findings: r.findings, evaluator: evaluation.evaluator, evaluatorVersion: evaluation.evaluatorVersion };
   out.snapshot = { units: snapshot.units, relations: snapshot.relations };
   out.summary = { units: Object.keys(snapshot.units).length, relations: Object.keys(snapshot.relations).length, accepted: r.accepted.length, rejected: r.rejected.length, undecided: r.undecided.length, red: r.diagnostics.filter((d) => d.state === 'red').length, yellow: r.diagnostics.filter((d) => d.state === 'yellow').length, green: r.diagnostics.filter((d) => d.state === 'green').length, thesis: r.thesis?.status ?? null };
   out.ok = true;

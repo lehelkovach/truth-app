@@ -1,0 +1,54 @@
+# Propositional and inductive arguments in plain sentences.
+issue: Which of these hold, and how strongly?
+title: Does it follow, and how strongly? (argument forms fixture)
+thesis: C5
+party author: Author
+
+C1 [certain, assumption]: If it is raining, the ground is wet.
+C2 [certain, assumption]: The ground is wet.
+C3 [certain, derived]: It is raining.
+C4 [certain, assumption]: It is raining.
+C5 [certain, derived]: The ground is wet.
+C6 [certain, assumption]: The ground is not wet.
+C7 [certain, derived]: It is not raining.
+C8 [certain, assumption]: Either the butler did it or the maid did it.
+C9 [certain, assumption]: It is not the case that the butler did it.
+C10 [certain, derived]: The maid did it.
+
+C11 [probable, assumption]: Most labradors are friendly.
+C12 [certain, assumption]: Rex is a labrador.
+C13 [probable, derived]: Rex is friendly.
+C14 [certain, derived]: Rex is friendly.
+C15 [certain, assumption]: 3 of 4 surveyed voters are undecided.
+C16 [probable, derived]: Most voters are undecided.
+C17 [certain, assumption]: 480 of 500 sampled swans are white.
+C18 [probable, derived]: Most swans are white.
+C19 [certain, derived]: All swans are white.
+
+A1 [deductive]: C1, C2 => C3
+  title: Affirming the consequent
+  warrant: Rain makes the ground wet and the ground is wet.
+A2 [deductive]: C1, C4 => C5
+  title: Modus ponens
+  warrant: Rain makes the ground wet and it is raining.
+A3 [deductive]: C1, C6 => C7
+  title: Modus tollens
+  warrant: Rain would make the ground wet and it is not wet.
+A4 [deductive]: C8, C9 => C10
+  title: Disjunctive syllogism
+  warrant: One of the two did it and it was not the butler.
+A5 [inductive]: C11, C12 => C13
+  title: Statistical syllogism
+  warrant: Rex is a labrador and most labradors are friendly.
+A6 [deductive]: C11, C12 => C14
+  title: An inductive form declared deductive
+  warrant: Rex is a labrador and most labradors are friendly.
+A7 [inductive]: C15 => C16
+  title: Hasty generalization
+  warrant: Three of the four people asked were undecided.
+A8 [inductive]: C17 => C18
+  title: Generalization from a large sample
+  warrant: Nearly all the swans sampled were white.
+A9 [inductive]: C17 => C19
+  title: Overstated generalization
+  warrant: Nearly all the swans sampled were white.

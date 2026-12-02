@@ -42,9 +42,11 @@ One statement per line. Indented lines are properties of the statement above.
 | red `LOGIC_NOT_ENTAILED` | The native evaluator could not derive the conclusion from the premises; the tip names the missing condition. |
 | red `LOGIC_CONTRADICTED`, `W001`, `CIRCULAR`, `ARG_REJECTED` | Contradiction, equivocation, circular support, defeated argument. |
 | red `SYLLOGISM_INVALID` | Two premises and a conclusion written as categorical sentences (`All / No / Some … are …`, `Some … are not …`, `Socrates is a man`) form an invalid syllogism; the message names the mood, figure and the rule broken (undistributed middle, illicit major or minor, exclusive premises, affirmative from a negative, negative from affirmatives). Yellow when the argument is not declared deductive. No `logic:` line is needed. |
+| red `FORM_INVALID` | An argument built from `if … then …`, `either … or …` and `not` is invalid by truth table; the message names the fallacy (affirming the consequent, denying the antecedent, affirming a disjunct, or non sequitur) and the explanation carries a counterexample. Yellow when the argument is not declared deductive. |
+| yellow `INDUCTIVE_MODERATE`, `INDUCTIVE_WEAK`, `SCHEME_MISMATCH` | A statistical syllogism (`Most / 95% of S are P`, `a is S`, so `a is P`) or a generalization from a sample (`480 of 500 sampled S are P`, so `most S are P`) with its strength, the reason and the open questions; or an inductive form declared deductive. `INDUCTIVE_STRONG` is green. |
 | yellow `SYLLOGISM_CONDITIONAL`, `SYLLOGISM_FOUR_TERMS` | Valid only if a named term has members; or four terms where a syllogism has three. |
 | yellow `GROUNDING_*`, `MODAL_OVERREACH`, `UNSOURCED_PREMISE`, `LOGIC_OUTSIDE_COVERAGE`, `STANDOFF` | Review: something is ambiguous, unsupported, or beyond the evaluator's coverage. |
-| green `SYLLOGISM_VALID`, `LOGIC_ENTAILED`, `ARG_ACCEPTED`, `GROUNDING_RESOLVED`, `EVIDENCE_PRESENT` | Verified under the named evaluator. |
+| green `SYLLOGISM_VALID`, `FORM_VALID`, `INDUCTIVE_STRONG`, `LOGIC_ENTAILED`, `ARG_ACCEPTED`, `GROUNDING_RESOLVED`, `EVIDENCE_PRESENT` | Verified under the named evaluator. |
 
 Clicking a mark opens the full explanation in the inspector: what was
 detected, why it matters, what was checked, the proof or missing condition,
