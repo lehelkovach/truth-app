@@ -21,7 +21,8 @@
   },
   "scripts": {
     "test": "node --test test/*.test.mjs",
-    "lint": "node --check src/app.mjs && node --check src/cli.mjs && node --check public/app.mjs && node --check public/flowchart.mjs && node --check scripts/ksg-contract-server.mjs && node --check scripts/ksg-live-smoke.mjs && node --check scripts/ksg-local-server.mjs",
+    "bench:extract": "node scripts/extract-benchmark.mjs --runs 3",
+    "lint": "node --check src/app.mjs && node --check src/cli.mjs && node --check src/services/extract.mjs && node --check src/services/score-extraction.mjs && node --check src/adapters/claude.mjs && node --check scripts/extract-benchmark.mjs && node --check public/app.mjs && node --check public/flowchart.mjs && node --check scripts/ksg-contract-server.mjs && node --check scripts/ksg-live-smoke.mjs && node --check scripts/ksg-local-server.mjs",
     "check": "npm run lint && npm test",
     "ksg:smoke": "node scripts/ksg-live-smoke.mjs",
     "ksg:server": "node scripts/ksg-contract-server.mjs",
@@ -52,6 +53,7 @@
     "url": "https://github.com/lehelkovach/truth-app.git"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
     "@lehelkovach/knowshowgo-client": "github:lehelkovach/knowshowgo-client#8e221bd38d5ab46f0b05c50cc0cd2ed8efb2e4a8",
     "ajv": "^8.17.1",
     "cytoscape": "^3.30.2"

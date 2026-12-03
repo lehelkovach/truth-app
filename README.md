@@ -195,6 +195,7 @@ Full details: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md),
 | `truth map <fixture> [node id]` | The argument map: thesis, the assumptions it rests on, the problem steps; with a node id, what a click shows (premises, form, verdict, counterexample, terms) and the trace back to what a claim rests on. `--json` for the map itself. |
 | `truth bundle <fixture> --out F` | Precomputed bundle for the UI. |
 | `truth compose <file.truth> [--show] [--out patch.json]` | Compile, validate and evaluate a composer file; diagnostics with line numbers. |
+| `truth extract <transcript.txt> --out case.truth [--model M]` | A model proposes the claims (quoted verbatim, with spans and speakers), terms, arguments and attacks; writes composer text to edit and `case.truth.proposal.json`. Nothing is judged until you compose it. Spends model budget (`ANTHROPIC_API_KEY` or `CLAUDE_API_KEY`); `--proposal raw.json` replays a saved answer. Benchmark: `npm run bench:extract`. |
 | `truth demo <fixture>` | All of the above in order. |
 
 `truth` is `node src/cli.mjs` (or `npx truth` after `npm link`).
@@ -207,7 +208,10 @@ concept grounding and equivocation, categorical syllogisms (mood, figure, named 
 and compare, KSG adapter with contract check, five fixtures, CLI,
 HTML/Markdown reports, static UI, CI on Node 18/20/22.
 
-Not yet: proposal-review flow, AI translator, debate ingestion,
+Since then: transcript extraction scored against hand-written answer keys
+(G6; first report in `.AGENT/reports/2026-12-03-g6-extraction.md`).
+
+Not yet: a proposal-review screen (today: edit the composer text), AI translator, debate and video ingestion,
 merge / pull requests, Datalog or Prolog execution, casting units to KSG's
 seeded prototypes, ASP / Bayesian / LNN evaluators, multi-user auth. The gated plan toward the goal (upload an argument, click through its logic) is [`docs/DEVELOPMENT-PLAN.md`](docs/DEVELOPMENT-PLAN.md). See
 [`docs/ROADMAP.md`](docs/ROADMAP.md) and [`docs/OPEN_QUESTIONS.md`](docs/OPEN_QUESTIONS.md).

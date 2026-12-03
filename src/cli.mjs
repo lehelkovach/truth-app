@@ -17,6 +17,10 @@
  *   truth concept   <fixture-dir> [concept id] [--ref R]
  *   truth map       <fixture-dir> [node id] [--ref R] [--json]   the argument map; with a claim id, its trace back to what it rests on
  *   truth compose   <file.truth> [--json] [--out patch.json] [--all] [--show]
+ *   truth extract   <transcript.txt> --out case.truth [--model M] [--proposal raw.json]
+ *                   a model proposes the reasoning (spends model budget); writes composer
+ *                   text to edit and accept, and <out>.proposal.json with spans and what
+ *                   was set aside. --proposal replays a saved raw answer without a model call
  *   truth bundle    <fixture-dir> --out public/data/<name>.json
  *   truth demo      <fixture-dir>
  */
@@ -30,6 +34,7 @@ import { toProlog, toDatalog } from './logic/text.mjs';
 import { claimExpression } from './logic/kb.mjs';
 import { buildBundle } from './services/bundle.mjs';
 import { compose } from './services/compose.mjs';
+import { extractProposal, proposalToCase } from './services/extract.mjs';
 import { buildArgumentMap, drill, trace } from './services/argument-map.mjs';
 import { analyzeSyllogism, describeSyllogism } from './logic/syllogism.mjs';
 import { assertValidPatch, snapshotProblems } from './domain/validate.mjs';
@@ -208,6 +213,26 @@ const commands = {
       if (d.line && flags.show) console.log(`         > ${lines[d.line.line - 1]}`);
     }
     return result.ok ? 0 : 1;
+  },
+
+  async extract({ positional, flags }) {
+    if (!positional[0] || !flags.out) { console.log('usage: truth extract <transcript.txt> --out case.truth [--model M] [--proposal raw.json]'); return 1; }
+    const transcript = readFileSync(positional[0], 'utf8');
+    let propose;
+    if (flags.proposal) {
+      const output = JSON.parse(readFileSync(flags.proposal, 'utf8'));
+      propose = async () => ({ output, model: 'replayed', usage: null });
+    } else {
+      const { createClaudeProposer } = await import('./adapters/claude.mjs');
+      propose = createClaudeProposer(flags.model ? { model: flags.model } : {});
+    }
+    const proposal = await extractProposal({ transcript, propose });
+    writeFileSync(flags.out, proposalToCase(proposal));
+    writeFileSync(`${flags.out}.proposal.json`, JSON.stringify(proposal, null, 2) + '\n');
+    console.log(`wrote ${flags.out}: ${proposal.claims.length} claims, ${proposal.arguments.length} arguments, ${proposal.attacks.length} attacks proposed by ${proposal.model}`);
+    for (const r of proposal.rejected) console.log(`  set aside ${r.id}: ${r.reason}${r.text ? ` ("${r.text}")` : ''}`);
+    console.log(`nothing is judged yet: edit ${flags.out}, then run truth compose on it (or paste it in the composer) to accept it`);
+    return 0;
   },
 
   async bundle({ positional, flags }) {

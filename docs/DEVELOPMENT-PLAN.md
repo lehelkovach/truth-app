@@ -50,8 +50,8 @@ core types when LS1 lands. Nothing here builds a language or code renderer.
 | **G4** Logic flow chart | The map drawn as a flow chart you click through: a conclusion opens its premises, an inference opens its form, verdict, fallacy and counterexample, a term opens its definition and every claim using it. One self-contained component, driven by a browser test | `test/viewer.e2e.test.mjs` (Playwright) | ✅ 2026-12-03 |
 | **G4b** On knowshowgo.com | The same component mounted in the KnowShowGo viewer (`knowshowgo-token-viewer`): open an argument by its KnowShowGo id and see the flow chart built from the stored objects. Deploying it to knowshowgo.com needs the owner's word | `tests/integration/argument_flow.test.mjs` in that repo | ✅ built and tested 2026-12-03 on branch `ccr-c430a2d4-szzdsj` of the viewer; **not deployed** (needs the owner's word, and the host needs a TruthApp checkout beside the viewer) |
 | **G5** Answer keys | Three hand-authored cases with every claim, term, argument, attack and verdict checked by hand: a short deductive debate, an inductive one, and the mind-body case (materialism, idealism, dualism). These are what extraction is scored against | `test/answer-keys.test.mjs` | ✅ 2026-12-03 |
-| **G6** Transcript in | Paste a transcript: a model proposes claims, terms, arguments and attacks, each tied to the span of text it came from; you accept or edit; only accepted units are judged. Scored against G5 (claims found, arguments matched, spans correct) with n and method in a report. First gate that spends model budget | `test/extract.test.mjs` + `.AGENT/reports/` | next |
-| **G7** Debates and video | Speakers as parties, replies as attacks, the attack graph stored in KnowShowGo (its rung IR4); a YouTube link fetched to a transcript and run through G6 | `test/debate.test.mjs` | after G6 |
+| **G6** Transcript in | Paste a transcript: a model proposes claims, terms, arguments and attacks, each tied to the span of text it came from; you accept or edit; only accepted units are judged. Scored against G5 (claims found, arguments matched, spans correct) with n and method in a report. First gate that spends model budget | `test/extract.test.mjs` + `.AGENT/reports/` | ✅ 2026-12-03 (`truth extract`; first benchmark `.AGENT/reports/2026-12-03-g6-extraction.md`) |
+| **G7** Debates and video | Speakers as parties, replies as attacks, the attack graph stored in KnowShowGo (its rung IR4); a YouTube link fetched to a transcript and run through G6 | `test/debate.test.mjs` | next |
 | **G8** Shareable | A public, read-only link to a mapped argument | — | after G7; needs the owner's word to publish |
 
 ### What G3 stores (so the viewer can read KnowShowGo alone)
@@ -127,6 +127,25 @@ viewer mounts the same component (G4b), so there is one drawing of the logic,
 not two. `knowshowgo-token-viewer` today is a small page (one server, one
 script, no graph drawing); it gains a route per argument id. A separate third
 viewer is not planned.
+
+### What G6 does, and what its first benchmark showed
+
+- `truth extract <transcript.txt> --out case.truth` asks the model once, under a strict
+  JSON schema, for claims quoted verbatim, terms, arguments and attacks. No verdicts
+  are asked for. Each claim is located in the transcript (a standalone sentence is
+  preferred to the same words inside an "If ..."), given its character span and the
+  speaker of that turn; a claim whose words are not there, and any argument or attack
+  that needs it, is set aside with the reason. The result is composer text to edit,
+  plus `<out>.proposal.json` with the spans and what was set aside. Composing the text
+  is accepting it; `acceptProposal(p, { accept: [...] })` accepts part of it.
+- The model sits behind one function shape (`{ system, user, schema }` in,
+  `{ output, model, usage }` out, `src/adapters/claude.mjs`), so it can be swapped.
+  Server-side refusal fallbacks are on.
+- First benchmark (n = 3 runs on each of the three keys, $0.84): no claim outside the
+  transcript, every speaker right, every found argument's verdict as the key's; claim
+  recall 0.83–1.00; attacks are the gap (mind-body: 0.38 of 14 typed, mutual
+  rebuttals drawn one way) and labels follow them (mind-body label agreement 0.16).
+  Report with method and limits: `.AGENT/reports/2026-12-03-g6-extraction.md`.
 
 ## What each verdict means (kept apart on purpose)
 

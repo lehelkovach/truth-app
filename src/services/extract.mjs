@@ -1,0 +1,222 @@
+/**
+ * Transcript in (G6). A model proposes the reasoning in a transcript:
+ * claims, terms, arguments and attacks. This module
+ *
+ *   - asks once, with a strict JSON schema       extractProposal
+ *   - keeps a claim only if its words are in the
+ *     transcript, and ties it to that span and
+ *     the speaker who said it                    checkProposal
+ *   - writes the proposal as a case a person can
+ *     read and edit in the composer              proposalToCase
+ *   - compiles and evaluates only what a person
+ *     accepts                                    acceptProposal
+ *
+ * A proposal carries no verdicts. Validity, strength, fallacies and labels
+ * come from the deterministic evaluators, after acceptance, as for any case.
+ */
+import { compose } from './compose.mjs';
+
+const ENUMS = {
+  basis: ['evidence', 'definition', 'assumption', 'derived'],
+  modality: ['speculative', 'possible', 'plausible', 'probable', 'certain'],
+  kind: ['empirical', 'predictive', 'normative', 'definitional', 'conceptual'],
+  scheme: ['deductive', 'inductive', 'abductive', 'analogical'],
+  attack: ['rebut', 'undercut', 'undermine']
+};
+
+const str = { type: 'string' };
+const nullable = { type: ['string', 'null'] };
+const obj = (properties) => ({ type: 'object', properties, required: Object.keys(properties), additionalProperties: false });
+
+export const EXTRACTION_SCHEMA = obj({
+  question: str,
+  thesis: nullable,
+  terms: { type: 'array', items: obj({ key: str, label: str, definition: nullable }) },
+  claims: { type: 'array', items: obj({ id: str, text: str, speaker: str, basis: { type: 'string', enum: ENUMS.basis }, modality: { type: 'string', enum: ENUMS.modality }, kind: { type: 'string', enum: ENUMS.kind }, terms: { type: 'array', items: str } }) },
+  arguments: { type: 'array', items: obj({ id: str, premises: { type: 'array', items: str }, conclusion: str, scheme: { type: 'string', enum: ENUMS.scheme }, title: str }) },
+  attacks: { type: 'array', items: obj({ from: str, type: { type: 'string', enum: ENUMS.attack }, to: str, at: nullable, note: str }) }
+});
+
+export const EXTRACTION_SYSTEM = `You map the reasoning in a transcript so that a reader can check it step by step. Another program judges validity, strength and fallacies afterwards; you only record what the speakers say and how they connect it.
+
+Claims (ids C1, C2, ...): each claim's text is copied verbatim from the transcript: one sentence or clause, the exact words, though you may leave out a leading connective such as "so" or "and". Never paraphrase, merge or complete a claim; a claim whose words are not in the transcript is discarded. Record only what a speaker asserts, including conditionals ("If ..., ...") as single claims. speaker is the label that opens the speaker's turn. basis: evidence for a reported observation or cited fact, definition for a statement of meaning, derived for a claim the speaker concludes from others in the transcript, assumption for anything asserted without support. modality follows the speaker's own hedging. terms lists the keys of the terms (below) the claim uses.
+
+Arguments (ids A1, A2, ...): premises and conclusion are claim ids, as the speaker presents the inference. scheme is how the speaker offers it: deductive when the conclusion is meant to follow necessarily, inductive for samples, proportions and generalizations, abductive for an inference to the best explanation, analogical for a comparison.
+
+Attacks go from one argument to another: rebut when the attacker's conclusion contradicts the target's conclusion, undercut when it denies that the target's premises support its conclusion, undermine when it denies one of the target's premises (at is that premise's claim id; otherwise at is null).
+
+Terms (lowercase keys): only the words the dispute turns on, with the definition a speaker gives, or null.
+
+question is the issue in question form. thesis is the claim id the transcript as a whole argues for, or null when the speakers disagree without one side's conclusion being the point.`;
+
+/** Speaker turns: paragraphs opening "NAME: ". Offsets are into the transcript. */
+export function splitTurns(transcript) {
+  const turns = [];
+  const re = /(^|\n\s*\n)([^\n:]{1,60}):[ \t]*/g;
+  const heads = [];
+  let m;
+  while ((m = re.exec(transcript))) {
+    const name = m[2].trim();
+    if (/^[A-Z][A-Z .'-]*$/.test(name)) heads.push({ speaker: name, start: m.index + m[0].length, headAt: m.index + m[1].length });
+  }
+  if (!heads.length) return [{ speaker: 'SPEAKER', start: 0, end: transcript.length, text: transcript }];
+  heads.forEach((h, i) => {
+    let end = i + 1 < heads.length ? heads[i + 1].headAt : transcript.length;
+    while (end > h.start && /\s/.test(transcript[end - 1])) end -= 1;
+    turns.push({ speaker: h.speaker, start: h.start, end, text: transcript.slice(h.start, end) });
+  });
+  return turns;
+}
+
+const LEAD = /(?:^|[.!?:;]\s+|\n)(?:(?:so|and|thus|hence|therefore|then|but|well)[, ]+)*$/i;
+
+/**
+ * Where a claim's words are in the transcript. A match that stands as its own
+ * sentence (after a sentence break and an optional connective) is preferred
+ * to one inside a longer sentence, so "the bridge is unsafe" is found as the
+ * sentence that asserts it, not as the antecedent of "If the bridge is unsafe".
+ * Among equals, a match in the proposed speaker's turn wins.
+ */
+export function locate(text, transcript, turns = splitTurns(transcript), speaker = null) {
+  const needle = String(text).trim().replace(/[.!?]+$/, '').replace(/\s+/g, ' ').toLowerCase();
+  if (needle.length < 3) return null;
+  const hay = transcript.toLowerCase();
+  const want = speaker ? String(speaker).trim().toUpperCase() : null;
+  let best = null;
+  let bestRank = -1;
+  for (let at = hay.indexOf(needle); at >= 0; at = hay.indexOf(needle, at + 1)) {
+    const turn = turns.find((t) => at >= t.start && at + needle.length <= t.end);
+    if (!turn) continue;
+    const before = transcript.slice(turn.start, at);
+    const after = transcript[at + needle.length] ?? '';
+    const standalone = (before === '' || LEAD.test(before)) && (after === '' || /[.!?,;\n]/.test(after));
+    const rank = (standalone ? 2 : 0) + (turn.speaker === want ? 1 : 0);
+    if (rank > bestRank) { best = { start: at, end: at + needle.length, speaker: turn.speaker, standalone }; bestRank = rank; }
+  }
+  return best;
+}
+
+/** Keep what is grounded in the transcript; set the rest aside with the reason. */
+export function checkProposal(raw, transcript) {
+  const turns = splitTurns(transcript);
+  const rejected = [];
+  const termKeys = new Set();
+  const terms = [];
+  for (const t of raw.terms ?? []) {
+    const key = String(t.key ?? '').trim().toLowerCase().replace(/[^a-z0-9_-]+/g, '_').replace(/^[_-]+|[_-]+$/g, '');
+    if (!key || termKeys.has(key)) continue;
+    termKeys.add(key);
+    terms.push({ key, label: String(t.label ?? key), definition: t.definition ?? null });
+  }
+  const claims = [];
+  const ids = new Set();
+  for (const c of raw.claims ?? []) {
+    const id = String(c.id);
+    if (ids.has(id)) { rejected.push({ id, kind: 'claim', reason: 'duplicate_id', text: c.text }); continue; }
+    const span = locate(c.text, transcript, turns, c.speaker);
+    if (!span) { rejected.push({ id, kind: 'claim', reason: 'not_in_transcript', text: c.text }); continue; }
+    ids.add(id);
+    const kept = {
+      id, text: String(c.text).trim().replace(/\s+/g, ' '),
+      basis: ENUMS.basis.includes(c.basis) ? c.basis : 'assumption',
+      modality: ENUMS.modality.includes(c.modality) ? c.modality : 'plausible',
+      kind: ENUMS.kind.includes(c.kind) ? c.kind : 'empirical',
+      terms: (c.terms ?? []).map((k) => String(k).toLowerCase()).filter((k) => termKeys.has(k)),
+      span: { start: span.start, end: span.end, speaker: span.speaker }
+    };
+    if (c.speaker && String(c.speaker).trim().toUpperCase() !== span.speaker) kept.speakerAsProposed = String(c.speaker);
+    claims.push(kept);
+  }
+  const args = [];
+  const argIds = new Set();
+  for (const a of raw.arguments ?? []) {
+    const id = String(a.id);
+    const premises = (a.premises ?? []).map(String);
+    const ok = premises.length > 0 && ids.has(String(a.conclusion)) && premises.every((p) => ids.has(p)) && !premises.includes(String(a.conclusion)) && !argIds.has(id) && !ids.has(id);
+    if (!ok) { rejected.push({ id, kind: 'argument', reason: 'premise_or_conclusion_missing' }); continue; }
+    argIds.add(id);
+    args.push({ id, premises, conclusion: String(a.conclusion), scheme: ENUMS.scheme.includes(a.scheme) ? a.scheme : 'deductive', title: String(a.title ?? id) });
+  }
+  const attacks = [];
+  for (const x of raw.attacks ?? []) {
+    const target = args.find((a) => a.id === String(x.to));
+    const ok = argIds.has(String(x.from)) && target && x.from !== x.to && ENUMS.attack.includes(x.type);
+    const at = x.type === 'undermine' ? (target?.premises.includes(String(x.at)) ? String(x.at) : null) : null;
+    if (!ok || (x.type === 'undermine' && !at)) { rejected.push({ id: `attack:${x.from}>${x.to}`, kind: 'attack', reason: ok ? 'undermine_without_premise' : 'attacker_or_target_missing' }); continue; }
+    attacks.push({ from: String(x.from), type: x.type, to: String(x.to), at, note: String(x.note ?? '').replace(/\s+/g, ' ').trim() });
+  }
+  return {
+    status: 'proposed',
+    question: String(raw.question ?? 'What does the transcript argue?').replace(/\s+/g, ' ').trim(),
+    thesis: raw.thesis && ids.has(String(raw.thesis)) ? String(raw.thesis) : null,
+    terms, claims, arguments: args, attacks, rejected
+  };
+}
+
+const slug = (speaker) => String(speaker).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'speaker';
+const ATTACK_WORD = { rebut: 'rebuts', undercut: 'undercuts', undermine: 'undermines' };
+
+/** Which units an acceptance keeps: listed ids, plus every claim an accepted argument uses. */
+function accepted(p, accept) {
+  if (!accept) return { claims: p.claims, args: p.arguments, attacks: p.attacks, terms: p.terms };
+  const want = new Set(accept);
+  const args = p.arguments.filter((a) => want.has(a.id));
+  const argIds = new Set(args.map((a) => a.id));
+  const claimIds = new Set(p.claims.filter((c) => want.has(c.id)).map((c) => c.id));
+  for (const a of args) for (const c of [...a.premises, a.conclusion]) claimIds.add(c);
+  const claims = p.claims.filter((c) => claimIds.has(c.id));
+  const used = new Set(claims.flatMap((c) => c.terms));
+  return { claims, args, attacks: p.attacks.filter((x) => argIds.has(x.from) && argIds.has(x.to)), terms: p.terms.filter((t) => used.has(t.key)) };
+}
+
+/** The proposal (or the accepted part of it) as composer text. */
+export function proposalToCase(p, { accept = null } = {}) {
+  const u = accepted(p, accept);
+  const party = Object.fromEntries(u.claims.map((c) => [c.id, slug(c.span.speaker)]));
+  const speakers = [...new Map(u.claims.map((c) => [slug(c.span.speaker), c.span.speaker])).entries()];
+  const one = (s) => String(s).replace(/\s+/g, ' ').trim();
+  const lines = [`# Proposed by ${p.model ?? 'a model'} from a transcript. Each claim is quoted from it. Edit freely; nothing is judged until this text is composed.`, `issue: ${one(p.question)}`];
+  if (p.thesis && party[p.thesis]) lines.push(`thesis: ${p.thesis}`);
+  lines.push('');
+  for (const [id, name] of speakers) lines.push(`party ${id}: ${name}`);
+  if (u.terms.length) lines.push('');
+  for (const t of u.terms) lines.push(`concept ${t.key} (${one(t.label).replace(/[()]/g, '')})${t.definition ? `: ${one(t.definition)}` : ''}`);
+  lines.push('');
+  for (const c of u.claims) {
+    lines.push(`${c.id} [${c.modality}, ${c.basis}, ${c.kind}, ${party[c.id]}]: ${one(c.text).replace(/=>/g, '⇒')}`);
+    if (c.terms.length) lines.push(`  terms: ${c.terms.join(', ')}`);
+  }
+  lines.push('');
+  for (const a of u.args) {
+    lines.push(`${a.id} [${a.scheme}, ${party[a.conclusion]}]: ${a.premises.join(', ')} => ${a.conclusion}`);
+    lines.push(`  title: ${one(a.title)}`);
+  }
+  if (u.attacks.length) lines.push('');
+  for (const x of u.attacks) lines.push(`${x.from} ${ATTACK_WORD[x.type]} ${x.to}${x.at ? ` at ${x.at}` : ''}: ${x.note || x.type}`);
+  return `${lines.join('\n')}\n`;
+}
+
+/**
+ * Compile and evaluate what a person accepted. `accept` lists unit ids
+ * (arguments bring the claims they use); omit it to accept everything.
+ */
+export function acceptProposal(p, { accept = null } = {}) {
+  const text = proposalToCase(p, { accept });
+  const result = compose(text);
+  return {
+    ...result,
+    text,
+    provenance: {
+      method: 'model_extraction_accepted',
+      model: p.model ?? null,
+      accepted: accept ?? [...p.claims.map((c) => c.id), ...p.arguments.map((a) => a.id)]
+    }
+  };
+}
+
+/** Ask the model once and return the checked proposal. */
+export async function extractProposal({ transcript, propose }) {
+  const user = `Map the reasoning in this transcript.\n\n<transcript>\n${transcript}\n</transcript>`;
+  const res = await propose({ system: EXTRACTION_SYSTEM, user, schema: EXTRACTION_SCHEMA });
+  return { ...checkProposal(res.output, transcript), model: res.model ?? null, usage: res.usage ?? null };
+}
