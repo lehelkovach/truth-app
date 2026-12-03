@@ -35,7 +35,9 @@ test('COMPOSE-002 the example evaluates: A1 entailed (green), A2 not entailed (r
   assert.equal(y.target, 'claim:C6');
   assert.match(lines[y.line.line - 1], /^C6 /);
   assert.equal(r.summary.thesis, 'established');
-  assert.equal(r.summary.red, 1);
+  // Two reds on A2: it does not follow, and so it is defeated for its form.
+  assert.equal(r.summary.red, 2);
+  assert.match(r.diagnostics.find((d) => d.code === 'ARG_REJECTED' && d.target === 'argument:A2').message, /does not follow/);
 });
 
 test('COMPOSE-003 mistakes become red diagnostics with lines, never exceptions', () => {

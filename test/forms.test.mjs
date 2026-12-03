@@ -145,7 +145,7 @@ test('FORM-009 the forms fixture replays with one of each verdict', async () => 
   assert.deepEqual(r.syllogisms, {});
 });
 
-test('FORM-010 a deductive argument whose form is invalid does not support its conclusion, and does not defeat what it attacks', () => {
+test('FORM-010 a deductive argument whose form is invalid does not support its conclusion, and does not defeat what it attacks', async () => {
   const r = compose(CASE);
   // A1 affirms the consequent: rejected for its form, so C3 has no standing support.
   assert.equal(r.evaluation.labels['argument:A1'], 'rejected');
@@ -159,6 +159,12 @@ test('FORM-010 a deductive argument whose form is invalid does not support its c
   const s = compose('C1 [certain, definition]: All dogs are mammals.\nC2 [certain, definition]: All cats are mammals.\nC3 [certain, derived]: All cats are dogs.\nC4 [certain, derived]: All cats are dogs.\nA1 [deductive]: C1, C2 => C3\nA2 [inductive]: C1, C2 => C4\n');
   assert.equal(s.evaluation.labels['argument:A1'], 'rejected');
   assert.equal(s.evaluation.labels['argument:A2'], 'accepted');
+  // The same holds when the verdict comes from the formal expressions (hermione A2, a non sequitur).
+  const h = await loadFixture(fixture('hermione'));
+  const hr = h.store.evaluate(h.commits.at(-1).id).result;
+  assert.equal(hr.labels['argument:A2'], 'rejected');
+  assert.match(hr.derivation['argument:A2'].reason, /does not follow/);
+  assert.equal(hr.labels['argument:A1'], 'accepted');
   // An invalid rebuttal does not defeat a valid argument.
   const atk = compose('C1 [certain, assumption]: If it is raining, the ground is wet.\nC2 [certain, assumption]: It is raining.\nC3 [certain, derived]: The ground is wet.\nC4 [certain, assumption]: If the hose is on, the ground is wet.\nC5 [certain, derived]: The hose is on.\nA1 [deductive]: C1, C2 => C3\nB1 [deductive]: C4, C3 => C5\nB1 undercuts A1: wet ground has another cause\n');
   assert.equal(atk.evaluation.labels['argument:B1'], 'rejected');

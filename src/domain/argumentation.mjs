@@ -235,7 +235,11 @@ export function evaluateSnapshot(snapshot, options = {}) {
     if (syl.applicable) { if (syl.validity === 'invalid') rejected[a.id] = `its form is invalid: ${syl.form}, ${syl.fallacies.map((f) => f.name).join(', ')}`; continue; }
     if (analyzeInductive(input).applicable) continue;
     const p = analyzePropositional(input);
-    if (p.applicable && p.validity === 'invalid') rejected[a.id] = `its form is invalid: ${p.fallacy?.name ?? 'the premises can be true and the conclusion false'}`;
+    if (p.applicable) { if (p.validity === 'invalid') rejected[a.id] = `its form is invalid: ${p.fallacy?.name ?? 'the premises can be true and the conclusion false'}`; continue; }
+    // Fully formalized premises and conclusion, saturated to completion, and
+    // the conclusion is not derived: the premises' own model is the counterexample.
+    const L = entails(snapshot, a);
+    if (L.complete && (L.result === 'not_entailed' || L.result === 'contradicted')) rejected[a.id] = L.result === 'contradicted' ? 'its form is invalid: the premises entail the negation of the conclusion' : 'its form is invalid: the conclusion does not follow from the premises (non sequitur)';
   }
   const result = evaluateGrounded({ arguments: args.map((a) => a.id), attacks: edges, premises, supports, independent, rejected });
   // Claims that are independently established but also argued for: report supporters.

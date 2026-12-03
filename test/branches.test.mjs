@@ -45,7 +45,7 @@ test('BRANCH-003 diagnostics carry evaluator, scope and options; dimensions stay
   assert.ok(red.explanation.options.includes('Add premise'));
   assert.ok(red.explanation.missingCondition);
   const dimA2 = ev.result.dimensions['argument:A2'];
-  assert.equal(dimA2.argument, 'accepted', 'grounded semantics: no attacker');
+  assert.equal(dimA2.argument, 'rejected', 'offered as deductive and its form is invalid, so it supports nothing (evaluator 0.4.0)');
   assert.equal(dimA2.logical, 'not_entailed', 'native logic: does not follow');
   const dimC6 = ev.result.dimensions['claim:C6'];
   assert.equal(dimC6.grounding, 'unresolved');
