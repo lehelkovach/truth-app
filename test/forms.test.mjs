@@ -66,6 +66,13 @@ test('IND-001 a statistical syllogism is rated by its quantifier, and is never c
   assert.ok(strong.questions.some((q) => /typical|reference class|other/i.test(q)));
 });
 
+test('IND-003 a term with a phrase after its head noun is the same term in singular and plural', () => {
+  const a = ind('Dana is a stronger reader', 'Most pupils in the programme are stronger readers', 'Dana is a pupil in the programme');
+  assert.equal(a.family, 'statistical_syllogism');
+  assert.equal(a.strength, 'moderate');
+  assert.equal(ind('Eli is a fluent reader', '95% of graduates of the programme are fluent readers', 'Eli is a graduate of the programme').strength, 'strong');
+});
+
 test('IND-002 a generalization from a sample is weak when the sample is small or contradicts the conclusion, and at most moderate while representativeness is unstated', () => {
   const hasty = ind('Most voters are undecided', '3 of 4 surveyed voters are undecided');
   assert.equal(hasty.family, 'generalization');

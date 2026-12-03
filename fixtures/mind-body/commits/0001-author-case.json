@@ -1,0 +1,1584 @@
+{
+  "patchVersion": "0.1",
+  "id": "patch:composed-initial",
+  "baseCommitRef": null,
+  "message": "Composed",
+  "provenance": {
+    "sourceType": "user",
+    "sourceRef": "composer",
+    "method": "manual_authoring"
+  },
+  "operations": [
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "issue:composed",
+        "kind": "issue",
+        "title": "Mind and body: materialism, dualism, idealism (answer key)",
+        "question": "Is the mind physical, non-physical, or is everything mental?"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "position:mat",
+        "kind": "position",
+        "issueRef": "issue:composed",
+        "name": "Materialism (the mind is physical)"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "position:dual",
+        "kind": "position",
+        "issueRef": "issue:composed",
+        "name": "Dualism (mind and body are distinct)"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "position:ideal",
+        "kind": "position",
+        "issueRef": "issue:composed",
+        "name": "Idealism (physical objects are ideas)"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "source:src1",
+        "kind": "source",
+        "title": "Mental Causation (Stanford Encyclopedia of Philosophy)",
+        "url": "https://plato.stanford.edu/entries/mental-causation/"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "source:src2",
+        "kind": "source",
+        "title": "Mental Causation (Stanford Encyclopedia of Philosophy)",
+        "url": "https://plato.stanford.edu/entries/mental-causation/"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "source:src3",
+        "kind": "source",
+        "title": "Physicalism (Stanford Encyclopedia of Philosophy)",
+        "url": "https://plato.stanford.edu/entries/physicalism/"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "source:src4",
+        "kind": "source",
+        "title": "Zombies (Stanford Encyclopedia of Philosophy)",
+        "url": "https://plato.stanford.edu/entries/zombies/"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "source:src5",
+        "kind": "source",
+        "title": "Qualia: The Knowledge Argument (Stanford Encyclopedia of Philosophy)",
+        "url": "https://plato.stanford.edu/entries/qualia-knowledge/"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "source:src6",
+        "kind": "source",
+        "title": "Zombies (Stanford Encyclopedia of Philosophy)",
+        "url": "https://plato.stanford.edu/entries/zombies/"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "source:src7",
+        "kind": "source",
+        "title": "Qualia: The Knowledge Argument (Stanford Encyclopedia of Philosophy)",
+        "url": "https://plato.stanford.edu/entries/qualia-knowledge/"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "source:src8",
+        "kind": "source",
+        "title": "Idealism (Stanford Encyclopedia of Philosophy)",
+        "url": "https://plato.stanford.edu/entries/idealism/"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "concept:physical",
+        "kind": "concept",
+        "label": "physical",
+        "definition": "Made of, or wholly determined by, what physics describes.",
+        "conceptKind": "concept",
+        "ksgRef": null,
+        "text": "Made of, or wholly determined by, what physics describes."
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "concept:mind",
+        "kind": "concept",
+        "label": "mind",
+        "aliases": [
+          "the mind"
+        ],
+        "definition": "Whatever thinks, feels and is conscious.",
+        "conceptKind": "concept",
+        "ksgRef": null,
+        "text": "Whatever thinks, feels and is conscious."
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "concept:zombie",
+        "kind": "concept",
+        "label": "zombie",
+        "aliases": [
+          "zombies"
+        ],
+        "definition": "A being physically identical to a person, with no conscious experience.",
+        "conceptKind": "concept",
+        "ksgRef": null,
+        "text": "A being physically identical to a person, with no conscious experience."
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "concept:conceivable",
+        "kind": "concept",
+        "label": "conceivable",
+        "definition": "Imaginable without contradiction.",
+        "conceptKind": "concept",
+        "ksgRef": null,
+        "text": "Imaginable without contradiction."
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "concept:idea",
+        "kind": "concept",
+        "label": "idea",
+        "aliases": [
+          "ideas"
+        ],
+        "definition": "Something that exists only in being perceived or thought.",
+        "conceptKind": "concept",
+        "ksgRef": null,
+        "text": "Something that exists only in being perceived or thought."
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C1",
+        "kind": "claim",
+        "text": "If the mind causes bodily movements, the mind is physical.",
+        "claimKind": "conceptual",
+        "modality": "certain",
+        "basis": "assumption",
+        "positionRef": "position:mat",
+        "sourceRefs": [
+          "source:src1"
+        ],
+        "notes": "Causal closure: every physical effect has a sufficient physical cause."
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C2",
+        "kind": "claim",
+        "text": "The mind causes bodily movements.",
+        "claimKind": "empirical",
+        "modality": "certain",
+        "basis": "evidence",
+        "positionRef": "position:mat",
+        "sourceRefs": [
+          "source:src2"
+        ]
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C3",
+        "kind": "claim",
+        "text": "The mind is physical.",
+        "claimKind": "conceptual",
+        "modality": "probable",
+        "basis": "derived",
+        "positionRef": "position:mat",
+        "terms": [
+          {
+            "symbol": "mind",
+            "conceptRef": "concept:mind"
+          },
+          {
+            "symbol": "physical",
+            "conceptRef": "concept:physical"
+          }
+        ]
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C4",
+        "kind": "claim",
+        "text": "If the mind is physical, brain damage changes the mind.",
+        "claimKind": "conceptual",
+        "modality": "certain",
+        "basis": "assumption",
+        "positionRef": "position:mat"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C5",
+        "kind": "claim",
+        "text": "Brain damage changes the mind.",
+        "claimKind": "empirical",
+        "modality": "certain",
+        "basis": "evidence",
+        "positionRef": "position:mat",
+        "sourceRefs": [
+          "source:src3"
+        ]
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C6",
+        "kind": "claim",
+        "text": "A physical mind is the simplest explanation of why changes to the brain change the mind.",
+        "claimKind": "conceptual",
+        "modality": "plausible",
+        "basis": "assumption",
+        "positionRef": "position:mat"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C7",
+        "kind": "claim",
+        "text": "If zombies are conceivable, zombies are possible.",
+        "claimKind": "conceptual",
+        "modality": "certain",
+        "basis": "assumption",
+        "positionRef": "position:dual",
+        "terms": [
+          {
+            "symbol": "zombie",
+            "conceptRef": "concept:zombie"
+          },
+          {
+            "symbol": "conceivable",
+            "conceptRef": "concept:conceivable"
+          }
+        ]
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C8",
+        "kind": "claim",
+        "text": "If zombies are possible, the mind is not physical.",
+        "claimKind": "conceptual",
+        "modality": "certain",
+        "basis": "assumption",
+        "positionRef": "position:dual",
+        "terms": [
+          {
+            "symbol": "zombie",
+            "conceptRef": "concept:zombie"
+          },
+          {
+            "symbol": "mind",
+            "conceptRef": "concept:mind"
+          },
+          {
+            "symbol": "physical",
+            "conceptRef": "concept:physical"
+          }
+        ]
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C9",
+        "kind": "claim",
+        "text": "Zombies are conceivable.",
+        "claimKind": "conceptual",
+        "modality": "plausible",
+        "basis": "assumption",
+        "positionRef": "position:dual",
+        "sourceRefs": [
+          "source:src4"
+        ],
+        "terms": [
+          {
+            "symbol": "zombie",
+            "conceptRef": "concept:zombie"
+          },
+          {
+            "symbol": "conceivable",
+            "conceptRef": "concept:conceivable"
+          }
+        ]
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C10",
+        "kind": "claim",
+        "text": "The mind is not physical.",
+        "claimKind": "conceptual",
+        "modality": "probable",
+        "basis": "derived",
+        "positionRef": "position:dual",
+        "terms": [
+          {
+            "symbol": "mind",
+            "conceptRef": "concept:mind"
+          },
+          {
+            "symbol": "physical",
+            "conceptRef": "concept:physical"
+          }
+        ]
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C11",
+        "kind": "claim",
+        "text": "If Mary learns a new fact on seeing red, the mind is not physical.",
+        "claimKind": "conceptual",
+        "modality": "certain",
+        "basis": "assumption",
+        "positionRef": "position:dual",
+        "sourceRefs": [
+          "source:src5"
+        ]
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C12",
+        "kind": "claim",
+        "text": "Mary learns a new fact on seeing red.",
+        "claimKind": "conceptual",
+        "modality": "plausible",
+        "basis": "derived",
+        "positionRef": "position:dual"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C13",
+        "kind": "claim",
+        "text": "Knowing what red looks like is knowing a fact about experience.",
+        "claimKind": "conceptual",
+        "modality": "plausible",
+        "basis": "assumption",
+        "positionRef": "position:dual"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C14",
+        "kind": "claim",
+        "text": "I cannot doubt that my mind exists, and I can doubt that my body exists.",
+        "claimKind": "conceptual",
+        "modality": "certain",
+        "basis": "assumption",
+        "positionRef": "position:dual"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C15",
+        "kind": "claim",
+        "text": "My mind is not my body.",
+        "claimKind": "conceptual",
+        "modality": "certain",
+        "basis": "derived",
+        "positionRef": "position:dual"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C16",
+        "kind": "claim",
+        "text": "A mind that acts through the brain predicts the same effects of brain damage.",
+        "claimKind": "conceptual",
+        "modality": "plausible",
+        "basis": "assumption",
+        "positionRef": "position:dual"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C17",
+        "kind": "claim",
+        "text": "The correlations do not favour a physical mind over a mind that acts through the brain.",
+        "claimKind": "conceptual",
+        "modality": "plausible",
+        "basis": "derived",
+        "positionRef": "position:dual"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C18",
+        "kind": "claim",
+        "text": "Zombies stay conceivable when every physical fact is known, and water without H2O does not.",
+        "claimKind": "conceptual",
+        "modality": "plausible",
+        "basis": "assumption",
+        "positionRef": "position:dual"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C19",
+        "kind": "claim",
+        "text": "The water case does not show that conceivable zombies are impossible.",
+        "claimKind": "conceptual",
+        "modality": "plausible",
+        "basis": "derived",
+        "positionRef": "position:dual"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C20",
+        "kind": "claim",
+        "text": "Water without H2O is conceivable and is not possible.",
+        "claimKind": "conceptual",
+        "modality": "certain",
+        "basis": "evidence",
+        "positionRef": "position:mat",
+        "sourceRefs": [
+          "source:src6"
+        ]
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C21",
+        "kind": "claim",
+        "text": "What is conceivable is not always possible.",
+        "claimKind": "conceptual",
+        "modality": "probable",
+        "basis": "derived",
+        "positionRef": "position:mat"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C22",
+        "kind": "claim",
+        "text": "What Mary gains on seeing red is an ability to recognise and imagine red.",
+        "claimKind": "conceptual",
+        "modality": "plausible",
+        "basis": "assumption",
+        "positionRef": "position:mat",
+        "sourceRefs": [
+          "source:src7"
+        ]
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C23",
+        "kind": "claim",
+        "text": "Mary does not learn a new fact on seeing red.",
+        "claimKind": "conceptual",
+        "modality": "plausible",
+        "basis": "derived",
+        "positionRef": "position:mat"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C24",
+        "kind": "claim",
+        "text": "Lois Lane can doubt that Clark Kent flies and cannot doubt that Superman flies, and they are one person.",
+        "claimKind": "conceptual",
+        "modality": "certain",
+        "basis": "evidence",
+        "positionRef": "position:mat"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C25",
+        "kind": "claim",
+        "text": "What a person can doubt about a thing does not show it is two things.",
+        "claimKind": "conceptual",
+        "modality": "certain",
+        "basis": "derived",
+        "positionRef": "position:mat"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C26",
+        "kind": "claim",
+        "text": "A mind that acts through the brain adds a second kind of thing and predicts nothing further.",
+        "claimKind": "conceptual",
+        "modality": "plausible",
+        "basis": "assumption",
+        "positionRef": "position:mat"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C27",
+        "kind": "claim",
+        "text": "A mind that acts through the brain is not as good an explanation as a physical mind.",
+        "claimKind": "conceptual",
+        "modality": "plausible",
+        "basis": "derived",
+        "positionRef": "position:mat"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C28",
+        "kind": "claim",
+        "text": "All things we perceive are ideas.",
+        "claimKind": "conceptual",
+        "modality": "certain",
+        "basis": "assumption",
+        "positionRef": "position:ideal",
+        "sourceRefs": [
+          "source:src8"
+        ],
+        "terms": [
+          {
+            "symbol": "idea",
+            "conceptRef": "concept:idea"
+          }
+        ]
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C29",
+        "kind": "claim",
+        "text": "All physical objects are things we perceive.",
+        "claimKind": "conceptual",
+        "modality": "certain",
+        "basis": "assumption",
+        "positionRef": "position:ideal"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C30",
+        "kind": "claim",
+        "text": "All physical objects are ideas.",
+        "claimKind": "conceptual",
+        "modality": "certain",
+        "basis": "derived",
+        "positionRef": "position:ideal",
+        "terms": [
+          {
+            "symbol": "idea",
+            "conceptRef": "concept:idea"
+          }
+        ]
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C31",
+        "kind": "claim",
+        "text": "The act of perceiving is in the mind, and the thing perceived need not be.",
+        "claimKind": "conceptual",
+        "modality": "plausible",
+        "basis": "assumption",
+        "positionRef": "position:mat"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C32",
+        "kind": "claim",
+        "text": "Some things we perceive are not ideas.",
+        "claimKind": "conceptual",
+        "modality": "plausible",
+        "basis": "derived",
+        "positionRef": "position:mat"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C33",
+        "kind": "claim",
+        "text": "Nothing can be conceived as existing unperceived, because to conceive it is to perceive it.",
+        "claimKind": "conceptual",
+        "modality": "plausible",
+        "basis": "assumption",
+        "positionRef": "position:ideal"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C34",
+        "kind": "claim",
+        "text": "No things we perceive are things outside the mind.",
+        "claimKind": "conceptual",
+        "modality": "plausible",
+        "basis": "derived",
+        "positionRef": "position:ideal"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:A1",
+        "kind": "argument",
+        "title": "The causal argument",
+        "premiseRefs": [
+          "claim:C1",
+          "claim:C2"
+        ],
+        "conclusionRef": "claim:C3",
+        "scheme": "deductive",
+        "strict": true,
+        "positionRef": "position:mat"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:A2",
+        "kind": "argument",
+        "title": "The naive correlation argument",
+        "premiseRefs": [
+          "claim:C4",
+          "claim:C5"
+        ],
+        "conclusionRef": "claim:C3",
+        "scheme": "deductive",
+        "strict": true,
+        "positionRef": "position:mat"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:A3",
+        "kind": "argument",
+        "title": "Inference to the best explanation of the correlations",
+        "premiseRefs": [
+          "claim:C5",
+          "claim:C6"
+        ],
+        "conclusionRef": "claim:C3",
+        "scheme": "abductive",
+        "strict": false,
+        "positionRef": "position:mat"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:D1",
+        "kind": "argument",
+        "title": "The conceivability (zombie) argument",
+        "premiseRefs": [
+          "claim:C7",
+          "claim:C8",
+          "claim:C9"
+        ],
+        "conclusionRef": "claim:C10",
+        "scheme": "deductive",
+        "strict": true,
+        "positionRef": "position:dual"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:D2",
+        "kind": "argument",
+        "title": "The knowledge argument (Mary)",
+        "premiseRefs": [
+          "claim:C11",
+          "claim:C12"
+        ],
+        "conclusionRef": "claim:C10",
+        "scheme": "deductive",
+        "strict": true,
+        "positionRef": "position:dual"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:D3",
+        "kind": "argument",
+        "title": "The argument from doubt",
+        "premiseRefs": [
+          "claim:C14"
+        ],
+        "conclusionRef": "claim:C15",
+        "scheme": "deductive",
+        "strict": true,
+        "positionRef": "position:dual"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:D4",
+        "kind": "argument",
+        "title": "What Mary learns is a fact",
+        "premiseRefs": [
+          "claim:C13"
+        ],
+        "conclusionRef": "claim:C12",
+        "scheme": "deductive",
+        "strict": true,
+        "positionRef": "position:dual"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:D5",
+        "kind": "argument",
+        "title": "The same data fit a mind that acts through the brain",
+        "premiseRefs": [
+          "claim:C16"
+        ],
+        "conclusionRef": "claim:C17",
+        "scheme": "abductive",
+        "strict": false,
+        "positionRef": "position:dual"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:D6",
+        "kind": "argument",
+        "title": "Zombies are not like water without H2O",
+        "premiseRefs": [
+          "claim:C18"
+        ],
+        "conclusionRef": "claim:C19",
+        "scheme": "deductive",
+        "strict": true,
+        "positionRef": "position:dual"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:M1",
+        "kind": "argument",
+        "title": "Conceivable is not possible (water and H2O)",
+        "premiseRefs": [
+          "claim:C20"
+        ],
+        "conclusionRef": "claim:C21",
+        "scheme": "analogical",
+        "strict": false,
+        "positionRef": "position:mat"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:M2",
+        "kind": "argument",
+        "title": "The ability reply",
+        "premiseRefs": [
+          "claim:C22"
+        ],
+        "conclusionRef": "claim:C23",
+        "scheme": "deductive",
+        "strict": true,
+        "positionRef": "position:mat"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:M3",
+        "kind": "argument",
+        "title": "The masked man",
+        "premiseRefs": [
+          "claim:C24"
+        ],
+        "conclusionRef": "claim:C25",
+        "scheme": "analogical",
+        "strict": false,
+        "positionRef": "position:mat"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:M4",
+        "kind": "argument",
+        "title": "Parsimony",
+        "premiseRefs": [
+          "claim:C26"
+        ],
+        "conclusionRef": "claim:C27",
+        "scheme": "abductive",
+        "strict": false,
+        "positionRef": "position:mat"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:I1",
+        "kind": "argument",
+        "title": "Berkeley's argument",
+        "premiseRefs": [
+          "claim:C28",
+          "claim:C29"
+        ],
+        "conclusionRef": "claim:C30",
+        "scheme": "deductive",
+        "strict": true,
+        "positionRef": "position:ideal"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:M5",
+        "kind": "argument",
+        "title": "Act and object of perception",
+        "premiseRefs": [
+          "claim:C31"
+        ],
+        "conclusionRef": "claim:C32",
+        "scheme": "deductive",
+        "strict": true,
+        "positionRef": "position:mat"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:I2",
+        "kind": "argument",
+        "title": "The master argument",
+        "premiseRefs": [
+          "claim:C33"
+        ],
+        "conclusionRef": "claim:C34",
+        "scheme": "deductive",
+        "strict": true,
+        "positionRef": "position:ideal"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "annotation:fallacy-01",
+        "kind": "annotation",
+        "annotationType": "fallacy",
+        "targetRef": "argument:I1",
+        "name": "equivocation",
+        "where": "inference",
+        "severity": "weakens",
+        "byRef": "position:mat",
+        "text": "'Things we perceive' means the perceiving in C28 and the object perceived in C29."
+      }
+    },
+    {
+      "op": "addRelation",
+      "relation": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "rel:X1",
+        "operator": "rebut",
+        "from": "argument:A1",
+        "to": "argument:D1",
+        "note": "the conclusions contradict each other"
+      }
+    },
+    {
+      "op": "addRelation",
+      "relation": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "rel:X2",
+        "operator": "rebut",
+        "from": "argument:D1",
+        "to": "argument:A1",
+        "note": "the conclusions contradict each other"
+      }
+    },
+    {
+      "op": "addRelation",
+      "relation": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "rel:X3",
+        "operator": "undermine",
+        "from": "argument:M1",
+        "to": "argument:D1",
+        "targetRef": "claim:C7",
+        "note": "conceivability does not establish possibility"
+      }
+    },
+    {
+      "op": "addRelation",
+      "relation": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "rel:X4",
+        "operator": "rebut",
+        "from": "argument:D6",
+        "to": "argument:M1",
+        "note": "the water case depends on not knowing the chemistry"
+      }
+    },
+    {
+      "op": "addRelation",
+      "relation": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "rel:X5",
+        "operator": "rebut",
+        "from": "argument:M1",
+        "to": "argument:D6",
+        "note": "the difference between the cases is what is in dispute"
+      }
+    },
+    {
+      "op": "addRelation",
+      "relation": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "rel:X6",
+        "operator": "rebut",
+        "from": "argument:M2",
+        "to": "argument:D4",
+        "note": "an ability is not a fact"
+      }
+    },
+    {
+      "op": "addRelation",
+      "relation": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "rel:X7",
+        "operator": "rebut",
+        "from": "argument:D4",
+        "to": "argument:M2",
+        "note": "knowing what red looks like is knowledge that something is so"
+      }
+    },
+    {
+      "op": "addRelation",
+      "relation": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "rel:X8",
+        "operator": "undercut",
+        "from": "argument:M3",
+        "to": "argument:D3",
+        "note": "doubt is about how a thing is presented, not about the thing"
+      }
+    },
+    {
+      "op": "addRelation",
+      "relation": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "rel:X9",
+        "operator": "undercut",
+        "from": "argument:D5",
+        "to": "argument:A3",
+        "note": "the evidence does not choose between the two accounts"
+      }
+    },
+    {
+      "op": "addRelation",
+      "relation": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "rel:X10",
+        "operator": "rebut",
+        "from": "argument:M4",
+        "to": "argument:D5",
+        "note": "the simpler account is the better explanation"
+      }
+    },
+    {
+      "op": "addRelation",
+      "relation": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "rel:X11",
+        "operator": "rebut",
+        "from": "argument:D5",
+        "to": "argument:M4",
+        "note": "simplicity is not evidence when both accounts predict the same"
+      }
+    },
+    {
+      "op": "addRelation",
+      "relation": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "rel:X12",
+        "operator": "undermine",
+        "from": "argument:M5",
+        "to": "argument:I1",
+        "targetRef": "claim:C28",
+        "note": "'what we perceive' covers the object as well as the perceiving"
+      }
+    },
+    {
+      "op": "addRelation",
+      "relation": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "rel:X13",
+        "operator": "rebut",
+        "from": "argument:I2",
+        "to": "argument:M5",
+        "note": "an unperceived object cannot even be conceived"
+      }
+    },
+    {
+      "op": "addRelation",
+      "relation": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "rel:X14",
+        "operator": "rebut",
+        "from": "argument:M5",
+        "to": "argument:I2",
+        "note": "conceiving an object is not the object being perceived"
+      }
+    }
+  ]
+}

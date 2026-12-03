@@ -1,0 +1,419 @@
+{
+  "patchVersion": "0.1",
+  "id": "patch:composed-initial",
+  "baseCommitRef": null,
+  "message": "Composed",
+  "provenance": {
+    "sourceType": "user",
+    "sourceRef": "composer",
+    "method": "manual_authoring"
+  },
+  "operations": [
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "issue:composed",
+        "kind": "issue",
+        "title": "Does the reading programme work? (inductive answer key)",
+        "question": "Does the reading programme work?",
+        "thesisRef": "claim:C2"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "position:for",
+        "kind": "position",
+        "issueRef": "issue:composed",
+        "name": "The programme works"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "position:doubt",
+        "kind": "position",
+        "issueRef": "issue:composed",
+        "name": "The evidence is weaker than it looks"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C1",
+        "kind": "claim",
+        "text": "46 of 50 sampled pupils in the programme are stronger readers.",
+        "claimKind": "empirical",
+        "modality": "certain",
+        "basis": "assumption",
+        "positionRef": "position:for"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C2",
+        "kind": "claim",
+        "text": "Most pupils in the programme are stronger readers.",
+        "claimKind": "empirical",
+        "modality": "probable",
+        "basis": "derived",
+        "positionRef": "position:for"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C3",
+        "kind": "claim",
+        "text": "3 of 4 surveyed teachers are supporters of the programme.",
+        "claimKind": "empirical",
+        "modality": "certain",
+        "basis": "assumption",
+        "positionRef": "position:for"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C4",
+        "kind": "claim",
+        "text": "Most teachers are supporters of the programme.",
+        "claimKind": "empirical",
+        "modality": "probable",
+        "basis": "derived",
+        "positionRef": "position:for"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C5",
+        "kind": "claim",
+        "text": "Dana is a pupil in the programme.",
+        "claimKind": "empirical",
+        "modality": "certain",
+        "basis": "assumption",
+        "positionRef": "position:for"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C6",
+        "kind": "claim",
+        "text": "Dana is a stronger reader.",
+        "claimKind": "empirical",
+        "modality": "probable",
+        "basis": "derived",
+        "positionRef": "position:for"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C7",
+        "kind": "claim",
+        "text": "95% of graduates of the programme are fluent readers.",
+        "claimKind": "empirical",
+        "modality": "certain",
+        "basis": "assumption",
+        "positionRef": "position:for"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C8",
+        "kind": "claim",
+        "text": "Eli is a graduate of the programme.",
+        "claimKind": "empirical",
+        "modality": "certain",
+        "basis": "assumption",
+        "positionRef": "position:for"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C9",
+        "kind": "claim",
+        "text": "Eli is a fluent reader.",
+        "claimKind": "empirical",
+        "modality": "probable",
+        "basis": "derived",
+        "positionRef": "position:for"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C10",
+        "kind": "claim",
+        "text": "The sampled pupils were picked by their own teachers.",
+        "claimKind": "empirical",
+        "modality": "certain",
+        "basis": "assumption",
+        "positionRef": "position:doubt"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C11",
+        "kind": "claim",
+        "text": "The sample of pupils is not representative of the programme.",
+        "claimKind": "empirical",
+        "modality": "probable",
+        "basis": "derived",
+        "positionRef": "position:doubt"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C12",
+        "kind": "claim",
+        "text": "All pupils in the programme are stronger readers.",
+        "claimKind": "empirical",
+        "modality": "certain",
+        "basis": "derived",
+        "positionRef": "position:for"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:A1",
+        "kind": "argument",
+        "title": "From the sample to the programme",
+        "premiseRefs": [
+          "claim:C1"
+        ],
+        "conclusionRef": "claim:C2",
+        "scheme": "inductive",
+        "strict": false,
+        "positionRef": "position:for"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:A2",
+        "kind": "argument",
+        "title": "The teachers back it",
+        "premiseRefs": [
+          "claim:C3"
+        ],
+        "conclusionRef": "claim:C4",
+        "scheme": "inductive",
+        "strict": false,
+        "positionRef": "position:for"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:A3",
+        "kind": "argument",
+        "title": "So Dana is reading better",
+        "premiseRefs": [
+          "claim:C2",
+          "claim:C5"
+        ],
+        "conclusionRef": "claim:C6",
+        "scheme": "inductive",
+        "strict": false,
+        "positionRef": "position:for"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:A4",
+        "kind": "argument",
+        "title": "So Eli reads fluently",
+        "premiseRefs": [
+          "claim:C7",
+          "claim:C8"
+        ],
+        "conclusionRef": "claim:C9",
+        "scheme": "inductive",
+        "strict": false,
+        "positionRef": "position:for"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:A5",
+        "kind": "argument",
+        "title": "It works for everyone",
+        "premiseRefs": [
+          "claim:C1"
+        ],
+        "conclusionRef": "claim:C12",
+        "scheme": "inductive",
+        "strict": false,
+        "positionRef": "position:for"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:B1",
+        "kind": "argument",
+        "title": "The sample was hand-picked",
+        "premiseRefs": [
+          "claim:C10"
+        ],
+        "conclusionRef": "claim:C11",
+        "scheme": "abductive",
+        "strict": false,
+        "positionRef": "position:doubt"
+      }
+    },
+    {
+      "op": "addRelation",
+      "relation": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "rel:X1",
+        "operator": "undercut",
+        "from": "argument:B1",
+        "to": "argument:A1",
+        "note": "a hand-picked sample does not speak for the rest"
+      }
+    }
+  ]
+}

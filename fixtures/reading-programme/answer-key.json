@@ -1,0 +1,108 @@
+{
+  "schema": "truth-answer-key",
+  "version": "0.1",
+  "note": "Written by hand from the case, as the verdict a careful reader should reach, and then compared with the evaluators. Where they first disagreed (a syllogism and two statistical syllogisms the term reader missed) the reader was fixed or the sentence reworded; the key was not bent to the output. Extraction (G6) is scored against this file and the transcript beside it.",
+  "speakers": {
+    "HEAD TEACHER": "for",
+    "GOVERNOR": "doubt"
+  },
+  "thesis": {
+    "claim": "C2",
+    "standing": "defeated"
+  },
+  "arguments": {
+    "A1": {
+      "premises": [
+        "C1"
+      ],
+      "conclusion": "C2",
+      "reasoning": "inductive",
+      "verdict": "moderate",
+      "form": null,
+      "fallacy": null,
+      "label": "defeated"
+    },
+    "A2": {
+      "premises": [
+        "C3"
+      ],
+      "conclusion": "C4",
+      "reasoning": "inductive",
+      "verdict": "weak",
+      "form": null,
+      "fallacy": "hasty_generalization",
+      "label": "stands"
+    },
+    "A3": {
+      "premises": [
+        "C2",
+        "C5"
+      ],
+      "conclusion": "C6",
+      "reasoning": "inductive",
+      "verdict": "moderate",
+      "form": null,
+      "fallacy": null,
+      "label": "defeated"
+    },
+    "A4": {
+      "premises": [
+        "C7",
+        "C8"
+      ],
+      "conclusion": "C9",
+      "reasoning": "inductive",
+      "verdict": "strong",
+      "form": null,
+      "fallacy": null,
+      "label": "stands"
+    },
+    "A5": {
+      "premises": [
+        "C1"
+      ],
+      "conclusion": "C12",
+      "reasoning": "inductive",
+      "verdict": "weak",
+      "form": null,
+      "fallacy": null,
+      "label": "stands"
+    },
+    "B1": {
+      "premises": [
+        "C10"
+      ],
+      "conclusion": "C11",
+      "reasoning": "unclassified",
+      "verdict": null,
+      "form": null,
+      "fallacy": null,
+      "label": "stands"
+    }
+  },
+  "attacks": [
+    [
+      "B1",
+      "undercut",
+      "A1"
+    ]
+  ],
+  "derived": {
+    "C2": "defeated",
+    "C4": "established",
+    "C6": "defeated",
+    "C9": "established",
+    "C11": "established",
+    "C12": "established"
+  },
+  "why": {
+    "A1": "46 of 50 is a fair sample size, rated moderate because representativeness is unstated; B1 then undercuts it.",
+    "A2": "Four teachers is too small a sample.",
+    "A3": "Moderate by 'most', but its premise C2 is defeated.",
+    "A4": "95% puts nearly every graduate among fluent readers.",
+    "A5": "'All' is contradicted by the 4 of 50 in the sample itself.",
+    "B1": "Not a form the checkers read; unattacked."
+  },
+  "knownLimit": "A2 and A5 are weak and unattacked, so they are labelled 'stands' and their conclusions 'established'. Strength and standing are separate answers; a reader must look at both.",
+  "terms": []
+}

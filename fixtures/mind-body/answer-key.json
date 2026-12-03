@@ -1,0 +1,304 @@
+{
+  "schema": "truth-answer-key",
+  "version": "0.1",
+  "note": "Written by hand from the case, as the verdict a careful reader should reach, and then compared with the evaluators. Where they first disagreed (a syllogism and two statistical syllogisms the term reader missed) the reader was fixed or the sentence reworded; the key was not bent to the output. Extraction (G6) is scored against this file and the transcript beside it.",
+  "speakers": {
+    "MATERIALIST": "mat",
+    "DUALIST": "dual",
+    "IDEALIST": "ideal"
+  },
+  "thesis": null,
+  "arguments": {
+    "A1": {
+      "premises": [
+        "C1",
+        "C2"
+      ],
+      "conclusion": "C3",
+      "reasoning": "deductive",
+      "verdict": "valid",
+      "form": "Modus ponens",
+      "fallacy": null,
+      "label": "contested"
+    },
+    "A2": {
+      "premises": [
+        "C4",
+        "C5"
+      ],
+      "conclusion": "C3",
+      "reasoning": "deductive",
+      "verdict": "invalid",
+      "form": null,
+      "fallacy": "affirming_the_consequent",
+      "label": "defeated"
+    },
+    "A3": {
+      "premises": [
+        "C5",
+        "C6"
+      ],
+      "conclusion": "C3",
+      "reasoning": "unclassified",
+      "verdict": null,
+      "form": null,
+      "fallacy": null,
+      "label": "contested"
+    },
+    "D1": {
+      "premises": [
+        "C7",
+        "C8",
+        "C9"
+      ],
+      "conclusion": "C10",
+      "reasoning": "deductive",
+      "verdict": "valid",
+      "form": null,
+      "fallacy": null,
+      "label": "contested"
+    },
+    "D2": {
+      "premises": [
+        "C11",
+        "C12"
+      ],
+      "conclusion": "C10",
+      "reasoning": "deductive",
+      "verdict": "valid",
+      "form": "Modus ponens",
+      "fallacy": null,
+      "label": "contested"
+    },
+    "D3": {
+      "premises": [
+        "C14"
+      ],
+      "conclusion": "C15",
+      "reasoning": "unclassified",
+      "verdict": null,
+      "form": null,
+      "fallacy": null,
+      "label": "defeated"
+    },
+    "D4": {
+      "premises": [
+        "C13"
+      ],
+      "conclusion": "C12",
+      "reasoning": "unclassified",
+      "verdict": null,
+      "form": null,
+      "fallacy": null,
+      "label": "contested"
+    },
+    "D5": {
+      "premises": [
+        "C16"
+      ],
+      "conclusion": "C17",
+      "reasoning": "unclassified",
+      "verdict": null,
+      "form": null,
+      "fallacy": null,
+      "label": "contested"
+    },
+    "D6": {
+      "premises": [
+        "C18"
+      ],
+      "conclusion": "C19",
+      "reasoning": "unclassified",
+      "verdict": null,
+      "form": null,
+      "fallacy": null,
+      "label": "contested"
+    },
+    "M1": {
+      "premises": [
+        "C20"
+      ],
+      "conclusion": "C21",
+      "reasoning": "unclassified",
+      "verdict": null,
+      "form": null,
+      "fallacy": null,
+      "label": "contested"
+    },
+    "M2": {
+      "premises": [
+        "C22"
+      ],
+      "conclusion": "C23",
+      "reasoning": "unclassified",
+      "verdict": null,
+      "form": null,
+      "fallacy": null,
+      "label": "contested"
+    },
+    "M3": {
+      "premises": [
+        "C24"
+      ],
+      "conclusion": "C25",
+      "reasoning": "unclassified",
+      "verdict": null,
+      "form": null,
+      "fallacy": null,
+      "label": "stands"
+    },
+    "M4": {
+      "premises": [
+        "C26"
+      ],
+      "conclusion": "C27",
+      "reasoning": "unclassified",
+      "verdict": null,
+      "form": null,
+      "fallacy": null,
+      "label": "contested"
+    },
+    "I1": {
+      "premises": [
+        "C28",
+        "C29"
+      ],
+      "conclusion": "C30",
+      "reasoning": "deductive",
+      "verdict": "valid",
+      "form": "AAA-1 Barbara",
+      "fallacy": null,
+      "label": "contested"
+    },
+    "M5": {
+      "premises": [
+        "C31"
+      ],
+      "conclusion": "C32",
+      "reasoning": "unclassified",
+      "verdict": null,
+      "form": null,
+      "fallacy": null,
+      "label": "contested"
+    },
+    "I2": {
+      "premises": [
+        "C33"
+      ],
+      "conclusion": "C34",
+      "reasoning": "unclassified",
+      "verdict": null,
+      "form": null,
+      "fallacy": null,
+      "label": "contested"
+    }
+  },
+  "annotatedFallacies": {
+    "I1": [
+      "equivocation"
+    ]
+  },
+  "attacks": [
+    [
+      "A1",
+      "rebut",
+      "D1"
+    ],
+    [
+      "D1",
+      "rebut",
+      "A1"
+    ],
+    [
+      "M1",
+      "undermine",
+      "D1"
+    ],
+    [
+      "D6",
+      "rebut",
+      "M1"
+    ],
+    [
+      "M1",
+      "rebut",
+      "D6"
+    ],
+    [
+      "M2",
+      "rebut",
+      "D4"
+    ],
+    [
+      "D4",
+      "rebut",
+      "M2"
+    ],
+    [
+      "M3",
+      "undercut",
+      "D3"
+    ],
+    [
+      "D5",
+      "undercut",
+      "A3"
+    ],
+    [
+      "M4",
+      "rebut",
+      "D5"
+    ],
+    [
+      "D5",
+      "rebut",
+      "M4"
+    ],
+    [
+      "M5",
+      "undermine",
+      "I1"
+    ],
+    [
+      "I2",
+      "rebut",
+      "M5"
+    ],
+    [
+      "M5",
+      "rebut",
+      "I2"
+    ]
+  ],
+  "derived": {
+    "C3": "open",
+    "C10": "open",
+    "C12": "open",
+    "C15": "defeated",
+    "C17": "open",
+    "C19": "open",
+    "C21": "open",
+    "C23": "open",
+    "C25": "established",
+    "C27": "open",
+    "C30": "open",
+    "C32": "open",
+    "C34": "open"
+  },
+  "why": {
+    "A1": "Modus ponens. It and the zombie argument contradict each other and neither is otherwise defeated.",
+    "A2": "Affirming the consequent: brain damage changing the mind is also what dualism with interaction predicts.",
+    "A3": "An inference to the best explanation; the checkers give no formal verdict. D5 undercuts it and D5 is itself in a standoff with M4.",
+    "D1": "Valid chain of two conditionals. Contested by A1 and by M1 on the step from conceivable to possible, which D6 disputes.",
+    "D2": "Modus ponens, but its premise C12 is itself in dispute (D4 against M2).",
+    "D3": "The masked-man reply (M3) is unanswered here, so it is defeated.",
+    "I1": "Barbara, so valid. Whether 'things we perceive' has one sense in both premises is the standing objection (annotated equivocation, and M5 against I2)."
+  },
+  "terms": [
+    "physical",
+    "mind",
+    "zombie",
+    "conceivable",
+    "idea"
+  ]
+}

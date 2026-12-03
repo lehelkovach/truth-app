@@ -60,11 +60,19 @@ function singular(word) {
   return word;
 }
 
-/** A term as compared: lower case, no leading article, head (last) word in the singular. */
+const HEAD_ENDS = new Set(['in', 'of', 'at', 'on', 'for', 'with', 'from', 'by', 'to', 'under', 'over', 'who', 'that', 'which', 'whose', 'we', 'they', 'you']);
+
+/** A term as compared: lower case, no leading article, head and last word in the singular. */
 export function normalizeTerm(text, { keepNumber = false } = {}) {
   const words = String(text).toLowerCase().replace(/[.!?;:,"]+$/g, '').trim().replace(/^(?:an?|the)\s+/, '').split(/\s+/).filter(Boolean);
   if (!words.length) return '';
-  if (!keepNumber) words[words.length - 1] = singular(words[words.length - 1]);
+  if (!keepNumber) {
+    words[words.length - 1] = singular(words[words.length - 1]);
+    // "pupils in the programme" and "a pupil in the programme" are one term:
+    // the head noun is the word before the first preposition or relative word.
+    const cut = words.findIndex((w, i) => i > 0 && HEAD_ENDS.has(w));
+    if (cut > 0) words[cut - 1] = singular(words[cut - 1]);
+  }
   return words.join(' ');
 }
 

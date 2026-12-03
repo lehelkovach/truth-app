@@ -1,0 +1,362 @@
+{
+  "patchVersion": "0.1",
+  "id": "patch:composed-initial",
+  "baseCommitRef": null,
+  "message": "Composed",
+  "provenance": {
+    "sourceType": "user",
+    "sourceRef": "composer",
+    "method": "manual_authoring"
+  },
+  "operations": [
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "issue:composed",
+        "kind": "issue",
+        "title": "Must the town close the bridge? (deductive answer key)",
+        "question": "Must the town close the bridge?",
+        "thesisRef": "claim:C3"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "position:close",
+        "kind": "position",
+        "issueRef": "issue:composed",
+        "name": "Close the bridge"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "position:open",
+        "kind": "position",
+        "issueRef": "issue:composed",
+        "name": "Keep the bridge open"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C1",
+        "kind": "claim",
+        "text": "If the bridge is unsafe, the bridge must close.",
+        "claimKind": "normative",
+        "modality": "certain",
+        "basis": "assumption",
+        "positionRef": "position:close"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C2",
+        "kind": "claim",
+        "text": "The bridge is unsafe.",
+        "claimKind": "empirical",
+        "modality": "certain",
+        "basis": "derived",
+        "positionRef": "position:close"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C3",
+        "kind": "claim",
+        "text": "The bridge must close.",
+        "claimKind": "normative",
+        "modality": "certain",
+        "basis": "derived",
+        "positionRef": "position:close"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C4",
+        "kind": "claim",
+        "text": "If the bridge is unsafe, the inspection found cracks.",
+        "claimKind": "empirical",
+        "modality": "certain",
+        "basis": "assumption",
+        "positionRef": "position:open"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C5",
+        "kind": "claim",
+        "text": "It is not the case that the inspection found cracks.",
+        "claimKind": "empirical",
+        "modality": "certain",
+        "basis": "assumption",
+        "positionRef": "position:open"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C6",
+        "kind": "claim",
+        "text": "The bridge is not unsafe.",
+        "claimKind": "empirical",
+        "modality": "certain",
+        "basis": "derived",
+        "positionRef": "position:open"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C7",
+        "kind": "claim",
+        "text": "If the bridge is unsafe, heavy trucks are banned.",
+        "claimKind": "empirical",
+        "modality": "certain",
+        "basis": "assumption",
+        "positionRef": "position:close"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C8",
+        "kind": "claim",
+        "text": "Heavy trucks are banned.",
+        "claimKind": "empirical",
+        "modality": "certain",
+        "basis": "assumption",
+        "positionRef": "position:close"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C9",
+        "kind": "claim",
+        "text": "All bridges on the cleared list are safe bridges.",
+        "claimKind": "empirical",
+        "modality": "certain",
+        "basis": "assumption",
+        "positionRef": "position:open"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C10",
+        "kind": "claim",
+        "text": "Millbridge is a bridge on the cleared list.",
+        "claimKind": "empirical",
+        "modality": "certain",
+        "basis": "assumption",
+        "positionRef": "position:open"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "claim:C11",
+        "kind": "claim",
+        "text": "Millbridge is a safe bridge.",
+        "claimKind": "empirical",
+        "modality": "certain",
+        "basis": "derived",
+        "positionRef": "position:open"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:A1",
+        "kind": "argument",
+        "title": "Unsafe bridges close",
+        "premiseRefs": [
+          "claim:C1",
+          "claim:C2"
+        ],
+        "conclusionRef": "claim:C3",
+        "scheme": "deductive",
+        "strict": true,
+        "positionRef": "position:close"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:A2",
+        "kind": "argument",
+        "title": "The truck ban shows it is unsafe",
+        "premiseRefs": [
+          "claim:C7",
+          "claim:C8"
+        ],
+        "conclusionRef": "claim:C2",
+        "scheme": "deductive",
+        "strict": true,
+        "positionRef": "position:close"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:B1",
+        "kind": "argument",
+        "title": "No cracks, so not unsafe",
+        "premiseRefs": [
+          "claim:C4",
+          "claim:C5"
+        ],
+        "conclusionRef": "claim:C6",
+        "scheme": "deductive",
+        "strict": true,
+        "positionRef": "position:open"
+      }
+    },
+    {
+      "op": "addUnit",
+      "unit": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "argument:B2",
+        "kind": "argument",
+        "title": "Bridges on the cleared list are safe",
+        "premiseRefs": [
+          "claim:C9",
+          "claim:C10"
+        ],
+        "conclusionRef": "claim:C11",
+        "scheme": "deductive",
+        "strict": true,
+        "positionRef": "position:open"
+      }
+    },
+    {
+      "op": "addRelation",
+      "relation": {
+        "status": "accepted",
+        "provenance": {
+          "sourceType": "user",
+          "sourceRef": "composer",
+          "method": "manual_authoring"
+        },
+        "id": "rel:X1",
+        "operator": "undermine",
+        "from": "argument:B1",
+        "to": "argument:A1",
+        "targetRef": "claim:C2",
+        "note": "the inspection says otherwise"
+      }
+    }
+  ]
+}

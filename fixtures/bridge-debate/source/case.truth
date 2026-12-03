@@ -1,0 +1,31 @@
+# Answer key (G5): a short deductive debate. Invented for the test; the town,
+# the bridge and the inspection are illustrative, not real.
+issue: Must the town close the bridge?
+title: Must the town close the bridge? (deductive answer key)
+thesis: C3
+
+party close: Close the bridge
+party open: Keep the bridge open
+
+C1 [certain, assumption, normative, close]: If the bridge is unsafe, the bridge must close.
+C2 [certain, derived, empirical, close]: The bridge is unsafe.
+C3 [certain, derived, normative, close]: The bridge must close.
+C4 [certain, assumption, empirical, open]: If the bridge is unsafe, the inspection found cracks.
+C5 [certain, assumption, empirical, open]: It is not the case that the inspection found cracks.
+C6 [certain, derived, empirical, open]: The bridge is not unsafe.
+C7 [certain, assumption, empirical, close]: If the bridge is unsafe, heavy trucks are banned.
+C8 [certain, assumption, empirical, close]: Heavy trucks are banned.
+C9 [certain, assumption, empirical, open]: All bridges on the cleared list are safe bridges.
+C10 [certain, assumption, empirical, open]: Millbridge is a bridge on the cleared list.
+C11 [certain, derived, empirical, open]: Millbridge is a safe bridge.
+
+A1 [deductive, close]: C1, C2 => C3
+  title: Unsafe bridges close
+A2 [deductive, close]: C7, C8 => C2
+  title: The truck ban shows it is unsafe
+B1 [deductive, open]: C4, C5 => C6
+  title: No cracks, so not unsafe
+B2 [deductive, open]: C9, C10 => C11
+  title: Bridges on the cleared list are safe
+
+B1 undermines A1 at C2: the inspection says otherwise

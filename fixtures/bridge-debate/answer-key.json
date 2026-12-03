@@ -1,0 +1,83 @@
+{
+  "schema": "truth-answer-key",
+  "version": "0.1",
+  "note": "Written by hand from the case, as the verdict a careful reader should reach, and then compared with the evaluators. Where they first disagreed (a syllogism and two statistical syllogisms the term reader missed) the reader was fixed or the sentence reworded; the key was not bent to the output. Extraction (G6) is scored against this file and the transcript beside it.",
+  "speakers": {
+    "COUNCILLOR REYES": "close",
+    "ENGINEER OKAFOR": "open"
+  },
+  "thesis": {
+    "claim": "C3",
+    "standing": "defeated"
+  },
+  "arguments": {
+    "A1": {
+      "premises": [
+        "C1",
+        "C2"
+      ],
+      "conclusion": "C3",
+      "reasoning": "deductive",
+      "verdict": "valid",
+      "form": "Modus ponens",
+      "fallacy": null,
+      "label": "defeated"
+    },
+    "A2": {
+      "premises": [
+        "C7",
+        "C8"
+      ],
+      "conclusion": "C2",
+      "reasoning": "deductive",
+      "verdict": "invalid",
+      "form": null,
+      "fallacy": "affirming_the_consequent",
+      "label": "defeated"
+    },
+    "B1": {
+      "premises": [
+        "C4",
+        "C5"
+      ],
+      "conclusion": "C6",
+      "reasoning": "deductive",
+      "verdict": "valid",
+      "form": "Modus tollens",
+      "fallacy": null,
+      "label": "stands"
+    },
+    "B2": {
+      "premises": [
+        "C9",
+        "C10"
+      ],
+      "conclusion": "C11",
+      "reasoning": "deductive",
+      "verdict": "valid",
+      "form": "AAA-1 Barbara",
+      "fallacy": null,
+      "label": "stands"
+    }
+  },
+  "attacks": [
+    [
+      "B1",
+      "undermine",
+      "A1"
+    ]
+  ],
+  "derived": {
+    "C2": "defeated",
+    "C3": "defeated",
+    "C6": "established",
+    "C11": "established"
+  },
+  "why": {
+    "A1": "Valid form, but its premise C2 rests only on A2, which is invalid, and B1 denies it.",
+    "A2": "From 'if unsafe then trucks banned' and 'trucks banned' it does not follow that the bridge is unsafe.",
+    "B1": "Modus tollens; nothing attacks it.",
+    "B2": "Barbara with a named individual; nothing attacks it."
+  },
+  "terms": []
+}

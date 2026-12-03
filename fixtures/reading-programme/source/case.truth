@@ -1,0 +1,36 @@
+# Answer key (G5): a short inductive case. Invented for the test; the school,
+# the programme and every number are illustrative, not data.
+issue: Does the reading programme work?
+title: Does the reading programme work? (inductive answer key)
+thesis: C2
+
+party for: The programme works
+party doubt: The evidence is weaker than it looks
+
+C1 [certain, assumption, empirical, for]: 46 of 50 sampled pupils in the programme are stronger readers.
+C2 [probable, derived, empirical, for]: Most pupils in the programme are stronger readers.
+C3 [certain, assumption, empirical, for]: 3 of 4 surveyed teachers are supporters of the programme.
+C4 [probable, derived, empirical, for]: Most teachers are supporters of the programme.
+C5 [certain, assumption, empirical, for]: Dana is a pupil in the programme.
+C6 [probable, derived, empirical, for]: Dana is a stronger reader.
+C7 [certain, assumption, empirical, for]: 95% of graduates of the programme are fluent readers.
+C8 [certain, assumption, empirical, for]: Eli is a graduate of the programme.
+C9 [probable, derived, empirical, for]: Eli is a fluent reader.
+C10 [certain, assumption, empirical, doubt]: The sampled pupils were picked by their own teachers.
+C11 [probable, derived, empirical, doubt]: The sample of pupils is not representative of the programme.
+C12 [certain, derived, empirical, for]: All pupils in the programme are stronger readers.
+
+A1 [inductive, for]: C1 => C2
+  title: From the sample to the programme
+A2 [inductive, for]: C3 => C4
+  title: The teachers back it
+A3 [inductive, for]: C2, C5 => C6
+  title: So Dana is reading better
+A4 [inductive, for]: C7, C8 => C9
+  title: So Eli reads fluently
+A5 [inductive, for]: C1 => C12
+  title: It works for everyone
+B1 [abductive, doubt]: C10 => C11
+  title: The sample was hand-picked
+
+B1 undercuts A1: a hand-picked sample does not speak for the rest

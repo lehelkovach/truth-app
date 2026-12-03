@@ -1,0 +1,130 @@
+# Answer key (G5): the mind-body problem. Hand-authored; every verdict below is
+# checked by hand in test/answer-keys.test.mjs. It maps textbook arguments and
+# textbook replies. It does not settle the question: where both sides have an
+# unanswered reply on record, the step is left contested.
+issue: Is the mind physical, non-physical, or is everything mental?
+title: Mind and body: materialism, dualism, idealism (answer key)
+
+party mat: Materialism (the mind is physical)
+party dual: Dualism (mind and body are distinct)
+party ideal: Idealism (physical objects are ideas)
+
+concept physical (physical): Made of, or wholly determined by, what physics describes.
+concept mind (mind): Whatever thinks, feels and is conscious.
+  aliases: the mind
+concept zombie (zombie): A being physically identical to a person, with no conscious experience.
+  aliases: zombies
+concept conceivable (conceivable): Imaginable without contradiction.
+concept idea (idea): Something that exists only in being perceived or thought.
+  aliases: ideas
+
+# ---- Materialism ----
+C1 [certain, assumption, conceptual, mat]: If the mind causes bodily movements, the mind is physical.
+  notes: Causal closure: every physical effect has a sufficient physical cause.
+  source: Mental Causation (Stanford Encyclopedia of Philosophy) | https://plato.stanford.edu/entries/mental-causation/
+C2 [certain, evidence, empirical, mat]: The mind causes bodily movements.
+  source: Mental Causation (Stanford Encyclopedia of Philosophy) | https://plato.stanford.edu/entries/mental-causation/
+C3 [probable, derived, conceptual, mat]: The mind is physical.
+  terms: mind, physical
+C4 [certain, assumption, conceptual, mat]: If the mind is physical, brain damage changes the mind.
+C5 [certain, evidence, empirical, mat]: Brain damage changes the mind.
+  source: Physicalism (Stanford Encyclopedia of Philosophy) | https://plato.stanford.edu/entries/physicalism/
+C6 [plausible, assumption, conceptual, mat]: A physical mind is the simplest explanation of why changes to the brain change the mind.
+
+A1 [deductive, mat]: C1, C2 => C3
+  title: The causal argument
+A2 [deductive, mat]: C4, C5 => C3
+  title: The naive correlation argument
+A3 [abductive, mat]: C5, C6 => C3
+  title: Inference to the best explanation of the correlations
+
+# ---- Dualism ----
+C7 [certain, assumption, conceptual, dual]: If zombies are conceivable, zombies are possible.
+  terms: zombie, conceivable
+C8 [certain, assumption, conceptual, dual]: If zombies are possible, the mind is not physical.
+  terms: zombie, mind, physical
+C9 [plausible, assumption, conceptual, dual]: Zombies are conceivable.
+  terms: zombie, conceivable
+  source: Zombies (Stanford Encyclopedia of Philosophy) | https://plato.stanford.edu/entries/zombies/
+C10 [probable, derived, conceptual, dual]: The mind is not physical.
+  terms: mind, physical
+C11 [certain, assumption, conceptual, dual]: If Mary learns a new fact on seeing red, the mind is not physical.
+  source: Qualia: The Knowledge Argument (Stanford Encyclopedia of Philosophy) | https://plato.stanford.edu/entries/qualia-knowledge/
+C12 [plausible, derived, conceptual, dual]: Mary learns a new fact on seeing red.
+C13 [plausible, assumption, conceptual, dual]: Knowing what red looks like is knowing a fact about experience.
+C14 [certain, assumption, conceptual, dual]: I cannot doubt that my mind exists, and I can doubt that my body exists.
+C15 [certain, derived, conceptual, dual]: My mind is not my body.
+C16 [plausible, assumption, conceptual, dual]: A mind that acts through the brain predicts the same effects of brain damage.
+C17 [plausible, derived, conceptual, dual]: The correlations do not favour a physical mind over a mind that acts through the brain.
+C18 [plausible, assumption, conceptual, dual]: Zombies stay conceivable when every physical fact is known, and water without H2O does not.
+C19 [plausible, derived, conceptual, dual]: The water case does not show that conceivable zombies are impossible.
+
+D1 [deductive, dual]: C7, C8, C9 => C10
+  title: The conceivability (zombie) argument
+D2 [deductive, dual]: C11, C12 => C10
+  title: The knowledge argument (Mary)
+D3 [deductive, dual]: C14 => C15
+  title: The argument from doubt
+D4 [deductive, dual]: C13 => C12
+  title: What Mary learns is a fact
+D5 [abductive, dual]: C16 => C17
+  title: The same data fit a mind that acts through the brain
+D6 [deductive, dual]: C18 => C19
+  title: Zombies are not like water without H2O
+
+# ---- Materialist replies ----
+C20 [certain, evidence, conceptual, mat]: Water without H2O is conceivable and is not possible.
+  source: Zombies (Stanford Encyclopedia of Philosophy) | https://plato.stanford.edu/entries/zombies/
+C21 [probable, derived, conceptual, mat]: What is conceivable is not always possible.
+C22 [plausible, assumption, conceptual, mat]: What Mary gains on seeing red is an ability to recognise and imagine red.
+  source: Qualia: The Knowledge Argument (Stanford Encyclopedia of Philosophy) | https://plato.stanford.edu/entries/qualia-knowledge/
+C23 [plausible, derived, conceptual, mat]: Mary does not learn a new fact on seeing red.
+C24 [certain, evidence, conceptual, mat]: Lois Lane can doubt that Clark Kent flies and cannot doubt that Superman flies, and they are one person.
+C25 [certain, derived, conceptual, mat]: What a person can doubt about a thing does not show it is two things.
+C26 [plausible, assumption, conceptual, mat]: A mind that acts through the brain adds a second kind of thing and predicts nothing further.
+C27 [plausible, derived, conceptual, mat]: A mind that acts through the brain is not as good an explanation as a physical mind.
+
+M1 [analogical, mat]: C20 => C21
+  title: Conceivable is not possible (water and H2O)
+M2 [deductive, mat]: C22 => C23
+  title: The ability reply
+M3 [analogical, mat]: C24 => C25
+  title: The masked man
+M4 [abductive, mat]: C26 => C27
+  title: Parsimony
+
+# ---- Idealism ----
+C28 [certain, assumption, conceptual, ideal]: All things we perceive are ideas.
+  terms: idea
+  source: Idealism (Stanford Encyclopedia of Philosophy) | https://plato.stanford.edu/entries/idealism/
+C29 [certain, assumption, conceptual, ideal]: All physical objects are things we perceive.
+C30 [certain, derived, conceptual, ideal]: All physical objects are ideas.
+  terms: idea
+C31 [plausible, assumption, conceptual, mat]: The act of perceiving is in the mind, and the thing perceived need not be.
+C32 [plausible, derived, conceptual, mat]: Some things we perceive are not ideas.
+C33 [plausible, assumption, conceptual, ideal]: Nothing can be conceived as existing unperceived, because to conceive it is to perceive it.
+C34 [plausible, derived, conceptual, ideal]: No things we perceive are things outside the mind.
+
+I1 [deductive, ideal]: C28, C29 => C30
+  title: Berkeley's argument
+M5 [deductive, mat]: C31 => C32
+  title: Act and object of perception
+I2 [deductive, ideal]: C33 => C34
+  title: The master argument
+
+# ---- Attacks ----
+A1 rebuts D1: the conclusions contradict each other
+D1 rebuts A1: the conclusions contradict each other
+M1 undermines D1 at C7: conceivability does not establish possibility
+D6 rebuts M1: the water case depends on not knowing the chemistry
+M1 rebuts D6: the difference between the cases is what is in dispute
+M2 rebuts D4: an ability is not a fact
+D4 rebuts M2: knowing what red looks like is knowledge that something is so
+M3 undercuts D3: doubt is about how a thing is presented, not about the thing
+D5 undercuts A3: the evidence does not choose between the two accounts
+M4 rebuts D5: the simpler account is the better explanation
+D5 rebuts M4: simplicity is not evidence when both accounts predict the same
+M5 undermines I1 at C28: 'what we perceive' covers the object as well as the perceiving
+I2 rebuts M5: an unperceived object cannot even be conceived
+M5 rebuts I2: conceiving an object is not the object being perceived
+fallacy I1 equivocation [inference, weakens, mat]: 'Things we perceive' means the perceiving in C28 and the object perceived in C29.

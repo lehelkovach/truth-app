@@ -49,8 +49,8 @@ core types when LS1 lands. Nothing here builds a language or code renderer.
 | **G3** KnowShowGo is the store | Save a case to KnowShowGo and build the same map from KnowShowGo alone: terms as Concepts (noun, verb, definition), claims as Propositions with subject / predicate / object, arguments with premises and conclusion, attacks as relations, every node carrying its KnowShowGo id. Tested against the real engine in memory | `test/ksg-roundtrip.test.mjs` | ✅ 2026-12-03 |
 | **G4** Logic flow chart | The map drawn as a flow chart you click through: a conclusion opens its premises, an inference opens its form, verdict, fallacy and counterexample, a term opens its definition and every claim using it. One self-contained component, driven by a browser test | `test/viewer.e2e.test.mjs` (Playwright) | ✅ 2026-12-03 |
 | **G4b** On knowshowgo.com | The same component mounted in the KnowShowGo viewer (`knowshowgo-token-viewer`): open an argument by its KnowShowGo id and see the flow chart built from the stored objects. Deploying it to knowshowgo.com needs the owner's word | `tests/integration/argument_flow.test.mjs` in that repo | ✅ built and tested 2026-12-03 on branch `ccr-c430a2d4-szzdsj` of the viewer; **not deployed** (needs the owner's word, and the host needs a TruthApp checkout beside the viewer) |
-| **G5** Answer keys | Three hand-authored cases with every claim, term, argument, attack and verdict checked by hand: a short deductive debate, an inductive one, and the mind-body case (materialism, idealism, dualism). These are what extraction is scored against | `test/answer-keys.test.mjs` | next |
-| **G6** Transcript in | Paste a transcript: a model proposes claims, terms, arguments and attacks, each tied to the span of text it came from; you accept or edit; only accepted units are judged. Scored against G5 (claims found, arguments matched, spans correct) with n and method in a report. First gate that spends model budget | `test/extract.test.mjs` + `.AGENT/reports/` | after G5 |
+| **G5** Answer keys | Three hand-authored cases with every claim, term, argument, attack and verdict checked by hand: a short deductive debate, an inductive one, and the mind-body case (materialism, idealism, dualism). These are what extraction is scored against | `test/answer-keys.test.mjs` | ✅ 2026-12-03 |
+| **G6** Transcript in | Paste a transcript: a model proposes claims, terms, arguments and attacks, each tied to the span of text it came from; you accept or edit; only accepted units are judged. Scored against G5 (claims found, arguments matched, spans correct) with n and method in a report. First gate that spends model budget | `test/extract.test.mjs` + `.AGENT/reports/` | next |
 | **G7** Debates and video | Speakers as parties, replies as attacks, the attack graph stored in KnowShowGo (its rung IR4); a YouTube link fetched to a transcript and run through G6 | `test/debate.test.mjs` | after G6 |
 | **G8** Shareable | A public, read-only link to a mapped argument | — | after G7; needs the owner's word to publish |
 
@@ -99,6 +99,25 @@ with the same `flowchart.mjs`. Every KnowShowGo id in the panel links to that
 object in the viewer's explorer, and a `TruthCase` object in the explorer
 links to its chart. TruthApp is a `file:../truth-app` dependency there, like
 the client SDK.
+
+### The G5 answer keys
+
+Three cases under `fixtures/`, each with `source/transcript.txt` (the prose a
+reader or a model starts from), `source/case.truth` (the hand mapping) and
+`answer-key.json` (premises, conclusion, kind of reasoning, verdict, form or
+fallacy and label for every argument; every attack; the standing of every
+derived claim; a line of why for the steps that need one).
+
+| Case | What it covers |
+|---|---|
+| `bridge-debate` | Deductive: modus ponens that is valid but defeated through its premise, affirming the consequent, modus tollens, a Barbara syllogism |
+| `reading-programme` | Inductive: generalization from a sample (moderate, then undercut), hasty generalization, statistical syllogisms (strong, moderate), "all" overstated from a sample |
+| `mind-body` | Materialism, dualism, idealism: 34 claims, 16 arguments, 14 attacks. Causal argument, zombie argument, Mary, the argument from doubt, Berkeley's argument, and the textbook replies. Most steps end contested because both sides have an unanswered reply on record; it maps the dispute and does not settle it |
+
+The invented cases say so in their files; their numbers are illustrative.
+One thing the inductive key records as a known limit: a weak inductive
+argument that nobody attacks is labelled "stands" and its conclusion
+"established". Strength and standing are separate answers today.
 
 ### Where the viewer lives
 
