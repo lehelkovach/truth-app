@@ -91,6 +91,7 @@ viewer is not planned.
 | How strongly do the premises support it? (inductive only) | strong / moderate / weak, with the reason and open critical questions | `forms.inductive` |
 | Do the premises stand in this case? | sound / unsound / undetermined | from the attack graph |
 | Does the argument survive the attacks made on it? | stands / defeated / contested | grounded argumentation |
+| | An argument offered as deductive whose form is decided invalid is defeated before any attack is weighed: it does not support its conclusion and does not defeat what it attacks (evaluator 0.4.0, 2026-12-03). The same sentences offered as inductive are left to the attack graph | |
 | Are the terms used in one sense? | resolved / ambiguous / equivocation | grounding |
 
 ## Known limits carried forward

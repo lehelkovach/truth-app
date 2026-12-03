@@ -25,7 +25,7 @@ import { analyzeSyllogism, soundnessOf } from '../logic/syllogism.mjs';
 import { analyzeInductive, analyzePropositional } from '../logic/forms.mjs';
 
 export const EVALUATOR_ID = 'truth.native';
-export const EVALUATOR_VERSION = '0.3.0';
+export const EVALUATOR_VERSION = '0.4.0';
 
 export const MODALITIES = ['speculative', 'possible', 'plausible', 'probable', 'certain'];
 const ATTACK_OPERATORS = ['attacks', 'rebut', 'undercut', 'undermine'];
@@ -42,15 +42,18 @@ export function modalityRank(m) {
  *   arguments concluding that claim; `independent` lists claims established
  *   without argument. Omit the last three for a plain Dung framework.
  */
-export function evaluateGrounded({ arguments: args, attacks, premises = {}, supports = {}, independent = new Set() }) {
+export function evaluateGrounded({ arguments: args, attacks, premises = {}, supports = {}, independent = new Set(), rejected = {} }) {
   const indep = independent instanceof Set ? independent : new Set(independent);
-  const label = Object.fromEntries(args.map((a) => [a, 'undecided']));
+  // `rejected[arg]` is a reason an argument fails before any attack is weighed
+  // (its deductive form is invalid). It neither supports nor defeats.
+  const label = Object.fromEntries(args.map((a) => [a, a in rejected ? 'rejected' : 'undecided']));
   const attackers = Object.fromEntries(args.map((a) => [a, []]));
   for (const { from, to } of attacks) {
     if (!(to in attackers) || !(from in label)) continue;
     if (!attackers[to].includes(from)) attackers[to].push(from);
   }
   const derivation = {};
+  for (const a of args) if (a in rejected) derivation[a] = { label: 'rejected', round: 0, reason: rejected[a], attackers: [...attackers[a]] };
   const claimStatus = (claim) => {
     if (indep.has(claim) || !(claim in supports)) return supports[claim] ? 'open' : indep.has(claim) ? 'established' : 'defeated';
     const sup = supports[claim];
@@ -218,7 +221,23 @@ export function evaluateSnapshot(snapshot, options = {}) {
     else independent.add(c.id);
   }
   for (const a of unitsOfKind(snapshot, 'assumption')) independent.add(a.id);
-  const result = evaluateGrounded({ arguments: args.map((a) => a.id), attacks: edges, premises, supports, independent });
+  // An argument offered as deductive whose form is decided invalid (syllogistic
+  // rules or truth table) is rejected before attacks are weighed. Arguments
+  // the evaluators cannot read, and inductive ones, are left to the attack graph.
+  const rejected = {};
+  for (const a of args) {
+    if (a.scheme !== 'deductive') continue;
+    const texts = a.premiseRefs.map((id) => snapshot.units[id]?.text);
+    const conclusion = snapshot.units[a.conclusionRef]?.text;
+    if (!texts.length || [...texts, conclusion].some((t) => typeof t !== 'string')) continue;
+    const input = { premises: texts, conclusion };
+    const syl = texts.length === 2 ? analyzeSyllogism(input) : { applicable: false };
+    if (syl.applicable) { if (syl.validity === 'invalid') rejected[a.id] = `its form is invalid: ${syl.form}, ${syl.fallacies.map((f) => f.name).join(', ')}`; continue; }
+    if (analyzeInductive(input).applicable) continue;
+    const p = analyzePropositional(input);
+    if (p.applicable && p.validity === 'invalid') rejected[a.id] = `its form is invalid: ${p.fallacy?.name ?? 'the premises can be true and the conclusion false'}`;
+  }
+  const result = evaluateGrounded({ arguments: args.map((a) => a.id), attacks: edges, premises, supports, independent, rejected });
   // Claims that are independently established but also argued for: report supporters.
   const verdicts = {};
   for (const c of unitsOfKind(snapshot, 'claim')) {
