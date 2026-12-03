@@ -401,6 +401,12 @@ export function createFakeKsgClient({ release = 'v0.2.20' } = {}) {
       this.assertions.push({ id, ...args });
       return { id };
     },
+    async list_objects({ category = null, limit = 100 } = {}) {
+      // Latest version of each lineage, like the real service.
+      const latest = new Map();
+      for (const [uuid, o] of objects) if (!category || o.category_name === category) latest.set(o.object_lineage_key ?? uuid, { uuid, title: o.title, category: o.category_name, objectLineageKey: o.object_lineage_key ?? null });
+      return [...latest.values()].slice(0, limit);
+    },
     async get_assertions({ subject = null, uuid = null } = {}) {
       if (uuid) return this.assertions.filter((x) => x.id === uuid).map((x) => ({ uuid: x.id, subject: x.subject, predicate: x.predicate, object: x.obj }));
       const obj = objects.get(subject);

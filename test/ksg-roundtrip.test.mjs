@@ -8,6 +8,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createKsgAdapter, createFakeKsgClient } from '../src/adapters/ksg.mjs';
 import { readCase } from '../src/adapters/ksg-reader.mjs';
+import { listCases, caseMap } from '../src/services/viewer-service.mjs';
 import { loadFixture } from '../src/adapters/local-fixture-store.mjs';
 import { evaluateSnapshot } from '../src/domain/argumentation.mjs';
 import { buildArgumentMap } from '../src/services/argument-map.mjs';
@@ -95,6 +96,25 @@ const cases = (make, skip = false) => {
         assert.ok(repair.snapshot.units['claim:C7'] && !two.remote.snapshot.units['claim:C7']);
         assert.notEqual(repair.ksgIds['argument:A2'], two.remote.ksgIds['argument:A2']);
       } finally { await env2.close(); }
+    } finally { await env.close(); }
+  });
+
+  test(`RT-005 ${make.label}: a viewer lists the stored cases and gets the map of one by its KnowShowGo id`, { skip }, async () => {
+    const env = await make();
+    try {
+      const { local, ksg } = await roundTrip(env.client, 'hermione');
+      const list = await listCases({ client: env.client });
+      assert.deepEqual(list.map((c) => `${c.project}@${c.branch}`), ['repo:hermione@main', 'repo:hermione@repair']);
+      assert.equal(list[0].uuid, ksg.caseUuid('main'), 'the latest version of the main case');
+      const got = await caseMap({ client: env.client, caseUuid: list[0].uuid });
+      assert.equal(got.project.id, 'repo:hermione');
+      assert.deepEqual(got.problems, []);
+      const a1 = got.map.nodes.find((n) => n.id === 'argument:A1');
+      assert.equal(a1.form, 'AAA-1 Barbara');
+      assert.equal(a1.verdict, 'valid');
+      assert.equal(got.map.nodes.find((n) => n.id === 'argument:A2').label, 'defeated');
+      assert.equal(got.map.nodes.length, buildArgumentMap({ snapshot: local, evaluation: evaluateSnapshot(local) }).nodes.length);
+      for (const n of got.map.nodes) assert.match(n.ids.ksg ?? '', UUID, `${n.id} carries its KnowShowGo id`);
     } finally { await env.close(); }
   });
 };

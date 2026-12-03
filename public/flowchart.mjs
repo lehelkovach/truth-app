@@ -1,7 +1,7 @@
 /**
  * The logic flow chart: one self-contained module, no imports, no library.
  *
- *   mountFlowChart(element, map, { selected, onSelect })  draws an argument
+ *   mountFlowChart(element, map, { selected, onSelect, view, ksgHref })  draws an argument
  *   map (src/services/argument-map.mjs) and answers clicks.
  *   layoutFlow(map), drill(map, id), trace(map, claimId) are pure and run in
  *   Node as well, which is how they are tested.
@@ -9,7 +9,9 @@
  * Reading direction is the direction of the reasoning: premises on top, the
  * inference under them, its conclusion under that. Terms are not boxes; they
  * open from the claims that use them. The component only displays what the
- * evaluators decided; it computes no verdict.
+ * evaluators decided; it computes no verdict. Colours are the component's own
+ * (`--tf-*`), light or dark by the reader's system setting unless `theme` is
+ * given, so it looks the same on any host page.
  */
 
 const byId = (map, id) => map.nodes.find((n) => n.id === id) ?? null;
@@ -130,7 +132,10 @@ export function layoutFlow(map, { only = null, perRow = 4 } = {}) {
 /* ---------- drawing (browser only below this line) ---------- */
 
 const CSS = `
-.tf{--tf-bg:var(--bg,#fbfaf7);--tf-fg:var(--fg,#1c1b19);--tf-muted:var(--muted,#6b6862);--tf-card:var(--card,#fff);--tf-line:var(--line,#d9d4c8);--tf-green:var(--green,#2e7d32);--tf-red:var(--red,#b3261e);--tf-yellow:var(--yellow,#b26a00);--tf-accent:var(--accent,#3b5bdb);--tf-soft:var(--soft,#f1efe9);display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:0;color:var(--tf-fg);font:13px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:0;height:100%}
+.tf{--tf-bg:#fbfaf7;--tf-fg:#1c1b19;--tf-muted:#6b6862;--tf-card:#fff;--tf-line:#d9d4c8;--tf-green:#2e7d32;--tf-red:#b3261e;--tf-yellow:#b26a00;--tf-accent:#3b5bdb;--tf-soft:#f1efe9}
+@media (prefers-color-scheme:dark){.tf:not([data-tf-theme="light"]){--tf-bg:#141414;--tf-fg:#ecebe6;--tf-muted:#a09d95;--tf-card:#1e1e1e;--tf-line:#3a3a3a;--tf-green:#66bb6a;--tf-red:#ef5350;--tf-yellow:#ffb74d;--tf-accent:#8fa4ff;--tf-soft:#2a2a2a}}
+.tf[data-tf-theme="dark"]{--tf-bg:#141414;--tf-fg:#ecebe6;--tf-muted:#a09d95;--tf-card:#1e1e1e;--tf-line:#3a3a3a;--tf-green:#66bb6a;--tf-red:#ef5350;--tf-yellow:#ffb74d;--tf-accent:#8fa4ff;--tf-soft:#2a2a2a}
+.tf{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:0;color:var(--tf-fg);font:13px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:0;height:100%}
 .tf *{box-sizing:border-box}
 .tf-scroll{overflow:auto;background:var(--tf-bg);min-height:320px}
 .tf-canvas{position:relative;margin:0 auto}
@@ -152,7 +157,7 @@ const CSS = `
 .tf-side{border-left:1px solid var(--tf-line);background:var(--tf-card);overflow:auto;padding:12px 14px;min-height:0}
 .tf-detail h2{font-size:15px;margin:0 0 6px}.tf-detail h4{margin:14px 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--tf-muted)}
 .tf-detail p{margin:4px 0}.tf-detail ul{margin:4px 0;padding-left:18px}.tf-detail li{margin:3px 0}
-.tf-b{display:inline-block;font:600 10px/1 system-ui;letter-spacing:.04em;text-transform:uppercase;padding:4px 7px;border-radius:999px;color:#fff;background:var(--tf-muted);margin:0 4px 4px 0}
+.tf-b{display:inline-block;font:600 10px/1 system-ui;letter-spacing:.04em;text-transform:uppercase;padding:4px 7px;border-radius:999px;color:var(--tf-card);background:var(--tf-muted);margin:0 4px 4px 0}
 .tf-b.tf-green{background:var(--tf-green)}.tf-b.tf-red{background:var(--tf-red)}.tf-b.tf-yellow{background:var(--tf-yellow)}
 .tf-detail [data-go]{color:var(--tf-accent);cursor:pointer;text-decoration:underline;text-underline-offset:2px;font:inherit}
 .tf-views button{font:inherit;font-size:11px;border:1px solid var(--tf-line);background:var(--tf-card);color:var(--tf-fg);padding:3px 9px;cursor:pointer}.tf-views button:first-child{border-radius:6px 0 0 6px}.tf-views button:last-child{border-radius:0 6px 6px 0;border-left:0}.tf-views button.tf-on{background:var(--tf-fg);color:var(--tf-card)}
@@ -173,8 +178,10 @@ const LABEL = { stands: 'green', defeated: 'red', contested: 'yellow' };
 const VERDICT = { valid: 'green', strong: 'green', conditionally_valid: 'yellow', moderate: 'yellow', invalid: 'red', weak: 'red' };
 const words = (s) => String(s ?? '').replace(/_/g, ' ');
 
+let ksgLink = null; // set per mount: (uuid) => address of that object in a KnowShowGo viewer
 function idLines(n) {
-  return `<p class="tf-id">id ${esc(n.ids?.local ?? n.id)}${n.ids?.ksg ? `<br>KnowShowGo ${esc(n.ids.ksg)}` : ''}</p>`;
+  const k = n.ids?.ksg;
+  return `<p class="tf-id">id ${esc(n.ids?.local ?? n.id)}${k ? `<br>KnowShowGo ${ksgLink ? `<a class="tf-ksg" href="${esc(ksgLink(k))}">${esc(k)}</a>` : esc(k)}` : ''}</p>`;
 }
 function inferenceLine(i) {
   const what = [i.reasoning !== 'unclassified' ? i.reasoning : null, i.verdict ? words(i.verdict) : null, i.form].filter(Boolean).join(', ');
@@ -233,7 +240,7 @@ function pathOf(map, id) {
   return new Set(d.usedBy.map((c) => c.id));
 }
 
-export function mountFlowChart(el, map, { selected = null, onSelect = null, view = null, onView = null } = {}) {
+export function mountFlowChart(el, map, { selected = null, onSelect = null, view = null, onView = null, ksgHref = null, theme = null } = {}) {
   const doc = el.ownerDocument;
   if (!doc.getElementById('tf-style')) { const st = doc.createElement('style'); st.id = 'tf-style'; st.textContent = CSS; doc.head.appendChild(st); }
   const node = Object.fromEntries(map.nodes.map((n) => [n.id, n]));
@@ -267,7 +274,7 @@ export function mountFlowChart(el, map, { selected = null, onSelect = null, view
     for (const x of [...set]) if (node[x]?.kind === 'inference') for (const e of map.edges) if ((e.role === 'premise' && e.to === x) || (e.role === 'concludes' && e.from === x)) set.add(e.role === 'premise' ? e.from : e.to);
     return set;
   };
-  el.innerHTML = `<div class="tf"><div class="tf-scroll"><div class="tf-legend"><span class="tf-views"><button type="button" data-view="line">One line of reasoning</button><button type="button" data-view="all">Whole case</button></span><span><i style="background:var(--tf-green)"></i>holds</span><span><i style="background:var(--tf-yellow)"></i>review</span><span><i style="background:var(--tf-red)"></i>fails</span><span>dashed box: assumption</span><span>rounded: step of reasoning</span><span style="color:var(--tf-red)">- - attack</span><span>Reasoning runs top to bottom.</span></div><div class="tf-canvas"></div></div><aside class="tf-side"><div class="tf-detail"></div></aside></div>`;
+  el.innerHTML = `<div class="tf"${theme ? ` data-tf-theme="${esc(theme)}"` : ''}><div class="tf-scroll"><div class="tf-legend"><span class="tf-views"><button type="button" data-view="line">One line of reasoning</button><button type="button" data-view="all">Whole case</button></span><span><i style="background:var(--tf-green)"></i>holds</span><span><i style="background:var(--tf-yellow)"></i>review</span><span><i style="background:var(--tf-red)"></i>fails</span><span>dashed box: assumption</span><span>rounded: step of reasoning</span><span style="color:var(--tf-red)">- - attack</span><span>Reasoning runs top to bottom.</span></div><div class="tf-canvas"></div></div><aside class="tf-side"><div class="tf-detail"></div></aside></div>`;
   const canvas = el.querySelector('.tf-canvas');
   const detail = el.querySelector('.tf-detail');
   const draw = () => {
@@ -308,6 +315,7 @@ export function mountFlowChart(el, map, { selected = null, onSelect = null, view
       p.classList.toggle('tf-path', on && !p.classList.contains('tf-attacks'));
       p.classList.toggle('tf-dim', !!path && !on);
     }
+    ksgLink = ksgHref;
     detail.innerHTML = current ? detailHtml(map, current) : `${map.summary?.thesis && node[map.summary.thesis] ? `<h2>${esc(node[map.summary.thesis].label)}</h2>${badge(map.summary.thesisStanding, STANDING[map.summary.thesisStanding])}${badge('thesis')}<p>${go(node[map.summary.thesis], 'Open the thesis and what it rests on')}</p>` : ''}${map.summary?.problems?.length ? `<h4>Steps that fail</h4><ul>${map.summary.problems.map((p) => `<li>${go(p, `${short(p.id)} ${p.title ?? ''}`)}${p.fallacies?.length ? ` <span class="tf-id">${esc(p.fallacies.join(', '))}</span>` : ''}</li>`).join('')}</ul>` : ''}${map.summary?.assumptions?.length ? `<h4>Assumptions the thesis rests on</h4><ul>${map.summary.assumptions.map((a) => `<li>${go(a)}</li>`).join('')}</ul>` : ''}<p class="tf-id">Click a box to see what it says and what it rests on.</p>`;
     if (scroll && current && at[current]) el.querySelector('.tf-node.tf-selected')?.scrollIntoView({ block: 'center', inline: 'center' });
     if (!silent && onSelect) onSelect(current);
