@@ -81,7 +81,7 @@ UI shows them side by side rather than folding them into one score:
 
 | Dimension | Values | From |
 |---|---|---|
-| Argument state | stands / defeated / contested | grounded argumentation over declared attacks |
+| Argument state | stands / defeated / contested | grounded argumentation over declared attacks; an argument offered as deductive whose form is decided invalid is defeated before attacks are weighed |
 | Logical result | entailed / not entailed / contradicted / outside coverage | native evaluator over KnowShowGo Logic IR, with a proof or a missing condition |
 | Syllogistic form | valid / valid only with existential import / invalid, with mood, figure and the rule broken; soundness kept apart | categorical syllogism evaluator, read from the plain sentences (no hand-written logic) |
 | Propositional form | valid / invalid, with the form (modus ponens, modus tollens, hypothetical or disjunctive syllogism) or the fallacy (affirming the consequent, denying the antecedent, affirming a disjunct) named and a counterexample | truth table over if / then / or / not read from the plain sentences |
@@ -121,6 +121,15 @@ npm run serve     # builds public/data/*.json from every fixture, serves http://
 A static page with issue, history, graph, arguments, diagnostics, logic,
 concepts and compare panels, and an inspector for any node. It renders a
 precomputed bundle and computes nothing itself.
+
+**Logic flow chart** (`/flow.html`, linked from the header): the same case
+drawn as a chart you click through. Premises sit above each step of reasoning
+and its conclusion below; a click on a conclusion shows what it rests on, a
+click on a step shows deductive or inductive, its form, verdict, fallacy and
+counterexample, and a click on a term shows its definition and every claim
+that uses it. You can also type an argument into the box on that page and
+have it drawn without saving it. The chart is one file, `public/flowchart.mjs`,
+so another site can mount it.
 
 The **Compose** tab is the editor: write a case in the readable subset
 (`docs/COMPOSER.md`) and it is validated and evaluated as you type, with

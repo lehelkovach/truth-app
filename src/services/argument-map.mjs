@@ -15,6 +15,7 @@
  */
 
 import { FALLACIES } from '../domain/fallacies.mjs';
+import { drill, trace } from '../../public/flowchart.mjs';
 
 const WORD = { accepted: 'stands', rejected: 'defeated', undecided: 'contested' };
 
@@ -103,52 +104,5 @@ export function buildArgumentMap({ snapshot, evaluation, ksgIds = {} }) {
   return map;
 }
 
-const byId = (map, id) => map.nodes.find((n) => n.id === id) ?? null;
-const into = (map, id, role) => map.edges.filter((e) => e.to === id && e.role === role);
-const outOf = (map, id, role) => map.edges.filter((e) => e.from === id && e.role === role);
-const premisesOf = (map, inferenceId) => into(map, inferenceId, 'premise').sort((a, b) => a.order - b.order).map((e) => byId(map, e.from));
-
-/** What a click on a node shows: the node and its immediate neighbourhood. */
-export function drill(map, id) {
-  const node = byId(map, id);
-  if (!node) return null;
-  if (node.kind === 'claim') {
-    return {
-      node,
-      supportedBy: into(map, id, 'concludes').map((e) => ({ ...byId(map, e.from), premises: premisesOf(map, e.from) })),
-      usedIn: outOf(map, id, 'premise').map((e) => byId(map, e.to)),
-      terms: outOf(map, id, 'uses').map((e) => byId(map, e.to))
-    };
-  }
-  if (node.kind === 'inference') {
-    return {
-      node,
-      premises: premisesOf(map, id),
-      conclusion: byId(map, outOf(map, id, 'concludes')[0]?.to),
-      attackers: into(map, id, 'attacks').map((e) => ({ ...byId(map, e.from), operator: e.operator, at: e.at })),
-      attacks: outOf(map, id, 'attacks').map((e) => ({ ...byId(map, e.to), operator: e.operator, at: e.at })),
-      supporters: into(map, id, 'supports').map((e) => byId(map, e.from))
-    };
-  }
-  return { node, usedBy: into(map, id, 'uses').map((e) => byId(map, e.from)) };
-}
-
-/** Walk a claim back through the inferences for it to the claims nothing argues for. */
-export function trace(map, claimId) {
-  const steps = [];
-  const restsOn = [];
-  const seen = new Set();
-  const visit = (id, depth) => {
-    if (seen.has(id)) return;
-    seen.add(id);
-    const supporters = into(map, id, 'concludes');
-    if (!supporters.length) { const n = byId(map, id); if (n && id !== claimId) restsOn.push(n); return; }
-    for (const e of supporters) {
-      const premises = premisesOf(map, e.from);
-      steps.push({ inference: e.from, conclusion: id, premises: premises.map((p) => p.id), depth });
-      for (const p of premises) visit(p.id, depth + 1);
-    }
-  };
-  visit(claimId, 0);
-  return { claim: claimId, steps, restsOn };
-}
+// The click answers live with the component so the viewer needs one file.
+export { drill, trace };

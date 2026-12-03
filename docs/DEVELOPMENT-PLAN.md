@@ -47,8 +47,8 @@ core types when LS1 lands. Nothing here builds a language or code renderer.
 | **G1** Argument forms | Propositional arguments (if/then, or, not) judged by truth table, with modus ponens / tollens, hypothetical and disjunctive syllogism named, affirming the consequent and denying the antecedent named as fallacies with a counterexample. Inductive arguments (statistical syllogism, generalization from a sample) rated strong / moderate / weak with the reason and the open critical questions, never a probability | `test/forms.test.mjs` | ✅ 2026-12-02 |
 | **G2** Argument map view-model | One function turns a case and its evaluation into a map: nodes (claims, inferences, terms) each with its ids (local and KnowShowGo), edges with roles (`premise`, `concludes`, `supports`, `attacks`, `uses`), verdict and colour per node, assumptions flagged, and the drill-down and the trace back to assumptions for a click. Pure, so it is tested without a browser | `test/argument-map.test.mjs` | ✅ 2026-12-02 |
 | **G3** KnowShowGo is the store | Save a case to KnowShowGo and build the same map from KnowShowGo alone: terms as Concepts (noun, verb, definition), claims as Propositions with subject / predicate / object, arguments with premises and conclusion, attacks as relations, every node carrying its KnowShowGo id. Tested against the real engine in memory | `test/ksg-roundtrip.test.mjs` | ✅ 2026-12-03 |
-| **G4** Logic flow chart | The map drawn as a flow chart you click through: a conclusion opens its premises, an inference opens its form, verdict, fallacy and counterexample, a term opens its definition and every claim using it. One self-contained component, driven by a browser test | `test/viewer.e2e.test.mjs` (Playwright) | next |
-| **G4b** On knowshowgo.com | The same component mounted in the KnowShowGo viewer (`knowshowgo-token-viewer`): open an argument by its KnowShowGo id and see the flow chart built from the stored objects. Deploying it to knowshowgo.com needs the owner's word | viewer integration test in that repo | after G4 |
+| **G4** Logic flow chart | The map drawn as a flow chart you click through: a conclusion opens its premises, an inference opens its form, verdict, fallacy and counterexample, a term opens its definition and every claim using it. One self-contained component, driven by a browser test | `test/viewer.e2e.test.mjs` (Playwright) | ✅ 2026-12-03 |
+| **G4b** On knowshowgo.com | The same component mounted in the KnowShowGo viewer (`knowshowgo-token-viewer`): open an argument by its KnowShowGo id and see the flow chart built from the stored objects. Deploying it to knowshowgo.com needs the owner's word | viewer integration test in that repo | next |
 | **G5** Answer keys | Three hand-authored cases with every claim, term, argument, attack and verdict checked by hand: a short deductive debate, an inductive one, and the mind-body case (materialism, idealism, dualism). These are what extraction is scored against | `test/answer-keys.test.mjs` | after G4 |
 | **G6** Transcript in | Paste a transcript: a model proposes claims, terms, arguments and attacks, each tied to the span of text it came from; you accept or edit; only accepted units are judged. Scored against G5 (claims found, arguments matched, spans correct) with n and method in a report. First gate that spends model budget | `test/extract.test.mjs` + `.AGENT/reports/` | after G5 |
 | **G7** Debates and video | Speakers as parties, replies as attacks, the attack graph stored in KnowShowGo (its rung IR4); a YouTube link fetched to a transcript and run through G6 | `test/debate.test.mjs` | after G6 |
@@ -73,6 +73,22 @@ core types when LS1 lands. Nothing here builds a language or code renderer.
   only when its sentence formalizes; otherwise it is a Claim or Utterance
   holding the text. Reading makes one request per unit and per relation; a
   batch read is for G4b if it is slow on the live site.
+
+### What G4 draws
+
+`public/flowchart.mjs` is the component: one file, no imports, no library.
+`mountFlowChart(element, map)` draws claims as boxes and each step of
+reasoning as a rounded box, premises above, conclusion below, attacks as red
+dashed arrows. A click opens the panel: a claim shows how it is held, what
+supports it and what it finally rests on, and its terms; a step shows
+deductive / inductive, its form, verdict, fallacy, counterexample, open
+questions, soundness and what attacks it; a term shows its definition and every
+claim using it. Each box shows its local id and, when the map has one, its
+KnowShowGo id. A case with more than 30 boxes opens on one line of reasoning
+(the thesis, its support, and what attacks that support); "Whole case" shows
+everything. The page is `public/flow.html` (`npm run serve`, then
+`/flow.html?case=hermione&node=claim:C3`); the address carries the selection.
+The browser tests run where Playwright is installed and are skipped in CI.
 
 ### Where the viewer lives
 

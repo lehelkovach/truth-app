@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TruthApp · logic flow chart</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:,">
+<style>
+#flow{flex:1;min-height:0}
+.tf-compose{padding:8px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+.tf-compose summary{cursor:pointer;font-size:12px;color:var(--muted)}
+.tf-compose textarea{width:100%;min-height:120px;margin-top:6px;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px}
+.tf-compose button{margin-top:6px}
+</style>
+</head>
+<body>
+<header id="top">
+  <div class="brand">TruthApp <span class="muted">logic flow chart</span></div>
+  <div class="controls">
+    <label>Case <select id="case"></select></label>
+    <a href="index.html">Workbench</a>
+  </div>
+</header>
+<details class="tf-compose">
+  <summary>Type an argument to draw it (nothing is saved)</summary>
+  <textarea spellcheck="false" placeholder="C1 [certain, assumption]: If it is raining, the ground is wet.&#10;C2 [certain, assumption]: The ground is wet.&#10;C3 [certain, derived]: It is raining.&#10;A1 [deductive]: C1, C2 => C3"></textarea>
+  <button type="button">Draw</button> <span id="compose-msg" class="small"></span>
+</details>
+<div id="flow"></div>
+<script type="module">
+import { mountFlowChart } from './flowchart.mjs';
+const el = document.getElementById('flow');
+const sel = document.getElementById('case');
+const q = new URLSearchParams(location.search);
+let chart = null;
+const setQuery = (k, v) => { const u = new URL(location.href); if (v) u.searchParams.set(k, v); else u.searchParams.delete(k); history.replaceState(null, '', u); };
+function show(map, node = null) { chart = mountFlowChart(el, map, { selected: node, view: q.get('view'), onSelect: (id) => setQuery('node', id), onView: (v) => setQuery('view', v) }); return chart; }
+async function load(name, node = null) {
+  const bundle = await (await fetch(`data/${name}.json`)).json();
+  const heads = Object.fromEntries(bundle.branches.map((b) => [b.name, b.head]));
+  const commit = bundle.commits.find((c) => c.id === (heads[q.get('branch') ?? 'main'] ?? heads.main)) ?? bundle.commits.at(-1);
+  setQuery('case', name);
+  show(commit.map, node);
+}
+const index = await (await fetch('data/index.json')).json();
+for (const p of index.projects) { const o = document.createElement('option'); o.value = p.file.replace(/\.json$/, ''); o.textContent = p.title; sel.appendChild(o); }
+sel.onchange = () => { setQuery('node', null); load(sel.value); };
+const box = document.querySelector('.tf-compose');
+box.querySelector('button').onclick = async () => {
+  const res = await (await fetch('/api/compose', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: box.querySelector('textarea').value }) })).json();
+  document.getElementById('compose-msg').textContent = res.map ? '' : (res.error ?? 'That could not be read; see the Compose tab of the workbench for line-by-line marks.');
+  if (res.map) { setQuery('node', null); show(res.map); }
+};
+window.truthFlow = { show, get chart() { return chart; } };
+const first = q.get('case') ?? index.projects[0].file.replace(/\.json$/, '');
+sel.value = first;
+await load(first, q.get('node'));
+</script>
+</body>
+</html>
