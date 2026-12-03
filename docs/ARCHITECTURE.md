@@ -142,3 +142,13 @@ Proposal-review flow and AI translator, debate ingestion, merge / pull
 requests, Datalog or Prolog *execution* (projections only), science and theory
 pages, KSG-side casting of units to the seeded prototypes (T1–T6 in
 `KSG-LOGIC-IR-STATUS.md`). See `docs/ROADMAP.md`.
+
+## Reading a case back from KnowShowGo (G3, 2026-12-03)
+
+`src/adapters/ksg.mjs` writes, on every commit, a `TruthCase` object listing
+the KnowShowGo object of each unit and the assertion of each relation.
+`src/adapters/ksg-reader.mjs` (`readCase`) rebuilds the snapshot from that
+object and the units' own properties, with no local files. Tested in
+`test/ksg-roundtrip.test.mjs` against the offline fake and, when
+`../knowshowgo` is present, KnowShowGo's own server in memory. Details:
+`docs/DEVELOPMENT-PLAN.md`, "What G3 stores".

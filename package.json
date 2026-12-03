@@ -17,7 +17,7 @@
     "check": "npm run lint && npm test",
     "ksg:smoke": "node scripts/ksg-live-smoke.mjs",
     "ksg:server": "node scripts/ksg-contract-server.mjs",
-    "ksg:engine": "node --test test/ksg-engine.test.mjs",
+    "ksg:engine": "node --test test/ksg-engine.test.mjs test/ksg-roundtrip.test.mjs",
     "ksg:local": "node scripts/ksg-local-server.mjs",
     "validate": "node src/cli.mjs validate",
     "evaluate": "node src/cli.mjs evaluate",

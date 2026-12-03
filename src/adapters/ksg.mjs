@@ -34,6 +34,7 @@ export function createKsgAdapter({ client, source = 'truth-app', ownerUserId = n
   const assertionIds = new Map(); // relation id -> last KSG assertion id
   const matches = new Map(); // unit id -> { prototype, decision }
   const inferences = new Map(); // argument unit id -> { decision, rule }
+  const caseUuids = new Map(); // branch -> KSG uuid of the case index object
   let protoByName = null;
 
   const resolveConcept = (conceptId) => conceptUuids.get(conceptId) ?? null;
@@ -84,16 +85,53 @@ export function createKsgAdapter({ client, source = 'truth-app', ownerUserId = n
     return {
       prototype: null,
       categoryName: unit.kind,
-      properties: Object.entries(unit)
-        .filter(([k]) => !['id', 'kind', 'provenance', 'tags'].includes(k))
-        .map(([name, value]) => ({ name, type: 'text', value: typeof value === 'string' ? value : JSON.stringify(value) }))
+      properties: []
     };
+  }
+
+  /**
+   * Make the object a complete record of the unit: every field of the unit is
+   * a property, with references to other units written as their KnowShowGo
+   * uuids. `truthFields` lists [property, field, encoding] so a reader can
+   * rebuild the unit from the object alone (s = string, r = reference,
+   * j = JSON with references inside).
+   */
+  const toKsgRefs = (v) => (typeof v === 'string' ? objectUuids.get(v) ?? v : Array.isArray(v) ? v.map(toKsgRefs) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, toKsgRefs(x)])) : v);
+  const COVERED = {
+    concept: { label: ['label', 's'], definition: ['gloss', 's'], conceptKind: ['lexicalCategory', 's'], senseOf: ['senseOf', 's'] },
+    claim: { text: ['text', 's'], modality: ['modality', 's'], basis: ['basis', 's'], claimKind: ['claimKind', 's'], positionRef: ['positionRef', 's'] },
+    argument: { title: ['title', 's'], scheme: ['scheme', 's'], premiseRefs: ['premises', 'j'], conclusionRef: ['conclusion', 'r'] }
+  };
+  function completeProperties(unit, castProperties) {
+    const properties = [...castProperties];
+    const taken = new Set(properties.map((p) => p.name));
+    const fields = [];
+    for (const [field, value] of Object.entries(unit)) {
+      if (field === 'id' || field === 'kind' || value === undefined) continue;
+      const covered = COVERED[unit.kind]?.[field];
+      const has = covered && properties.find((p) => p.name === covered[0]);
+      if (has && typeof value === 'string' && covered[1] === 's' && has.value === value) { fields.push([covered[0], field, 's']); continue; }
+      if (has && covered[1] === 'r' && has.value === objectUuids.get(value)) { fields.push([covered[0], field, 'r']); continue; }
+      if (has && covered[1] === 'j' && has.value === JSON.stringify(toKsgRefs(value)) && value.every((x) => objectUuids.has(x))) { fields.push([covered[0], field, 'j']); continue; }
+      const name = taken.has(field) ? `truth_${field}` : field;
+      const isRef = typeof value === 'string' && objectUuids.has(value);
+      const enc = typeof value === 'string' ? (isRef ? 'r' : 's') : 'j';
+      const stored = enc === 's' ? value : enc === 'r' ? objectUuids.get(value) : JSON.stringify(toKsgRefs(value));
+      const existing = properties.findIndex((p) => p.name === name);
+      if (existing >= 0) properties[existing] = { name, type: 'text', value: stored }; else properties.push({ name, type: 'text', value: stored });
+      taken.add(name);
+      fields.push([name, field, enc]);
+    }
+    properties.push({ name: 'truthUnitKind', type: 'text', value: unit.kind });
+    properties.push({ name: 'truthFields', type: 'text', value: JSON.stringify(fields) });
+    return properties;
   }
 
   async function putUnitRevision(unit, { commitId, snapshot }) {
     await ensurePrototypes();
     const previous = objectUuids.get(unit.id) ?? null;
     const cast = castUnit(unit, snapshot);
+    cast.properties = completeProperties(unit, cast.properties);
     const prototypeUuid = cast.prototype ? protoByName.get(cast.prototype) : null;
     const res = await client.upsert_object({
       title: unit.title ?? unit.label ?? unit.text ?? unit.id,
@@ -148,7 +186,7 @@ export function createKsgAdapter({ client, source = 'truth-app', ownerUserId = n
       prev_assertion_id: previous,
       provenance: { ...relation.provenance, truthCommit: commitId, truthRelation: relation.id, targetRef: relation.targetRef ?? null, note: relation.note ?? null }
     });
-    const id = res?.id ?? res?.assertion?.id ?? null;
+    const id = res?.id ?? res?.uuid ?? res?.assertion?.uuid ?? res?.assertion?.id ?? res?.claim?.uuid ?? null;
     if (id) assertionIds.set(relation.id, id);
     return id;
   }
@@ -177,6 +215,7 @@ export function createKsgAdapter({ client, source = 'truth-app', ownerUserId = n
         written.relations += 1;
       }
     }
+    await putCaseIndex({ commit, snapshot, project });
     await client.create_assertion({
       subject: commit.id,
       predicate: 'commits',
@@ -186,6 +225,44 @@ export function createKsgAdapter({ client, source = 'truth-app', ownerUserId = n
       provenance: { ...commit.provenance, message: commit.message, snapshotHash: commit.snapshotHash, patchHash: commit.patchHash, branch: commit.branch }
     });
     return written;
+  }
+
+  /**
+   * The case itself as an object: which KnowShowGo object is the current
+   * version of each unit, and which assertion is each relation. One lineage
+   * per project and branch; every commit writes a new version. This is what a
+   * reader starts from (`readCase` in ksg-reader.mjs).
+   */
+  async function putCaseIndex({ commit, snapshot, project }) {
+    const branch = commit.branch ?? 'main';
+    const members = Object.keys(snapshot.units).filter((id) => objectUuids.has(id)).map((id) => [id, objectUuids.get(id)]);
+    const relations = Object.values(snapshot.relations).map((r) => {
+      const { from, to, operator, ...extra } = r;
+      return { assertion: assertionIds.get(r.id) ?? null, wildcard: to === 'argument:*', fallback: assertionIds.has(r.id) ? null : { from, to, operator }, extra: toKsgRefs(extra) };
+    });
+    const res = await client.upsert_object({
+      title: project?.title ?? project?.id ?? 'TruthApp case',
+      category_name: 'TruthCase',
+      parent_category_name: 'TruthUnit',
+      summary: project?.question ?? '',
+      tags: ['truth-app', 'case'],
+      properties: [
+        { name: 'project', type: 'text', value: JSON.stringify({ id: project?.id ?? 'repo:local', title: project?.title ?? null, question: project?.question ?? null, description: project?.description ?? null }) },
+        { name: 'commit', type: 'text', value: commit.id },
+        { name: 'branch', type: 'text', value: branch },
+        { name: 'snapshotHash', type: 'text', value: commit.snapshotHash ?? '' },
+        { name: 'members', type: 'text', value: JSON.stringify(members) },
+        { name: 'relations', type: 'text', value: JSON.stringify(relations) }
+      ],
+      previous_object_uuid: caseUuids.get(branch) ?? null,
+      object_lineage_key: `${project?.id ?? 'repo:local'}@${branch}`,
+      provenance: { ...commit.provenance, truthCaseCommit: commit.id, branch },
+      knowledge_kind: 'shared',
+      owner_user_id: ownerUserId
+    });
+    const uuid = res?.uuid ?? res?.objectUuid ?? res?.object?.uuid ?? null;
+    if (uuid) caseUuids.set(branch, uuid);
+    return uuid;
   }
 
   /** Per-claim formalisation status and per-argument KSG inference, for the report. */
@@ -211,7 +288,7 @@ export function createKsgAdapter({ client, source = 'truth-app', ownerUserId = n
     return { ok: true, manifest };
   }
 
-  return { putUnitRevision, putRelationRevision, mirrorCommit, connect, ensurePrototypes, formalizationReport, objectUuids, conceptUuids, assertionIds, matches, inferences };
+  return { putUnitRevision, putRelationRevision, mirrorCommit, connect, ensurePrototypes, formalizationReport, objectUuids, conceptUuids, assertionIds, matches, inferences, caseUuid: (branch = 'main') => caseUuids.get(branch) ?? null };
 }
 
 /**
@@ -323,6 +400,12 @@ export function createFakeKsgClient({ release = 'v0.2.20' } = {}) {
       const id = next('asr');
       this.assertions.push({ id, ...args });
       return { id };
+    },
+    async get_assertions({ subject = null, uuid = null } = {}) {
+      if (uuid) return this.assertions.filter((x) => x.id === uuid).map((x) => ({ uuid: x.id, subject: x.subject, predicate: x.predicate, object: x.obj }));
+      const obj = objects.get(subject);
+      const props = (obj?.properties ?? []).map((p) => ({ subject, predicate: p.name, object: p.value }));
+      return [...props, ...this.assertions.filter((x) => x.subject === subject).map((x) => ({ uuid: x.id, subject: x.subject, predicate: x.predicate, object: x.obj }))];
     },
     async create_syllogism(args) {
       calls.push(['create_syllogism', args]);
