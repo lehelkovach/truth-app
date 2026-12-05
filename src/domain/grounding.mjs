@@ -63,7 +63,8 @@ export function equivocations(snapshot, attackEdges = []) {
     for (const [sym, m] of uses) {
       if (m.size >= 2) {
         const senses = [...m.entries()].map(([conceptRef, claims]) => ({ conceptRef, label: snapshot.units[conceptRef]?.label ?? conceptRef, claims }));
-        findings.push({ code: 'W001', severity: 'major', argument: a.id, symbol: sym, senses, message: `'${sym}' is grounded to ${m.size} different concepts within ${a.id}: ${senses.map((s) => `${s.label} in ${s.claims.join('/')}`).join('; ')}` });
+        const said = (s) => { const def = snapshot.units[s.conceptRef]?.definition; return def ? `"${def}"` : s.label; };
+        findings.push({ code: 'W001', severity: 'major', argument: a.id, symbol: sym, senses, message: `'${sym}' is grounded to ${m.size} different concepts within ${a.id}: ${senses.map((s) => `${said(s)} in ${s.claims.join('/')}`).join('; ')}` });
       } else if (ambiguous.has(sym)) {
         findings.push({ code: 'W001', severity: 'minor', argument: a.id, symbol: sym, senses: [...m.entries()].map(([conceptRef, claims]) => ({ conceptRef, label: snapshot.units[conceptRef]?.label ?? conceptRef, claims })), message: `'${sym}' is resolved in some premises of ${a.id} but ambiguous in ${ambiguous.get(sym).join('/')}` });
       }

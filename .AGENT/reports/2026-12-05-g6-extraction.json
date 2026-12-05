@@ -1,0 +1,6607 @@
+{
+  "schema": "truth-extraction-benchmark",
+  "version": "0.1",
+  "model": "claude-opus-5-5",
+  "runs": 3,
+  "cases": [
+    "bridge-debate",
+    "reading-programme",
+    "mind-body"
+  ],
+  "results": [
+    {
+      "case": "bridge-debate",
+      "run": 1,
+      "ms": 21424,
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input_tokens": 2399,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 2842,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "iterations": [
+          {
+            "input_tokens": 2399,
+            "output_tokens": 2842,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens_details": {
+          "thinking_tokens": 918
+        }
+      },
+      "cost": 0.066436,
+      "score": {
+        "claims": {
+          "proposed": 14,
+          "key": 11,
+          "matched": 11,
+          "precision": 0.7857142857142857,
+          "recall": 1
+        },
+        "hallucinated": 0,
+        "arguments": {
+          "proposed": 5,
+          "key": 4,
+          "matched": 3,
+          "precision": 0.6,
+          "recall": 0.75
+        },
+        "attacks": {
+          "proposed": 3,
+          "key": 1,
+          "matched": 0,
+          "precision": 0,
+          "recall": 0,
+          "edgesMatched": 0
+        },
+        "spans": {
+          "located": 1,
+          "speaker": 1
+        },
+        "scheme": {
+          "agreement": 1,
+          "matched": 3
+        },
+        "verdicts": {
+          "agreement": 1,
+          "mismatches": []
+        },
+        "labels": {
+          "agreement": 1,
+          "mismatches": []
+        },
+        "thesis": {
+          "match": false,
+          "proposed": null,
+          "key": "C3"
+        },
+        "rejected": 0,
+        "composed": true,
+        "claimMap": {
+          "C1": "C1",
+          "C2": "C2",
+          "C3": "C7",
+          "C4": "C8",
+          "C5": "C3",
+          "C8": "C4",
+          "C10": "C5",
+          "C11": "C6",
+          "C12": "C9",
+          "C13": "C10",
+          "C14": "C11"
+        },
+        "argumentMap": {
+          "A1": "A2",
+          "A2": "A1",
+          "A5": "B2"
+        }
+      },
+      "proposal": {
+        "status": "proposed",
+        "question": "Is the bridge unsafe, and must it therefore close?",
+        "thesis": null,
+        "terms": [
+          {
+            "key": "unsafe-structural",
+            "word": "unsafe",
+            "definition": "structurally dangerous for use"
+          },
+          {
+            "key": "safe-structural",
+            "word": "safe",
+            "definition": "structurally sound for use"
+          },
+          {
+            "key": "banned-prohibited",
+            "word": "banned",
+            "definition": "prohibited from using the bridge, as shown by posted signs"
+          },
+          {
+            "key": "close-shut",
+            "word": "close",
+            "definition": "be shut to traffic"
+          }
+        ],
+        "claims": [
+          {
+            "id": "C1",
+            "text": "If the bridge is unsafe, the bridge must close.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "normative",
+            "terms": [
+              {
+                "word": "unsafe",
+                "sense": "unsafe-structural"
+              },
+              {
+                "word": "close",
+                "sense": "close-shut"
+              }
+            ],
+            "span": {
+              "start": 40,
+              "end": 86,
+              "speaker": "COUNCILLOR REYES"
+            }
+          },
+          {
+            "id": "C2",
+            "text": "the bridge is unsafe.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "unsafe",
+                "sense": "unsafe-structural"
+              }
+            ],
+            "span": {
+              "start": 119,
+              "end": 139,
+              "speaker": "COUNCILLOR REYES"
+            }
+          },
+          {
+            "id": "C3",
+            "text": "If the bridge is unsafe, heavy trucks are banned.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "unsafe",
+                "sense": "unsafe-structural"
+              },
+              {
+                "word": "banned",
+                "sense": "banned-prohibited"
+              }
+            ],
+            "span": {
+              "start": 156,
+              "end": 204,
+              "speaker": "COUNCILLOR REYES"
+            }
+          },
+          {
+            "id": "C4",
+            "text": "heavy trucks are banned.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "banned",
+                "sense": "banned-prohibited"
+              }
+            ],
+            "span": {
+              "start": 231,
+              "end": 254,
+              "speaker": "COUNCILLOR REYES"
+            }
+          },
+          {
+            "id": "C5",
+            "text": "The bridge must close.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "normative",
+            "terms": [
+              {
+                "word": "close",
+                "sense": "close-shut"
+              }
+            ],
+            "span": {
+              "start": 278,
+              "end": 299,
+              "speaker": "COUNCILLOR REYES"
+            }
+          },
+          {
+            "id": "C6",
+            "text": "The signs prove nothing",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [],
+            "span": {
+              "start": 319,
+              "end": 342,
+              "speaker": "ENGINEER OKAFOR"
+            }
+          },
+          {
+            "id": "C7",
+            "text": "trucks were banned years ago because of the noise.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "banned",
+                "sense": "banned-prohibited"
+              }
+            ],
+            "span": {
+              "start": 344,
+              "end": 393,
+              "speaker": "ENGINEER OKAFOR"
+            }
+          },
+          {
+            "id": "C8",
+            "text": "If the bridge is unsafe, the inspection found cracks.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "unsafe",
+                "sense": "unsafe-structural"
+              }
+            ],
+            "span": {
+              "start": 426,
+              "end": 478,
+              "speaker": "ENGINEER OKAFOR"
+            }
+          },
+          {
+            "id": "C9",
+            "text": "I ran that inspection.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [],
+            "span": {
+              "start": 480,
+              "end": 501,
+              "speaker": "ENGINEER OKAFOR"
+            }
+          },
+          {
+            "id": "C10",
+            "text": "It is not the case that the inspection found cracks.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [],
+            "span": {
+              "start": 503,
+              "end": 554,
+              "speaker": "ENGINEER OKAFOR"
+            }
+          },
+          {
+            "id": "C11",
+            "text": "the bridge is not unsafe.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "unsafe",
+                "sense": "unsafe-structural"
+              }
+            ],
+            "span": {
+              "start": 559,
+              "end": 583,
+              "speaker": "ENGINEER OKAFOR"
+            }
+          },
+          {
+            "id": "C12",
+            "text": "All bridges on the cleared list are safe bridges.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "safe",
+                "sense": "safe-structural"
+              }
+            ],
+            "span": {
+              "start": 605,
+              "end": 653,
+              "speaker": "ENGINEER OKAFOR"
+            }
+          },
+          {
+            "id": "C13",
+            "text": "Millbridge is a bridge on the cleared list.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [],
+            "span": {
+              "start": 655,
+              "end": 697,
+              "speaker": "ENGINEER OKAFOR"
+            }
+          },
+          {
+            "id": "C14",
+            "text": "Millbridge is a safe bridge.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "safe",
+                "sense": "safe-structural"
+              }
+            ],
+            "span": {
+              "start": 699,
+              "end": 726,
+              "speaker": "ENGINEER OKAFOR"
+            }
+          }
+        ],
+        "arguments": [
+          {
+            "id": "A1",
+            "premises": [
+              "C3",
+              "C4"
+            ],
+            "conclusion": "C2",
+            "scheme": "deductive",
+            "title": "Truck ban shows the bridge is unsafe"
+          },
+          {
+            "id": "A2",
+            "premises": [
+              "C1",
+              "C2"
+            ],
+            "conclusion": "C5",
+            "scheme": "deductive",
+            "title": "Unsafe bridge must close"
+          },
+          {
+            "id": "A3",
+            "premises": [
+              "C7"
+            ],
+            "conclusion": "C6",
+            "scheme": "abductive",
+            "title": "Ban explained by noise, not safety"
+          },
+          {
+            "id": "A4",
+            "premises": [
+              "C8",
+              "C9",
+              "C10"
+            ],
+            "conclusion": "C11",
+            "scheme": "deductive",
+            "title": "No cracks found, so bridge not unsafe"
+          },
+          {
+            "id": "A5",
+            "premises": [
+              "C12",
+              "C13"
+            ],
+            "conclusion": "C14",
+            "scheme": "deductive",
+            "title": "Cleared list shows Millbridge is safe"
+          }
+        ],
+        "attacks": [
+          {
+            "from": "A3",
+            "type": "undercut",
+            "to": "A1",
+            "at": null,
+            "note": "The truck ban has an alternative explanation (noise), so it does not support the bridge being unsafe."
+          },
+          {
+            "from": "A4",
+            "type": "rebut",
+            "to": "A1",
+            "at": null,
+            "note": "Concludes the bridge is not unsafe, contradicting Reyes's conclusion that it is unsafe."
+          },
+          {
+            "from": "A4",
+            "type": "undermine",
+            "to": "A2",
+            "at": "C2",
+            "note": "Denies the premise that the bridge is unsafe, on which the closure conclusion rests."
+          }
+        ],
+        "rejected": [],
+        "model": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 2399,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 2842,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard",
+          "iterations": [
+            {
+              "input_tokens": 2399,
+              "output_tokens": 2842,
+              "cache_read_input_tokens": 0,
+              "cache_creation_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "type": "message",
+              "model": null
+            }
+          ],
+          "output_tokens_details": {
+            "thinking_tokens": 918
+          }
+        }
+      }
+    },
+    {
+      "case": "bridge-debate",
+      "run": 2,
+      "ms": 20970,
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input_tokens": 2399,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 2809,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "iterations": [
+          {
+            "input_tokens": 2399,
+            "output_tokens": 2809,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens_details": {
+          "thinking_tokens": 903
+        }
+      },
+      "cost": 0.065776,
+      "score": {
+        "claims": {
+          "proposed": 15,
+          "key": 11,
+          "matched": 11,
+          "precision": 0.7333333333333333,
+          "recall": 1
+        },
+        "hallucinated": 0,
+        "arguments": {
+          "proposed": 5,
+          "key": 4,
+          "matched": 4,
+          "precision": 0.8,
+          "recall": 1
+        },
+        "attacks": {
+          "proposed": 3,
+          "key": 1,
+          "matched": 1,
+          "precision": 0.3333333333333333,
+          "recall": 1,
+          "edgesMatched": 1
+        },
+        "spans": {
+          "located": 1,
+          "speaker": 1
+        },
+        "scheme": {
+          "agreement": 1,
+          "matched": 4
+        },
+        "verdicts": {
+          "agreement": 1,
+          "mismatches": []
+        },
+        "labels": {
+          "agreement": 1,
+          "mismatches": []
+        },
+        "thesis": {
+          "match": false,
+          "proposed": null,
+          "key": "C3"
+        },
+        "rejected": 0,
+        "composed": true,
+        "claimMap": {
+          "C1": "C1",
+          "C3": "C2",
+          "C4": "C7",
+          "C5": "C8",
+          "C6": "C3",
+          "C9": "C4",
+          "C11": "C5",
+          "C12": "C6",
+          "C13": "C9",
+          "C14": "C10",
+          "C15": "C11"
+        },
+        "argumentMap": {
+          "A1": "A2",
+          "A2": "A1",
+          "A4": "B1",
+          "A5": "B2"
+        }
+      },
+      "proposal": {
+        "status": "proposed",
+        "question": "Is the bridge unsafe, and must it therefore close?",
+        "thesis": null,
+        "terms": [
+          {
+            "key": "unsafe",
+            "word": "unsafe",
+            "definition": "structurally dangerous for use"
+          },
+          {
+            "key": "safe",
+            "word": "safe",
+            "definition": "not structurally dangerous for use"
+          },
+          {
+            "key": "banned",
+            "word": "banned",
+            "definition": "prohibited from crossing the bridge"
+          },
+          {
+            "key": "close",
+            "word": "close",
+            "definition": "be shut to traffic"
+          }
+        ],
+        "claims": [
+          {
+            "id": "C1",
+            "text": "If the bridge is unsafe, the bridge must close.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "normative",
+            "terms": [
+              {
+                "word": "unsafe",
+                "sense": "unsafe"
+              },
+              {
+                "word": "close",
+                "sense": "close"
+              }
+            ],
+            "span": {
+              "start": 40,
+              "end": 86,
+              "speaker": "COUNCILLOR REYES"
+            }
+          },
+          {
+            "id": "C2",
+            "text": "Nobody here disputes that.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [],
+            "span": {
+              "start": 88,
+              "end": 113,
+              "speaker": "COUNCILLOR REYES"
+            }
+          },
+          {
+            "id": "C3",
+            "text": "the bridge is unsafe.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "unsafe",
+                "sense": "unsafe"
+              }
+            ],
+            "span": {
+              "start": 119,
+              "end": 139,
+              "speaker": "COUNCILLOR REYES"
+            }
+          },
+          {
+            "id": "C4",
+            "text": "If the bridge is unsafe, heavy trucks are banned.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "unsafe",
+                "sense": "unsafe"
+              },
+              {
+                "word": "banned",
+                "sense": "banned"
+              }
+            ],
+            "span": {
+              "start": 156,
+              "end": 204,
+              "speaker": "COUNCILLOR REYES"
+            }
+          },
+          {
+            "id": "C5",
+            "text": "heavy trucks are banned.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "banned",
+                "sense": "banned"
+              }
+            ],
+            "span": {
+              "start": 231,
+              "end": 254,
+              "speaker": "COUNCILLOR REYES"
+            }
+          },
+          {
+            "id": "C6",
+            "text": "The bridge must close.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "normative",
+            "terms": [
+              {
+                "word": "close",
+                "sense": "close"
+              }
+            ],
+            "span": {
+              "start": 278,
+              "end": 299,
+              "speaker": "COUNCILLOR REYES"
+            }
+          },
+          {
+            "id": "C7",
+            "text": "The signs prove nothing",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [],
+            "span": {
+              "start": 319,
+              "end": 342,
+              "speaker": "ENGINEER OKAFOR"
+            }
+          },
+          {
+            "id": "C8",
+            "text": "trucks were banned years ago because of the noise.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "banned",
+                "sense": "banned"
+              }
+            ],
+            "span": {
+              "start": 344,
+              "end": 393,
+              "speaker": "ENGINEER OKAFOR"
+            }
+          },
+          {
+            "id": "C9",
+            "text": "If the bridge is unsafe, the inspection found cracks.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "unsafe",
+                "sense": "unsafe"
+              }
+            ],
+            "span": {
+              "start": 426,
+              "end": 478,
+              "speaker": "ENGINEER OKAFOR"
+            }
+          },
+          {
+            "id": "C10",
+            "text": "I ran that inspection.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [],
+            "span": {
+              "start": 480,
+              "end": 501,
+              "speaker": "ENGINEER OKAFOR"
+            }
+          },
+          {
+            "id": "C11",
+            "text": "It is not the case that the inspection found cracks.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [],
+            "span": {
+              "start": 503,
+              "end": 554,
+              "speaker": "ENGINEER OKAFOR"
+            }
+          },
+          {
+            "id": "C12",
+            "text": "the bridge is not unsafe.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "unsafe",
+                "sense": "unsafe"
+              }
+            ],
+            "span": {
+              "start": 559,
+              "end": 583,
+              "speaker": "ENGINEER OKAFOR"
+            }
+          },
+          {
+            "id": "C13",
+            "text": "All bridges on the cleared list are safe bridges.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "safe",
+                "sense": "safe"
+              }
+            ],
+            "span": {
+              "start": 605,
+              "end": 653,
+              "speaker": "ENGINEER OKAFOR"
+            }
+          },
+          {
+            "id": "C14",
+            "text": "Millbridge is a bridge on the cleared list.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [],
+            "span": {
+              "start": 655,
+              "end": 697,
+              "speaker": "ENGINEER OKAFOR"
+            }
+          },
+          {
+            "id": "C15",
+            "text": "Millbridge is a safe bridge.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "safe",
+                "sense": "safe"
+              }
+            ],
+            "span": {
+              "start": 699,
+              "end": 726,
+              "speaker": "ENGINEER OKAFOR"
+            }
+          }
+        ],
+        "arguments": [
+          {
+            "id": "A1",
+            "premises": [
+              "C4",
+              "C5"
+            ],
+            "conclusion": "C3",
+            "scheme": "deductive",
+            "title": "Truck ban shows the bridge is unsafe"
+          },
+          {
+            "id": "A2",
+            "premises": [
+              "C1",
+              "C3"
+            ],
+            "conclusion": "C6",
+            "scheme": "deductive",
+            "title": "Unsafe bridge must close"
+          },
+          {
+            "id": "A3",
+            "premises": [
+              "C8"
+            ],
+            "conclusion": "C7",
+            "scheme": "abductive",
+            "title": "Ban is explained by noise, not safety"
+          },
+          {
+            "id": "A4",
+            "premises": [
+              "C9",
+              "C11"
+            ],
+            "conclusion": "C12",
+            "scheme": "deductive",
+            "title": "No cracks found, so bridge not unsafe"
+          },
+          {
+            "id": "A5",
+            "premises": [
+              "C13",
+              "C14"
+            ],
+            "conclusion": "C15",
+            "scheme": "deductive",
+            "title": "Cleared list shows Millbridge is safe"
+          }
+        ],
+        "attacks": [
+          {
+            "from": "A3",
+            "type": "undercut",
+            "to": "A1",
+            "at": null,
+            "note": "The truck ban has an alternative explanation (noise), so it does not indicate unsafety."
+          },
+          {
+            "from": "A4",
+            "type": "rebut",
+            "to": "A1",
+            "at": null,
+            "note": "Concludes the bridge is not unsafe, contradicting A1's conclusion."
+          },
+          {
+            "from": "A4",
+            "type": "undermine",
+            "to": "A2",
+            "at": "C3",
+            "note": "Denies the premise that the bridge is unsafe."
+          }
+        ],
+        "rejected": [],
+        "model": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 2399,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 2809,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard",
+          "iterations": [
+            {
+              "input_tokens": 2399,
+              "output_tokens": 2809,
+              "cache_read_input_tokens": 0,
+              "cache_creation_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "type": "message",
+              "model": null
+            }
+          ],
+          "output_tokens_details": {
+            "thinking_tokens": 903
+          }
+        }
+      }
+    },
+    {
+      "case": "bridge-debate",
+      "run": 3,
+      "ms": 19612,
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input_tokens": 2399,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 2661,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "iterations": [
+          {
+            "input_tokens": 2399,
+            "output_tokens": 2661,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens_details": {
+          "thinking_tokens": 839
+        }
+      },
+      "cost": 0.062816,
+      "score": {
+        "claims": {
+          "proposed": 14,
+          "key": 11,
+          "matched": 11,
+          "precision": 0.7857142857142857,
+          "recall": 1
+        },
+        "hallucinated": 0,
+        "arguments": {
+          "proposed": 5,
+          "key": 4,
+          "matched": 4,
+          "precision": 0.8,
+          "recall": 1
+        },
+        "attacks": {
+          "proposed": 3,
+          "key": 1,
+          "matched": 1,
+          "precision": 0.3333333333333333,
+          "recall": 1,
+          "edgesMatched": 1
+        },
+        "spans": {
+          "located": 1,
+          "speaker": 1
+        },
+        "scheme": {
+          "agreement": 1,
+          "matched": 4
+        },
+        "verdicts": {
+          "agreement": 1,
+          "mismatches": []
+        },
+        "labels": {
+          "agreement": 1,
+          "mismatches": []
+        },
+        "thesis": {
+          "match": false,
+          "proposed": null,
+          "key": "C3"
+        },
+        "rejected": 0,
+        "composed": true,
+        "claimMap": {
+          "C1": "C1",
+          "C2": "C2",
+          "C3": "C7",
+          "C4": "C8",
+          "C5": "C3",
+          "C8": "C4",
+          "C10": "C5",
+          "C11": "C6",
+          "C12": "C9",
+          "C13": "C10",
+          "C14": "C11"
+        },
+        "argumentMap": {
+          "A1": "A2",
+          "A2": "A1",
+          "A4": "B1",
+          "A5": "B2"
+        }
+      },
+      "proposal": {
+        "status": "proposed",
+        "question": "Is the bridge unsafe, and must it therefore close?",
+        "thesis": null,
+        "terms": [
+          {
+            "key": "unsafe",
+            "word": "unsafe",
+            "definition": "structurally unsound, posing a risk to users of the bridge"
+          },
+          {
+            "key": "safe",
+            "word": "safe",
+            "definition": "structurally sound, cleared for use"
+          },
+          {
+            "key": "banned",
+            "word": "banned",
+            "definition": "prohibited from using the bridge by posted restriction"
+          }
+        ],
+        "claims": [
+          {
+            "id": "C1",
+            "text": "If the bridge is unsafe, the bridge must close.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "normative",
+            "terms": [
+              {
+                "word": "unsafe",
+                "sense": "unsafe"
+              }
+            ],
+            "span": {
+              "start": 40,
+              "end": 86,
+              "speaker": "COUNCILLOR REYES"
+            }
+          },
+          {
+            "id": "C2",
+            "text": "the bridge is unsafe.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "unsafe",
+                "sense": "unsafe"
+              }
+            ],
+            "span": {
+              "start": 119,
+              "end": 139,
+              "speaker": "COUNCILLOR REYES"
+            }
+          },
+          {
+            "id": "C3",
+            "text": "If the bridge is unsafe, heavy trucks are banned.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "unsafe",
+                "sense": "unsafe"
+              },
+              {
+                "word": "banned",
+                "sense": "banned"
+              }
+            ],
+            "span": {
+              "start": 156,
+              "end": 204,
+              "speaker": "COUNCILLOR REYES"
+            }
+          },
+          {
+            "id": "C4",
+            "text": "heavy trucks are banned.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "banned",
+                "sense": "banned"
+              }
+            ],
+            "span": {
+              "start": 231,
+              "end": 254,
+              "speaker": "COUNCILLOR REYES"
+            }
+          },
+          {
+            "id": "C5",
+            "text": "The bridge must close.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "normative",
+            "terms": [],
+            "span": {
+              "start": 278,
+              "end": 299,
+              "speaker": "COUNCILLOR REYES"
+            }
+          },
+          {
+            "id": "C6",
+            "text": "The signs prove nothing",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [],
+            "span": {
+              "start": 319,
+              "end": 342,
+              "speaker": "ENGINEER OKAFOR"
+            }
+          },
+          {
+            "id": "C7",
+            "text": "trucks were banned years ago because of the noise.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "banned",
+                "sense": "banned"
+              }
+            ],
+            "span": {
+              "start": 344,
+              "end": 393,
+              "speaker": "ENGINEER OKAFOR"
+            }
+          },
+          {
+            "id": "C8",
+            "text": "If the bridge is unsafe, the inspection found cracks.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "unsafe",
+                "sense": "unsafe"
+              }
+            ],
+            "span": {
+              "start": 426,
+              "end": 478,
+              "speaker": "ENGINEER OKAFOR"
+            }
+          },
+          {
+            "id": "C9",
+            "text": "I ran that inspection.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [],
+            "span": {
+              "start": 480,
+              "end": 501,
+              "speaker": "ENGINEER OKAFOR"
+            }
+          },
+          {
+            "id": "C10",
+            "text": "It is not the case that the inspection found cracks.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [],
+            "span": {
+              "start": 503,
+              "end": 554,
+              "speaker": "ENGINEER OKAFOR"
+            }
+          },
+          {
+            "id": "C11",
+            "text": "the bridge is not unsafe.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "unsafe",
+                "sense": "unsafe"
+              }
+            ],
+            "span": {
+              "start": 559,
+              "end": 583,
+              "speaker": "ENGINEER OKAFOR"
+            }
+          },
+          {
+            "id": "C12",
+            "text": "All bridges on the cleared list are safe bridges.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "safe",
+                "sense": "safe"
+              }
+            ],
+            "span": {
+              "start": 605,
+              "end": 653,
+              "speaker": "ENGINEER OKAFOR"
+            }
+          },
+          {
+            "id": "C13",
+            "text": "Millbridge is a bridge on the cleared list.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [],
+            "span": {
+              "start": 655,
+              "end": 697,
+              "speaker": "ENGINEER OKAFOR"
+            }
+          },
+          {
+            "id": "C14",
+            "text": "Millbridge is a safe bridge.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "safe",
+                "sense": "safe"
+              }
+            ],
+            "span": {
+              "start": 699,
+              "end": 726,
+              "speaker": "ENGINEER OKAFOR"
+            }
+          }
+        ],
+        "arguments": [
+          {
+            "id": "A1",
+            "premises": [
+              "C3",
+              "C4"
+            ],
+            "conclusion": "C2",
+            "scheme": "deductive",
+            "title": "Truck ban shows the bridge is unsafe"
+          },
+          {
+            "id": "A2",
+            "premises": [
+              "C1",
+              "C2"
+            ],
+            "conclusion": "C5",
+            "scheme": "deductive",
+            "title": "Unsafe bridge must close"
+          },
+          {
+            "id": "A3",
+            "premises": [
+              "C7"
+            ],
+            "conclusion": "C6",
+            "scheme": "abductive",
+            "title": "Truck ban explained by noise, not safety"
+          },
+          {
+            "id": "A4",
+            "premises": [
+              "C8",
+              "C10"
+            ],
+            "conclusion": "C11",
+            "scheme": "deductive",
+            "title": "No cracks found, so bridge not unsafe"
+          },
+          {
+            "id": "A5",
+            "premises": [
+              "C12",
+              "C13"
+            ],
+            "conclusion": "C14",
+            "scheme": "deductive",
+            "title": "Millbridge on cleared list is safe"
+          }
+        ],
+        "attacks": [
+          {
+            "from": "A3",
+            "type": "undercut",
+            "to": "A1",
+            "at": null,
+            "note": "The ban has an alternative cause (noise), so the signs do not support the bridge being unsafe."
+          },
+          {
+            "from": "A4",
+            "type": "rebut",
+            "to": "A1",
+            "at": null,
+            "note": "Concludes the bridge is not unsafe, contradicting Reyes's conclusion that it is unsafe."
+          },
+          {
+            "from": "A4",
+            "type": "undermine",
+            "to": "A2",
+            "at": "C2",
+            "note": "Denies the premise that the bridge is unsafe, on which the closure conclusion depends."
+          }
+        ],
+        "rejected": [],
+        "model": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 2399,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 2661,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard",
+          "iterations": [
+            {
+              "input_tokens": 2399,
+              "output_tokens": 2661,
+              "cache_read_input_tokens": 0,
+              "cache_creation_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "type": "message",
+              "model": null
+            }
+          ],
+          "output_tokens_details": {
+            "thinking_tokens": 839
+          }
+        }
+      }
+    },
+    {
+      "case": "reading-programme",
+      "run": 1,
+      "ms": 19520,
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input_tokens": 2408,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 2513,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "iterations": [
+          {
+            "input_tokens": 2408,
+            "output_tokens": 2513,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens_details": {
+          "thinking_tokens": 815
+        }
+      },
+      "cost": 0.059892,
+      "score": {
+        "claims": {
+          "proposed": 12,
+          "key": 12,
+          "matched": 10,
+          "precision": 0.8333333333333334,
+          "recall": 0.8333333333333334
+        },
+        "hallucinated": 0,
+        "arguments": {
+          "proposed": 6,
+          "key": 6,
+          "matched": 4,
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666
+        },
+        "attacks": {
+          "proposed": 2,
+          "key": 1,
+          "matched": 1,
+          "precision": 0.5,
+          "recall": 1,
+          "edgesMatched": 1
+        },
+        "spans": {
+          "located": 1,
+          "speaker": 1
+        },
+        "scheme": {
+          "agreement": 0.75,
+          "matched": 4
+        },
+        "verdicts": {
+          "agreement": 1,
+          "mismatches": []
+        },
+        "labels": {
+          "agreement": 0.75,
+          "mismatches": [
+            {
+              "id": "A5",
+              "key": "A5",
+              "got": "defeated",
+              "want": "stands"
+            }
+          ]
+        },
+        "thesis": {
+          "match": true,
+          "proposed": "C2",
+          "key": "C2"
+        },
+        "rejected": 0,
+        "composed": true,
+        "claimMap": {
+          "C1": "C1",
+          "C2": "C2",
+          "C3": "C3",
+          "C4": "C4",
+          "C5": "C5",
+          "C7": "C7",
+          "C8": "C8",
+          "C10": "C12",
+          "C11": "C10",
+          "C12": "C11"
+        },
+        "argumentMap": {
+          "A1": "A1",
+          "A2": "A2",
+          "A5": "A5",
+          "A6": "B1"
+        }
+      },
+      "proposal": {
+        "status": "proposed",
+        "question": "Are the pupils in the reading programme stronger readers, as the head teacher's sample suggests?",
+        "thesis": "C2",
+        "terms": [
+          {
+            "key": "stronger-reader",
+            "word": "stronger",
+            "definition": "reading better than before or than comparable pupils"
+          },
+          {
+            "key": "sample-pupils",
+            "word": "sample",
+            "definition": "the fifty pupils chosen for measurement, taken to stand for all pupils in the programme"
+          },
+          {
+            "key": "fluent-reader",
+            "word": "fluent",
+            "definition": "able to read smoothly and accurately"
+          }
+        ],
+        "claims": [
+          {
+            "id": "C1",
+            "text": "46 of 50 sampled pupils in the programme are stronger readers.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "sample",
+                "sense": "sample-pupils"
+              },
+              {
+                "word": "stronger",
+                "sense": "stronger-reader"
+              }
+            ],
+            "span": {
+              "start": 48,
+              "end": 109,
+              "speaker": "HEAD TEACHER"
+            }
+          },
+          {
+            "id": "C2",
+            "text": "most pupils in the programme are stronger readers.",
+            "basis": "derived",
+            "modality": "probable",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "stronger",
+                "sense": "stronger-reader"
+              }
+            ],
+            "span": {
+              "start": 114,
+              "end": 163,
+              "speaker": "HEAD TEACHER"
+            }
+          },
+          {
+            "id": "C3",
+            "text": "3 of 4 surveyed teachers are supporters of the programme",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [],
+            "span": {
+              "start": 182,
+              "end": 238,
+              "speaker": "HEAD TEACHER"
+            }
+          },
+          {
+            "id": "C4",
+            "text": "most teachers are supporters of the programme.",
+            "basis": "derived",
+            "modality": "probable",
+            "kind": "empirical",
+            "terms": [],
+            "span": {
+              "start": 243,
+              "end": 288,
+              "speaker": "HEAD TEACHER"
+            }
+          },
+          {
+            "id": "C5",
+            "text": "Dana is a pupil in the programme.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [],
+            "span": {
+              "start": 306,
+              "end": 338,
+              "speaker": "HEAD TEACHER"
+            }
+          },
+          {
+            "id": "C6",
+            "text": "Dana is a stronger reader, then, in all likelihood.",
+            "basis": "derived",
+            "modality": "probable",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "stronger",
+                "sense": "stronger-reader"
+              }
+            ],
+            "span": {
+              "start": 340,
+              "end": 390,
+              "speaker": "HEAD TEACHER"
+            }
+          },
+          {
+            "id": "C7",
+            "text": "95% of graduates of the programme are fluent readers.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "fluent",
+                "sense": "fluent-reader"
+              }
+            ],
+            "span": {
+              "start": 433,
+              "end": 485,
+              "speaker": "HEAD TEACHER"
+            }
+          },
+          {
+            "id": "C8",
+            "text": "Eli is a graduate of the programme.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [],
+            "span": {
+              "start": 487,
+              "end": 521,
+              "speaker": "HEAD TEACHER"
+            }
+          },
+          {
+            "id": "C9",
+            "text": "Eli is a fluent reader, you can count on it.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "fluent",
+                "sense": "fluent-reader"
+              }
+            ],
+            "span": {
+              "start": 523,
+              "end": 566,
+              "speaker": "HEAD TEACHER"
+            }
+          },
+          {
+            "id": "C10",
+            "text": "all pupils in the programme are stronger readers.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "stronger",
+                "sense": "stronger-reader"
+              }
+            ],
+            "span": {
+              "start": 596,
+              "end": 644,
+              "speaker": "HEAD TEACHER"
+            }
+          },
+          {
+            "id": "C11",
+            "text": "The sampled pupils were picked by their own teachers.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "sample",
+                "sense": "sample-pupils"
+              }
+            ],
+            "span": {
+              "start": 687,
+              "end": 739,
+              "speaker": "GOVERNOR"
+            }
+          },
+          {
+            "id": "C12",
+            "text": "The sample of pupils is not representative of the programme.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "sample",
+                "sense": "sample-pupils"
+              }
+            ],
+            "span": {
+              "start": 741,
+              "end": 800,
+              "speaker": "GOVERNOR"
+            }
+          }
+        ],
+        "arguments": [
+          {
+            "id": "A1",
+            "premises": [
+              "C1"
+            ],
+            "conclusion": "C2",
+            "scheme": "inductive",
+            "title": "Sample of 50 pupils generalized to most pupils"
+          },
+          {
+            "id": "A2",
+            "premises": [
+              "C3"
+            ],
+            "conclusion": "C4",
+            "scheme": "inductive",
+            "title": "Survey of 4 teachers generalized to most teachers"
+          },
+          {
+            "id": "A3",
+            "premises": [
+              "C2",
+              "C5"
+            ],
+            "conclusion": "C6",
+            "scheme": "inductive",
+            "title": "Dana probably a stronger reader"
+          },
+          {
+            "id": "A4",
+            "premises": [
+              "C7",
+              "C8"
+            ],
+            "conclusion": "C9",
+            "scheme": "inductive",
+            "title": "Eli certainly a fluent reader"
+          },
+          {
+            "id": "A5",
+            "premises": [
+              "C1"
+            ],
+            "conclusion": "C10",
+            "scheme": "inductive",
+            "title": "Sample generalized to all pupils"
+          },
+          {
+            "id": "A6",
+            "premises": [
+              "C11"
+            ],
+            "conclusion": "C12",
+            "scheme": "deductive",
+            "title": "Teacher-picked sample is unrepresentative"
+          }
+        ],
+        "attacks": [
+          {
+            "from": "A6",
+            "type": "undercut",
+            "to": "A1",
+            "at": null,
+            "note": "An unrepresentative, teacher-selected sample does not support a generalization to most pupils."
+          },
+          {
+            "from": "A6",
+            "type": "undercut",
+            "to": "A5",
+            "at": null,
+            "note": "An unrepresentative, teacher-selected sample does not support a generalization to all pupils."
+          }
+        ],
+        "rejected": [],
+        "model": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 2408,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 2513,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard",
+          "iterations": [
+            {
+              "input_tokens": 2408,
+              "output_tokens": 2513,
+              "cache_read_input_tokens": 0,
+              "cache_creation_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "type": "message",
+              "model": null
+            }
+          ],
+          "output_tokens_details": {
+            "thinking_tokens": 815
+          }
+        }
+      }
+    },
+    {
+      "case": "reading-programme",
+      "run": 2,
+      "ms": 20874,
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input_tokens": 2408,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 2665,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "iterations": [
+          {
+            "input_tokens": 2408,
+            "output_tokens": 2665,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens_details": {
+          "thinking_tokens": 809
+        }
+      },
+      "cost": 0.062932,
+      "score": {
+        "claims": {
+          "proposed": 12,
+          "key": 12,
+          "matched": 9,
+          "precision": 0.75,
+          "recall": 0.75
+        },
+        "hallucinated": 0,
+        "arguments": {
+          "proposed": 6,
+          "key": 6,
+          "matched": 3,
+          "precision": 0.5,
+          "recall": 0.5
+        },
+        "attacks": {
+          "proposed": 2,
+          "key": 1,
+          "matched": 1,
+          "precision": 0.5,
+          "recall": 1,
+          "edgesMatched": 1
+        },
+        "spans": {
+          "located": 1,
+          "speaker": 1
+        },
+        "scheme": {
+          "agreement": 0.6666666666666666,
+          "matched": 3
+        },
+        "verdicts": {
+          "agreement": 1,
+          "mismatches": []
+        },
+        "labels": {
+          "agreement": 1,
+          "mismatches": []
+        },
+        "thesis": {
+          "match": true,
+          "proposed": "C2",
+          "key": "C2"
+        },
+        "rejected": 0,
+        "composed": true,
+        "claimMap": {
+          "C1": "C1",
+          "C2": "C2",
+          "C3": "C3",
+          "C4": "C4",
+          "C5": "C5",
+          "C7": "C7",
+          "C8": "C8",
+          "C11": "C10",
+          "C12": "C11"
+        },
+        "argumentMap": {
+          "A1": "A1",
+          "A2": "A2",
+          "A6": "B1"
+        }
+      },
+      "proposal": {
+        "status": "proposed",
+        "question": "Does the sample of pupils show that pupils in the reading programme are stronger readers?",
+        "thesis": "C2",
+        "terms": [
+          {
+            "key": "stronger-reader",
+            "word": "stronger readers",
+            "definition": "pupils whose reading has improved or is stronger than it would otherwise be"
+          },
+          {
+            "key": "sample-pupils",
+            "word": "sampled",
+            "definition": "the fifty pupils selected for assessment from the programme"
+          },
+          {
+            "key": "programme-reading",
+            "word": "programme",
+            "definition": "the school's reading programme under discussion"
+          }
+        ],
+        "claims": [
+          {
+            "id": "C1",
+            "text": "46 of 50 sampled pupils in the programme are stronger readers.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "sampled",
+                "sense": "sample-pupils"
+              },
+              {
+                "word": "stronger readers",
+                "sense": "stronger-reader"
+              },
+              {
+                "word": "programme",
+                "sense": "programme-reading"
+              }
+            ],
+            "span": {
+              "start": 48,
+              "end": 109,
+              "speaker": "HEAD TEACHER"
+            }
+          },
+          {
+            "id": "C2",
+            "text": "most pupils in the programme are stronger readers.",
+            "basis": "derived",
+            "modality": "probable",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "stronger readers",
+                "sense": "stronger-reader"
+              },
+              {
+                "word": "programme",
+                "sense": "programme-reading"
+              }
+            ],
+            "span": {
+              "start": 114,
+              "end": 163,
+              "speaker": "HEAD TEACHER"
+            }
+          },
+          {
+            "id": "C3",
+            "text": "3 of 4 surveyed teachers are supporters of the programme",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "programme",
+                "sense": "programme-reading"
+              }
+            ],
+            "span": {
+              "start": 182,
+              "end": 238,
+              "speaker": "HEAD TEACHER"
+            }
+          },
+          {
+            "id": "C4",
+            "text": "most teachers are supporters of the programme.",
+            "basis": "derived",
+            "modality": "probable",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "programme",
+                "sense": "programme-reading"
+              }
+            ],
+            "span": {
+              "start": 243,
+              "end": 288,
+              "speaker": "HEAD TEACHER"
+            }
+          },
+          {
+            "id": "C5",
+            "text": "Dana is a pupil in the programme.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "programme",
+                "sense": "programme-reading"
+              }
+            ],
+            "span": {
+              "start": 306,
+              "end": 338,
+              "speaker": "HEAD TEACHER"
+            }
+          },
+          {
+            "id": "C6",
+            "text": "Dana is a stronger reader, then, in all likelihood.",
+            "basis": "derived",
+            "modality": "probable",
+            "kind": "predictive",
+            "terms": [
+              {
+                "word": "stronger readers",
+                "sense": "stronger-reader"
+              }
+            ],
+            "span": {
+              "start": 340,
+              "end": 390,
+              "speaker": "HEAD TEACHER"
+            }
+          },
+          {
+            "id": "C7",
+            "text": "95% of graduates of the programme are fluent readers.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "programme",
+                "sense": "programme-reading"
+              }
+            ],
+            "span": {
+              "start": 433,
+              "end": 485,
+              "speaker": "HEAD TEACHER"
+            }
+          },
+          {
+            "id": "C8",
+            "text": "Eli is a graduate of the programme.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "programme",
+                "sense": "programme-reading"
+              }
+            ],
+            "span": {
+              "start": 487,
+              "end": 521,
+              "speaker": "HEAD TEACHER"
+            }
+          },
+          {
+            "id": "C9",
+            "text": "Eli is a fluent reader, you can count on it.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "predictive",
+            "terms": [],
+            "span": {
+              "start": 523,
+              "end": 566,
+              "speaker": "HEAD TEACHER"
+            }
+          },
+          {
+            "id": "C10",
+            "text": "given that sample, all pupils in the programme are stronger readers.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "sampled",
+                "sense": "sample-pupils"
+              },
+              {
+                "word": "stronger readers",
+                "sense": "stronger-reader"
+              },
+              {
+                "word": "programme",
+                "sense": "programme-reading"
+              }
+            ],
+            "span": {
+              "start": 577,
+              "end": 644,
+              "speaker": "HEAD TEACHER"
+            }
+          },
+          {
+            "id": "C11",
+            "text": "The sampled pupils were picked by their own teachers.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "sampled",
+                "sense": "sample-pupils"
+              }
+            ],
+            "span": {
+              "start": 687,
+              "end": 739,
+              "speaker": "GOVERNOR"
+            }
+          },
+          {
+            "id": "C12",
+            "text": "The sample of pupils is not representative of the programme.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "sampled",
+                "sense": "sample-pupils"
+              },
+              {
+                "word": "programme",
+                "sense": "programme-reading"
+              }
+            ],
+            "span": {
+              "start": 741,
+              "end": 800,
+              "speaker": "GOVERNOR"
+            }
+          }
+        ],
+        "arguments": [
+          {
+            "id": "A1",
+            "premises": [
+              "C1"
+            ],
+            "conclusion": "C2",
+            "scheme": "inductive",
+            "title": "Sample proportion generalised to most pupils"
+          },
+          {
+            "id": "A2",
+            "premises": [
+              "C3"
+            ],
+            "conclusion": "C4",
+            "scheme": "inductive",
+            "title": "Teacher survey generalised to most teachers"
+          },
+          {
+            "id": "A3",
+            "premises": [
+              "C2",
+              "C5"
+            ],
+            "conclusion": "C6",
+            "scheme": "inductive",
+            "title": "Dana is likely a stronger reader"
+          },
+          {
+            "id": "A4",
+            "premises": [
+              "C7",
+              "C8"
+            ],
+            "conclusion": "C9",
+            "scheme": "inductive",
+            "title": "Eli is a fluent reader"
+          },
+          {
+            "id": "A5",
+            "premises": [
+              "C1"
+            ],
+            "conclusion": "C10",
+            "scheme": "inductive",
+            "title": "Sample generalised to all pupils"
+          },
+          {
+            "id": "A6",
+            "premises": [
+              "C11"
+            ],
+            "conclusion": "C12",
+            "scheme": "deductive",
+            "title": "Teacher-picked sample is unrepresentative"
+          }
+        ],
+        "attacks": [
+          {
+            "from": "A6",
+            "type": "undercut",
+            "to": "A1",
+            "at": null,
+            "note": "A teacher-picked, unrepresentative sample does not support generalising to most pupils in the programme."
+          },
+          {
+            "from": "A6",
+            "type": "undercut",
+            "to": "A5",
+            "at": null,
+            "note": "A teacher-picked, unrepresentative sample does not support generalising to all pupils in the programme."
+          }
+        ],
+        "rejected": [],
+        "model": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 2408,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 2665,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard",
+          "iterations": [
+            {
+              "input_tokens": 2408,
+              "output_tokens": 2665,
+              "cache_read_input_tokens": 0,
+              "cache_creation_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "type": "message",
+              "model": null
+            }
+          ],
+          "output_tokens_details": {
+            "thinking_tokens": 809
+          }
+        }
+      }
+    },
+    {
+      "case": "reading-programme",
+      "run": 3,
+      "ms": 21089,
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input_tokens": 2408,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 2653,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "iterations": [
+          {
+            "input_tokens": 2408,
+            "output_tokens": 2653,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens_details": {
+          "thinking_tokens": 859
+        }
+      },
+      "cost": 0.062692,
+      "score": {
+        "claims": {
+          "proposed": 12,
+          "key": 12,
+          "matched": 10,
+          "precision": 0.8333333333333334,
+          "recall": 0.8333333333333334
+        },
+        "hallucinated": 0,
+        "arguments": {
+          "proposed": 6,
+          "key": 6,
+          "matched": 4,
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666
+        },
+        "attacks": {
+          "proposed": 2,
+          "key": 1,
+          "matched": 1,
+          "precision": 0.5,
+          "recall": 1,
+          "edgesMatched": 1
+        },
+        "spans": {
+          "located": 1,
+          "speaker": 1
+        },
+        "scheme": {
+          "agreement": 0.75,
+          "matched": 4
+        },
+        "verdicts": {
+          "agreement": 1,
+          "mismatches": []
+        },
+        "labels": {
+          "agreement": 0.75,
+          "mismatches": [
+            {
+              "id": "A5",
+              "key": "A5",
+              "got": "defeated",
+              "want": "stands"
+            }
+          ]
+        },
+        "thesis": {
+          "match": true,
+          "proposed": "C2",
+          "key": "C2"
+        },
+        "rejected": 0,
+        "composed": true,
+        "claimMap": {
+          "C1": "C1",
+          "C2": "C2",
+          "C3": "C3",
+          "C4": "C4",
+          "C5": "C5",
+          "C7": "C7",
+          "C8": "C8",
+          "C10": "C12",
+          "C11": "C10",
+          "C12": "C11"
+        },
+        "argumentMap": {
+          "A1": "A1",
+          "A2": "A2",
+          "A5": "A5",
+          "A6": "B1"
+        }
+      },
+      "proposal": {
+        "status": "proposed",
+        "question": "Does the evidence show that pupils in the programme are stronger readers?",
+        "thesis": "C2",
+        "terms": [
+          {
+            "key": "stronger-reader",
+            "word": "stronger readers",
+            "definition": "pupils whose reading has improved or is better than it would otherwise be"
+          },
+          {
+            "key": "fluent-reader",
+            "word": "fluent reader",
+            "definition": "someone who reads smoothly and competently"
+          },
+          {
+            "key": "representative",
+            "word": "representative",
+            "definition": "having the same relevant makeup as the whole population of programme pupils, so that conclusions about the sample carry over"
+          },
+          {
+            "key": "programme-pupils",
+            "word": "pupils in the programme",
+            "definition": "all children currently enrolled in the reading programme"
+          }
+        ],
+        "claims": [
+          {
+            "id": "C1",
+            "text": "46 of 50 sampled pupils in the programme are stronger readers.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "stronger readers",
+                "sense": "stronger-reader"
+              }
+            ],
+            "span": {
+              "start": 48,
+              "end": 109,
+              "speaker": "HEAD TEACHER"
+            }
+          },
+          {
+            "id": "C2",
+            "text": "most pupils in the programme are stronger readers.",
+            "basis": "derived",
+            "modality": "probable",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "stronger readers",
+                "sense": "stronger-reader"
+              },
+              {
+                "word": "pupils in the programme",
+                "sense": "programme-pupils"
+              }
+            ],
+            "span": {
+              "start": 114,
+              "end": 163,
+              "speaker": "HEAD TEACHER"
+            }
+          },
+          {
+            "id": "C3",
+            "text": "3 of 4 surveyed teachers are supporters of the programme",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [],
+            "span": {
+              "start": 182,
+              "end": 238,
+              "speaker": "HEAD TEACHER"
+            }
+          },
+          {
+            "id": "C4",
+            "text": "most teachers are supporters of the programme.",
+            "basis": "derived",
+            "modality": "probable",
+            "kind": "empirical",
+            "terms": [],
+            "span": {
+              "start": 243,
+              "end": 288,
+              "speaker": "HEAD TEACHER"
+            }
+          },
+          {
+            "id": "C5",
+            "text": "Dana is a pupil in the programme.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "pupils in the programme",
+                "sense": "programme-pupils"
+              }
+            ],
+            "span": {
+              "start": 306,
+              "end": 338,
+              "speaker": "HEAD TEACHER"
+            }
+          },
+          {
+            "id": "C6",
+            "text": "Dana is a stronger reader, then, in all likelihood.",
+            "basis": "derived",
+            "modality": "probable",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "stronger readers",
+                "sense": "stronger-reader"
+              }
+            ],
+            "span": {
+              "start": 340,
+              "end": 390,
+              "speaker": "HEAD TEACHER"
+            }
+          },
+          {
+            "id": "C7",
+            "text": "95% of graduates of the programme are fluent readers.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "fluent reader",
+                "sense": "fluent-reader"
+              }
+            ],
+            "span": {
+              "start": 433,
+              "end": 485,
+              "speaker": "HEAD TEACHER"
+            }
+          },
+          {
+            "id": "C8",
+            "text": "Eli is a graduate of the programme.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [],
+            "span": {
+              "start": 487,
+              "end": 521,
+              "speaker": "HEAD TEACHER"
+            }
+          },
+          {
+            "id": "C9",
+            "text": "Eli is a fluent reader, you can count on it.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "fluent reader",
+                "sense": "fluent-reader"
+              }
+            ],
+            "span": {
+              "start": 523,
+              "end": 566,
+              "speaker": "HEAD TEACHER"
+            }
+          },
+          {
+            "id": "C10",
+            "text": "all pupils in the programme are stronger readers.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "stronger readers",
+                "sense": "stronger-reader"
+              },
+              {
+                "word": "pupils in the programme",
+                "sense": "programme-pupils"
+              }
+            ],
+            "span": {
+              "start": 596,
+              "end": 644,
+              "speaker": "HEAD TEACHER"
+            }
+          },
+          {
+            "id": "C11",
+            "text": "The sampled pupils were picked by their own teachers.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [],
+            "span": {
+              "start": 687,
+              "end": 739,
+              "speaker": "GOVERNOR"
+            }
+          },
+          {
+            "id": "C12",
+            "text": "The sample of pupils is not representative of the programme.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "representative",
+                "sense": "representative"
+              }
+            ],
+            "span": {
+              "start": 741,
+              "end": 800,
+              "speaker": "GOVERNOR"
+            }
+          }
+        ],
+        "arguments": [
+          {
+            "id": "A1",
+            "premises": [
+              "C1"
+            ],
+            "conclusion": "C2",
+            "scheme": "inductive",
+            "title": "Sample of 50 pupils generalized to most pupils"
+          },
+          {
+            "id": "A2",
+            "premises": [
+              "C3"
+            ],
+            "conclusion": "C4",
+            "scheme": "inductive",
+            "title": "Survey of 4 teachers generalized to most teachers"
+          },
+          {
+            "id": "A3",
+            "premises": [
+              "C2",
+              "C5"
+            ],
+            "conclusion": "C6",
+            "scheme": "inductive",
+            "title": "Dana probably a stronger reader"
+          },
+          {
+            "id": "A4",
+            "premises": [
+              "C7",
+              "C8"
+            ],
+            "conclusion": "C9",
+            "scheme": "inductive",
+            "title": "Eli certainly a fluent reader"
+          },
+          {
+            "id": "A5",
+            "premises": [
+              "C1"
+            ],
+            "conclusion": "C10",
+            "scheme": "inductive",
+            "title": "Sample generalized to all pupils"
+          },
+          {
+            "id": "A6",
+            "premises": [
+              "C11"
+            ],
+            "conclusion": "C12",
+            "scheme": "deductive",
+            "title": "Teacher-picked sample is unrepresentative"
+          }
+        ],
+        "attacks": [
+          {
+            "from": "A6",
+            "type": "undercut",
+            "to": "A1",
+            "at": null,
+            "note": "If the sample is unrepresentative, the 46-of-50 result does not support a conclusion about most programme pupils."
+          },
+          {
+            "from": "A6",
+            "type": "undercut",
+            "to": "A5",
+            "at": null,
+            "note": "An unrepresentative sample cannot support a conclusion about all programme pupils."
+          }
+        ],
+        "rejected": [],
+        "model": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 2408,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 2653,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard",
+          "iterations": [
+            {
+              "input_tokens": 2408,
+              "output_tokens": 2653,
+              "cache_read_input_tokens": 0,
+              "cache_creation_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "type": "message",
+              "model": null
+            }
+          ],
+          "output_tokens_details": {
+            "thinking_tokens": 859
+          }
+        }
+      }
+    },
+    {
+      "case": "mind-body",
+      "run": 1,
+      "ms": 84403,
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input_tokens": 3029,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 11280,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "iterations": [
+          {
+            "input_tokens": 3029,
+            "output_tokens": 11280,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens_details": {
+          "thinking_tokens": 5307
+        }
+      },
+      "cost": 0.237716,
+      "score": {
+        "claims": {
+          "proposed": 41,
+          "key": 34,
+          "matched": 31,
+          "precision": 0.7560975609756098,
+          "recall": 0.9117647058823529
+        },
+        "hallucinated": 0,
+        "arguments": {
+          "proposed": 18,
+          "key": 16,
+          "matched": 10,
+          "precision": 0.5555555555555556,
+          "recall": 0.625
+        },
+        "attacks": {
+          "proposed": 13,
+          "key": 14,
+          "matched": 5,
+          "precision": 0.38461538461538464,
+          "recall": 0.35714285714285715,
+          "edgesMatched": 5
+        },
+        "spans": {
+          "located": 1,
+          "speaker": 1
+        },
+        "scheme": {
+          "agreement": 0.8,
+          "matched": 10
+        },
+        "verdicts": {
+          "agreement": 1,
+          "mismatches": []
+        },
+        "labels": {
+          "agreement": 0.3,
+          "mismatches": [
+            {
+              "id": "A6",
+              "key": "D4",
+              "got": "defeated",
+              "want": "contested"
+            },
+            {
+              "id": "A7",
+              "key": "D2",
+              "got": "defeated",
+              "want": "contested"
+            },
+            {
+              "id": "A9",
+              "key": "D5",
+              "got": "defeated",
+              "want": "contested"
+            },
+            {
+              "id": "A10",
+              "key": "M1",
+              "got": "defeated",
+              "want": "contested"
+            },
+            {
+              "id": "A11",
+              "key": "M2",
+              "got": "stands",
+              "want": "contested"
+            },
+            {
+              "id": "A13",
+              "key": "M4",
+              "got": "stands",
+              "want": "contested"
+            },
+            {
+              "id": "A15",
+              "key": "I1",
+              "got": "defeated",
+              "want": "contested"
+            }
+          ]
+        },
+        "thesis": {
+          "match": true,
+          "proposed": null,
+          "key": null
+        },
+        "rejected": 0,
+        "composed": true,
+        "claimMap": {
+          "C1": "C2",
+          "C3": "C1",
+          "C4": "C3",
+          "C5": "C4",
+          "C7": "C6",
+          "C9": "C9",
+          "C10": "C7",
+          "C11": "C8",
+          "C12": "C10",
+          "C13": "C11",
+          "C14": "C13",
+          "C15": "C12",
+          "C18": "C15",
+          "C19": "C16",
+          "C20": "C17",
+          "C21": "C20",
+          "C22": "C21",
+          "C23": "C22",
+          "C24": "C23",
+          "C25": "C24",
+          "C26": "C25",
+          "C27": "C26",
+          "C28": "C27",
+          "C30": "C18",
+          "C31": "C19",
+          "C33": "C28",
+          "C34": "C29",
+          "C35": "C30",
+          "C37": "C31",
+          "C38": "C32",
+          "C41": "C34"
+        },
+        "argumentMap": {
+          "A2": "A1",
+          "A5": "D1",
+          "A6": "D4",
+          "A7": "D2",
+          "A9": "D5",
+          "A10": "M1",
+          "A11": "M2",
+          "A12": "M3",
+          "A13": "M4",
+          "A15": "I1"
+        }
+      },
+      "proposal": {
+        "status": "proposed",
+        "question": "Is the mind physical, and do physical objects exist outside the mind?",
+        "thesis": null,
+        "terms": [
+          {
+            "key": "physical",
+            "word": "physical",
+            "definition": "belonging to the material world described by physics"
+          },
+          {
+            "key": "mind",
+            "word": "mind",
+            "definition": "the subject of thought, decision and experience"
+          },
+          {
+            "key": "conceivable-ideal",
+            "word": "conceivable",
+            "definition": "coherently imaginable even when every relevant physical fact is known"
+          },
+          {
+            "key": "conceivable-prima-facie",
+            "word": "conceivable",
+            "definition": "imaginable given limited knowledge, e.g. without knowing the chemistry of water"
+          },
+          {
+            "key": "possible",
+            "word": "possible",
+            "definition": "able to be the case, in the metaphysical sense"
+          },
+          {
+            "key": "fact",
+            "word": "fact",
+            "definition": "a true proposition that can be known"
+          },
+          {
+            "key": "explanation",
+            "word": "explanation",
+            "definition": "an account of why changes to the brain change the mind"
+          },
+          {
+            "key": "doubt",
+            "word": "doubt",
+            "definition": "to be able to consider something as possibly false"
+          },
+          {
+            "key": "perceive-act",
+            "word": "perceive",
+            "definition": "the mental act or content of perceiving, which is in the mind"
+          },
+          {
+            "key": "perceive-object",
+            "word": "perceive",
+            "definition": "the thing that is perceived, which need not be in the mind"
+          },
+          {
+            "key": "idea",
+            "word": "ideas",
+            "definition": "mental contents existing only in a mind"
+          },
+          {
+            "key": "conceive",
+            "word": "conceive",
+            "definition": "to form something in thought"
+          }
+        ],
+        "claims": [
+          {
+            "id": "C1",
+            "text": "The mind causes bodily movements",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "mind",
+                "sense": "mind"
+              }
+            ],
+            "span": {
+              "start": 49,
+              "end": 81,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C2",
+            "text": "every physical effect has a sufficient physical cause",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "physical",
+                "sense": "physical"
+              }
+            ],
+            "span": {
+              "start": 128,
+              "end": 181,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C3",
+            "text": "if the mind causes bodily movements, the mind is physical",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "mind",
+                "sense": "mind"
+              },
+              {
+                "word": "physical",
+                "sense": "physical"
+              }
+            ],
+            "span": {
+              "start": 186,
+              "end": 243,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C4",
+            "text": "The mind is physical.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "mind",
+                "sense": "mind"
+              },
+              {
+                "word": "physical",
+                "sense": "physical"
+              }
+            ],
+            "span": {
+              "start": 245,
+              "end": 265,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C5",
+            "text": "If the mind is physical, brain damage changes the mind.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "mind",
+                "sense": "mind"
+              },
+              {
+                "word": "physical",
+                "sense": "physical"
+              }
+            ],
+            "span": {
+              "start": 297,
+              "end": 351,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C6",
+            "text": "Brain damage changes the mind, as every stroke ward shows.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "mind",
+                "sense": "mind"
+              }
+            ],
+            "span": {
+              "start": 353,
+              "end": 410,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C7",
+            "text": "a physical mind is the simplest explanation of why changes to the brain change the mind.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "physical",
+                "sense": "physical"
+              },
+              {
+                "word": "explanation",
+                "sense": "explanation"
+              }
+            ],
+            "span": {
+              "start": 441,
+              "end": 528,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C8",
+            "text": "The quick route is no route at all",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [],
+            "span": {
+              "start": 540,
+              "end": 574,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C9",
+            "text": "Zombies are conceivable.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "conceivable",
+                "sense": "conceivable-ideal"
+              }
+            ],
+            "span": {
+              "start": 687,
+              "end": 710,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C10",
+            "text": "If zombies are conceivable, zombies are possible.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "conceivable",
+                "sense": "conceivable-ideal"
+              },
+              {
+                "word": "possible",
+                "sense": "possible"
+              }
+            ],
+            "span": {
+              "start": 712,
+              "end": 760,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C11",
+            "text": "If zombies are possible, the mind is not physical.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "possible",
+                "sense": "possible"
+              },
+              {
+                "word": "physical",
+                "sense": "physical"
+              }
+            ],
+            "span": {
+              "start": 762,
+              "end": 811,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C12",
+            "text": "the mind is not physical.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "mind",
+                "sense": "mind"
+              },
+              {
+                "word": "physical",
+                "sense": "physical"
+              }
+            ],
+            "span": {
+              "start": 816,
+              "end": 840,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C13",
+            "text": "If Mary learns a new fact on seeing red, the mind is not physical.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "fact",
+                "sense": "fact"
+              },
+              {
+                "word": "physical",
+                "sense": "physical"
+              }
+            ],
+            "span": {
+              "start": 921,
+              "end": 986,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C14",
+            "text": "knowing what red looks like is knowing a fact about experience",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "fact",
+                "sense": "fact"
+              }
+            ],
+            "span": {
+              "start": 1002,
+              "end": 1064,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C15",
+            "text": "Mary learns a new fact on seeing red.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "fact",
+                "sense": "fact"
+              }
+            ],
+            "span": {
+              "start": 924,
+              "end": 960,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C16",
+            "text": "I cannot doubt that my mind exists",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "doubt",
+                "sense": "doubt"
+              },
+              {
+                "word": "mind",
+                "sense": "mind"
+              }
+            ],
+            "span": {
+              "start": 1141,
+              "end": 1175,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C17",
+            "text": "I can doubt that my body exists.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "doubt",
+                "sense": "doubt"
+              }
+            ],
+            "span": {
+              "start": 1181,
+              "end": 1212,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C18",
+            "text": "My mind is not my body.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "mind",
+                "sense": "mind"
+              }
+            ],
+            "span": {
+              "start": 1214,
+              "end": 1236,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C19",
+            "text": "a mind that acts through the brain predicts the same effects of brain damage.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "mind",
+                "sense": "mind"
+              }
+            ],
+            "span": {
+              "start": 1264,
+              "end": 1340,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C20",
+            "text": "The correlations do not favour a physical mind over a mind that acts through the brain.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "physical",
+                "sense": "physical"
+              },
+              {
+                "word": "mind",
+                "sense": "mind"
+              }
+            ],
+            "span": {
+              "start": 1342,
+              "end": 1428,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C21",
+            "text": "Water without H2O is conceivable and is not possible.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "conceivable",
+                "sense": "conceivable-prima-facie"
+              },
+              {
+                "word": "possible",
+                "sense": "possible"
+              }
+            ],
+            "span": {
+              "start": 1464,
+              "end": 1516,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C22",
+            "text": "What is conceivable is not always possible.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "conceivable",
+                "sense": "conceivable-prima-facie"
+              },
+              {
+                "word": "possible",
+                "sense": "possible"
+              }
+            ],
+            "span": {
+              "start": 1518,
+              "end": 1560,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C23",
+            "text": "what Mary gains on seeing red is an ability to recognise and imagine red.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [],
+            "span": {
+              "start": 1568,
+              "end": 1640,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C24",
+            "text": "Mary does not learn a new fact on seeing red.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "fact",
+                "sense": "fact"
+              }
+            ],
+            "span": {
+              "start": 1642,
+              "end": 1686,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C25",
+            "text": "Lois Lane can doubt that Clark Kent flies and cannot doubt that Superman flies, and they are one person.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "doubt",
+                "sense": "doubt"
+              }
+            ],
+            "span": {
+              "start": 1699,
+              "end": 1802,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C26",
+            "text": "What a person can doubt about a thing does not show it is two things.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "doubt",
+                "sense": "doubt"
+              }
+            ],
+            "span": {
+              "start": 1804,
+              "end": 1872,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C27",
+            "text": "a mind that acts through the brain adds a second kind of thing and predicts nothing further.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "mind",
+                "sense": "mind"
+              }
+            ],
+            "span": {
+              "start": 1893,
+              "end": 1984,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C28",
+            "text": "A mind that acts through the brain is not as good an explanation as a physical mind.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "explanation",
+                "sense": "explanation"
+              },
+              {
+                "word": "physical",
+                "sense": "physical"
+              }
+            ],
+            "span": {
+              "start": 1986,
+              "end": 2069,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C29",
+            "text": "The water case is different.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [],
+            "span": {
+              "start": 2081,
+              "end": 2108,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C30",
+            "text": "Zombies stay conceivable when every physical fact is known, and water without H2O does not.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "conceivable",
+                "sense": "conceivable-ideal"
+              },
+              {
+                "word": "fact",
+                "sense": "fact"
+              }
+            ],
+            "span": {
+              "start": 2110,
+              "end": 2200,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C31",
+            "text": "The water case does not show that conceivable zombies are impossible.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "conceivable",
+                "sense": "conceivable-ideal"
+              },
+              {
+                "word": "possible",
+                "sense": "possible"
+              }
+            ],
+            "span": {
+              "start": 2202,
+              "end": 2270,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C32",
+            "text": "You are both assuming matter.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [],
+            "span": {
+              "start": 2283,
+              "end": 2311,
+              "speaker": "IDEALIST"
+            }
+          },
+          {
+            "id": "C33",
+            "text": "All things we perceive are ideas.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "perceive",
+                "sense": "perceive-act"
+              },
+              {
+                "word": "ideas",
+                "sense": "idea"
+              }
+            ],
+            "span": {
+              "start": 2313,
+              "end": 2345,
+              "speaker": "IDEALIST"
+            }
+          },
+          {
+            "id": "C34",
+            "text": "All physical objects are things we perceive.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "physical",
+                "sense": "physical"
+              },
+              {
+                "word": "perceive",
+                "sense": "perceive-object"
+              }
+            ],
+            "span": {
+              "start": 2347,
+              "end": 2390,
+              "speaker": "IDEALIST"
+            }
+          },
+          {
+            "id": "C35",
+            "text": "All physical objects are ideas.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "physical",
+                "sense": "physical"
+              },
+              {
+                "word": "ideas",
+                "sense": "idea"
+              }
+            ],
+            "span": {
+              "start": 2392,
+              "end": 2422,
+              "speaker": "IDEALIST"
+            }
+          },
+          {
+            "id": "C36",
+            "text": "That trades on two senses of \"perceive\".",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [],
+            "span": {
+              "start": 2438,
+              "end": 2477,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C37",
+            "text": "The act of perceiving is in the mind, and the thing perceived need not be.",
+            "basis": "definition",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "perceive",
+                "sense": "perceive-act"
+              }
+            ],
+            "span": {
+              "start": 2479,
+              "end": 2552,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C38",
+            "text": "Some things we perceive are not ideas.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "perceive",
+                "sense": "perceive-object"
+              },
+              {
+                "word": "ideas",
+                "sense": "idea"
+              }
+            ],
+            "span": {
+              "start": 2554,
+              "end": 2591,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C39",
+            "text": "Nothing can be conceived as existing unperceived",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "conceive",
+                "sense": "conceive"
+              },
+              {
+                "word": "perceive",
+                "sense": "perceive-object"
+              }
+            ],
+            "span": {
+              "start": 2625,
+              "end": 2673,
+              "speaker": "IDEALIST"
+            }
+          },
+          {
+            "id": "C40",
+            "text": "to conceive it is to perceive it",
+            "basis": "definition",
+            "modality": "certain",
+            "kind": "definitional",
+            "terms": [
+              {
+                "word": "conceive",
+                "sense": "conceive"
+              },
+              {
+                "word": "perceive",
+                "sense": "perceive-act"
+              }
+            ],
+            "span": {
+              "start": 2683,
+              "end": 2715,
+              "speaker": "IDEALIST"
+            }
+          },
+          {
+            "id": "C41",
+            "text": "No things we perceive are things outside the mind.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "perceive",
+                "sense": "perceive-object"
+              },
+              {
+                "word": "mind",
+                "sense": "mind"
+              }
+            ],
+            "span": {
+              "start": 2717,
+              "end": 2766,
+              "speaker": "IDEALIST"
+            }
+          }
+        ],
+        "arguments": [
+          {
+            "id": "A1",
+            "premises": [
+              "C2"
+            ],
+            "conclusion": "C3",
+            "scheme": "deductive",
+            "title": "Causal closure makes mental causes physical"
+          },
+          {
+            "id": "A2",
+            "premises": [
+              "C1",
+              "C3"
+            ],
+            "conclusion": "C4",
+            "scheme": "deductive",
+            "title": "Causal argument for a physical mind"
+          },
+          {
+            "id": "A3",
+            "premises": [
+              "C5",
+              "C6"
+            ],
+            "conclusion": "C4",
+            "scheme": "deductive",
+            "title": "Quick route from brain damage"
+          },
+          {
+            "id": "A4",
+            "premises": [
+              "C6",
+              "C7"
+            ],
+            "conclusion": "C4",
+            "scheme": "abductive",
+            "title": "Physical mind as simplest explanation"
+          },
+          {
+            "id": "A5",
+            "premises": [
+              "C9",
+              "C10",
+              "C11"
+            ],
+            "conclusion": "C12",
+            "scheme": "deductive",
+            "title": "Zombie argument"
+          },
+          {
+            "id": "A6",
+            "premises": [
+              "C14"
+            ],
+            "conclusion": "C15",
+            "scheme": "deductive",
+            "title": "Mary learns a fact about experience"
+          },
+          {
+            "id": "A7",
+            "premises": [
+              "C13",
+              "C15"
+            ],
+            "conclusion": "C12",
+            "scheme": "deductive",
+            "title": "Knowledge argument"
+          },
+          {
+            "id": "A8",
+            "premises": [
+              "C16",
+              "C17"
+            ],
+            "conclusion": "C18",
+            "scheme": "deductive",
+            "title": "Cartesian argument from doubt"
+          },
+          {
+            "id": "A9",
+            "premises": [
+              "C19"
+            ],
+            "conclusion": "C20",
+            "scheme": "deductive",
+            "title": "Receiver model predicts the same correlations"
+          },
+          {
+            "id": "A10",
+            "premises": [
+              "C21"
+            ],
+            "conclusion": "C22",
+            "scheme": "deductive",
+            "title": "Water counterexample to conceivability-possibility"
+          },
+          {
+            "id": "A11",
+            "premises": [
+              "C23"
+            ],
+            "conclusion": "C24",
+            "scheme": "deductive",
+            "title": "Ability reply to Mary"
+          },
+          {
+            "id": "A12",
+            "premises": [
+              "C25"
+            ],
+            "conclusion": "C26",
+            "scheme": "analogical",
+            "title": "Superman reply to Descartes"
+          },
+          {
+            "id": "A13",
+            "premises": [
+              "C27"
+            ],
+            "conclusion": "C28",
+            "scheme": "abductive",
+            "title": "Receiver model is the worse explanation"
+          },
+          {
+            "id": "A14",
+            "premises": [
+              "C29",
+              "C30"
+            ],
+            "conclusion": "C31",
+            "scheme": "analogical",
+            "title": "Disanalogy between zombies and water"
+          },
+          {
+            "id": "A15",
+            "premises": [
+              "C33",
+              "C34"
+            ],
+            "conclusion": "C35",
+            "scheme": "deductive",
+            "title": "Idealist syllogism"
+          },
+          {
+            "id": "A16",
+            "premises": [
+              "C36",
+              "C37"
+            ],
+            "conclusion": "C38",
+            "scheme": "deductive",
+            "title": "Act/object distinction against idealism"
+          },
+          {
+            "id": "A17",
+            "premises": [
+              "C40"
+            ],
+            "conclusion": "C39",
+            "scheme": "deductive",
+            "title": "Conceiving is perceiving"
+          },
+          {
+            "id": "A18",
+            "premises": [
+              "C39"
+            ],
+            "conclusion": "C41",
+            "scheme": "deductive",
+            "title": "Nothing perceived is outside the mind"
+          }
+        ],
+        "attacks": [
+          {
+            "from": "A5",
+            "type": "rebut",
+            "to": "A2",
+            "at": null,
+            "note": "Zombie argument concludes the mind is not physical"
+          },
+          {
+            "from": "A2",
+            "type": "rebut",
+            "to": "A5",
+            "at": null,
+            "note": "Causal argument concludes the mind is physical"
+          },
+          {
+            "from": "A7",
+            "type": "rebut",
+            "to": "A2",
+            "at": null,
+            "note": "Knowledge argument concludes the mind is not physical"
+          },
+          {
+            "from": "A9",
+            "type": "undercut",
+            "to": "A3",
+            "at": null,
+            "note": "Brain-damage effects are equally predicted by a mind acting through the brain"
+          },
+          {
+            "from": "A9",
+            "type": "undercut",
+            "to": "A4",
+            "at": null,
+            "note": "Correlations do not favour a physical mind over the receiver model"
+          },
+          {
+            "from": "A10",
+            "type": "undermine",
+            "to": "A5",
+            "at": "C10",
+            "note": "Conceivability does not always imply possibility"
+          },
+          {
+            "from": "A11",
+            "type": "rebut",
+            "to": "A6",
+            "at": null,
+            "note": "Mary gains an ability, not a fact"
+          },
+          {
+            "from": "A11",
+            "type": "undermine",
+            "to": "A7",
+            "at": "C15",
+            "note": "Denies that Mary learns a new fact"
+          },
+          {
+            "from": "A12",
+            "type": "undercut",
+            "to": "A8",
+            "at": null,
+            "note": "Differences in what can be doubted do not show two things"
+          },
+          {
+            "from": "A13",
+            "type": "rebut",
+            "to": "A9",
+            "at": null,
+            "note": "Receiver model is a worse explanation, so correlations favour a physical mind"
+          },
+          {
+            "from": "A14",
+            "type": "undercut",
+            "to": "A10",
+            "at": null,
+            "note": "Water case is conceivable only prima facie, unlike zombies"
+          },
+          {
+            "from": "A16",
+            "type": "undermine",
+            "to": "A15",
+            "at": "C33",
+            "note": "Some things perceived are not ideas; equivocation on perceive"
+          },
+          {
+            "from": "A18",
+            "type": "rebut",
+            "to": "A16",
+            "at": null,
+            "note": "Nothing perceived is outside the mind"
+          }
+        ],
+        "rejected": [],
+        "model": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 3029,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 11280,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard",
+          "iterations": [
+            {
+              "input_tokens": 3029,
+              "output_tokens": 11280,
+              "cache_read_input_tokens": 0,
+              "cache_creation_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "type": "message",
+              "model": null
+            }
+          ],
+          "output_tokens_details": {
+            "thinking_tokens": 5307
+          }
+        }
+      }
+    },
+    {
+      "case": "mind-body",
+      "run": 2,
+      "ms": 68886,
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input_tokens": 3029,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 9091,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "iterations": [
+          {
+            "input_tokens": 3029,
+            "output_tokens": 9091,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens_details": {
+          "thinking_tokens": 3342
+        }
+      },
+      "cost": 0.193936,
+      "score": {
+        "claims": {
+          "proposed": 41,
+          "key": 34,
+          "matched": 31,
+          "precision": 0.7560975609756098,
+          "recall": 0.9117647058823529
+        },
+        "hallucinated": 0,
+        "arguments": {
+          "proposed": 18,
+          "key": 16,
+          "matched": 12,
+          "precision": 0.6666666666666666,
+          "recall": 0.75
+        },
+        "attacks": {
+          "proposed": 13,
+          "key": 14,
+          "matched": 5,
+          "precision": 0.38461538461538464,
+          "recall": 0.35714285714285715,
+          "edgesMatched": 7
+        },
+        "spans": {
+          "located": 1,
+          "speaker": 1
+        },
+        "scheme": {
+          "agreement": 0.8333333333333334,
+          "matched": 12
+        },
+        "verdicts": {
+          "agreement": 1,
+          "mismatches": []
+        },
+        "labels": {
+          "agreement": 0.25,
+          "mismatches": [
+            {
+              "id": "A6",
+              "key": "D4",
+              "got": "defeated",
+              "want": "contested"
+            },
+            {
+              "id": "A7",
+              "key": "D2",
+              "got": "defeated",
+              "want": "contested"
+            },
+            {
+              "id": "A9",
+              "key": "D5",
+              "got": "defeated",
+              "want": "contested"
+            },
+            {
+              "id": "A10",
+              "key": "M1",
+              "got": "defeated",
+              "want": "contested"
+            },
+            {
+              "id": "A11",
+              "key": "M2",
+              "got": "stands",
+              "want": "contested"
+            },
+            {
+              "id": "A13",
+              "key": "M4",
+              "got": "stands",
+              "want": "contested"
+            },
+            {
+              "id": "A14",
+              "key": "D6",
+              "got": "stands",
+              "want": "contested"
+            },
+            {
+              "id": "A15",
+              "key": "I1",
+              "got": "defeated",
+              "want": "contested"
+            },
+            {
+              "id": "A16",
+              "key": "M5",
+              "got": "defeated",
+              "want": "contested"
+            }
+          ]
+        },
+        "thesis": {
+          "match": true,
+          "proposed": null,
+          "key": null
+        },
+        "rejected": 2,
+        "composed": true,
+        "claimMap": {
+          "C1": "C2",
+          "C4": "C1",
+          "C5": "C3",
+          "C6": "C4",
+          "C8": "C6",
+          "C10": "C9",
+          "C11": "C7",
+          "C12": "C8",
+          "C13": "C10",
+          "C14": "C11",
+          "C15": "C13",
+          "C16": "C12",
+          "C19": "C15",
+          "C20": "C16",
+          "C21": "C17",
+          "C22": "C20",
+          "C23": "C21",
+          "C24": "C22",
+          "C25": "C23",
+          "C26": "C24",
+          "C27": "C25",
+          "C28": "C26",
+          "C29": "C27",
+          "C31": "C18",
+          "C32": "C19",
+          "C34": "C28",
+          "C35": "C29",
+          "C36": "C30",
+          "C37": "C31",
+          "C38": "C32",
+          "C41": "C34"
+        },
+        "argumentMap": {
+          "A1": "A1",
+          "A5": "D1",
+          "A6": "D4",
+          "A7": "D2",
+          "A9": "D5",
+          "A10": "M1",
+          "A11": "M2",
+          "A12": "M3",
+          "A13": "M4",
+          "A14": "D6",
+          "A15": "I1",
+          "A16": "M5"
+        }
+      },
+      "proposal": {
+        "status": "proposed",
+        "question": "Is the mind physical, and do physical objects exist independently of perception?",
+        "thesis": null,
+        "terms": [
+          {
+            "key": "physical",
+            "word": "physical",
+            "definition": "wholly constituted by or identical with matter as described by physics"
+          },
+          {
+            "key": "conceivable-prima-facie",
+            "word": "conceivable",
+            "definition": "imaginable without apparent contradiction given what one currently knows"
+          },
+          {
+            "key": "conceivable-ideal",
+            "word": "conceivable",
+            "definition": "imaginable without contradiction even when every relevant physical fact is known"
+          },
+          {
+            "key": "possible",
+            "word": "possible",
+            "definition": "metaphysically possible; could genuinely have been the case"
+          },
+          {
+            "key": "fact",
+            "word": "fact",
+            "definition": "a truth that can be known propositionally"
+          },
+          {
+            "key": "doubt",
+            "word": "doubt",
+            "definition": "to be epistemically uncertain whether something is so"
+          },
+          {
+            "key": "perceive-content",
+            "word": "perceive",
+            "definition": "to have something as an immediate content of a perceptual or mental act, i.e. present in the mind"
+          },
+          {
+            "key": "perceive-object",
+            "word": "perceive",
+            "definition": "to have something as the object a perceptual act is directed at, which may exist outside the mind"
+          },
+          {
+            "key": "idea",
+            "word": "ideas",
+            "definition": "mental items existing only in a mind"
+          }
+        ],
+        "claims": [
+          {
+            "id": "C1",
+            "text": "The mind causes bodily movements",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [],
+            "span": {
+              "start": 49,
+              "end": 81,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C2",
+            "text": "I decide to raise my arm and it goes up",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [],
+            "span": {
+              "start": 83,
+              "end": 122,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C3",
+            "text": "every physical effect has a sufficient physical cause",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "physical",
+                "sense": "physical"
+              }
+            ],
+            "span": {
+              "start": 128,
+              "end": 181,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C4",
+            "text": "if the mind causes bodily movements, the mind is physical",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "physical",
+                "sense": "physical"
+              }
+            ],
+            "span": {
+              "start": 186,
+              "end": 243,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C5",
+            "text": "The mind is physical.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "physical",
+                "sense": "physical"
+              }
+            ],
+            "span": {
+              "start": 245,
+              "end": 265,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C6",
+            "text": "If the mind is physical, brain damage changes the mind.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "physical",
+                "sense": "physical"
+              }
+            ],
+            "span": {
+              "start": 297,
+              "end": 351,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C7",
+            "text": "Brain damage changes the mind, as every stroke ward shows.",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [],
+            "span": {
+              "start": 353,
+              "end": 410,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C8",
+            "text": "a physical mind is the simplest explanation of why changes to the brain change the mind",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "physical",
+                "sense": "physical"
+              }
+            ],
+            "span": {
+              "start": 441,
+              "end": 528,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C9",
+            "text": "The quick route is no route at all",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [],
+            "span": {
+              "start": 540,
+              "end": 574,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C10",
+            "text": "Zombies are conceivable.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "conceivable",
+                "sense": "conceivable-ideal"
+              }
+            ],
+            "span": {
+              "start": 687,
+              "end": 710,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C11",
+            "text": "If zombies are conceivable, zombies are possible.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "conceivable",
+                "sense": "conceivable-ideal"
+              },
+              {
+                "word": "possible",
+                "sense": "possible"
+              }
+            ],
+            "span": {
+              "start": 712,
+              "end": 760,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C12",
+            "text": "If zombies are possible, the mind is not physical.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "possible",
+                "sense": "possible"
+              },
+              {
+                "word": "physical",
+                "sense": "physical"
+              }
+            ],
+            "span": {
+              "start": 762,
+              "end": 811,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C13",
+            "text": "the mind is not physical",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "physical",
+                "sense": "physical"
+              }
+            ],
+            "span": {
+              "start": 816,
+              "end": 840,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C14",
+            "text": "If Mary learns a new fact on seeing red, the mind is not physical.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "fact",
+                "sense": "fact"
+              },
+              {
+                "word": "physical",
+                "sense": "physical"
+              }
+            ],
+            "span": {
+              "start": 921,
+              "end": 986,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C15",
+            "text": "knowing what red looks like is knowing a fact about experience",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "fact",
+                "sense": "fact"
+              }
+            ],
+            "span": {
+              "start": 1002,
+              "end": 1064,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C16",
+            "text": "Mary learns a new fact on seeing red",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "fact",
+                "sense": "fact"
+              }
+            ],
+            "span": {
+              "start": 924,
+              "end": 960,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C17",
+            "text": "I cannot doubt that my mind exists",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "doubt",
+                "sense": "doubt"
+              }
+            ],
+            "span": {
+              "start": 1141,
+              "end": 1175,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C18",
+            "text": "I can doubt that my body exists",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "doubt",
+                "sense": "doubt"
+              }
+            ],
+            "span": {
+              "start": 1181,
+              "end": 1212,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C19",
+            "text": "My mind is not my body.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [],
+            "span": {
+              "start": 1214,
+              "end": 1236,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C20",
+            "text": "a mind that acts through the brain predicts the same effects of brain damage",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [],
+            "span": {
+              "start": 1264,
+              "end": 1340,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C21",
+            "text": "The correlations do not favour a physical mind over a mind that acts through the brain.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "physical",
+                "sense": "physical"
+              }
+            ],
+            "span": {
+              "start": 1342,
+              "end": 1428,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C22",
+            "text": "Water without H2O is conceivable and is not possible.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "conceivable",
+                "sense": "conceivable-prima-facie"
+              },
+              {
+                "word": "possible",
+                "sense": "possible"
+              }
+            ],
+            "span": {
+              "start": 1464,
+              "end": 1516,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C23",
+            "text": "What is conceivable is not always possible.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "conceivable",
+                "sense": "conceivable-prima-facie"
+              },
+              {
+                "word": "possible",
+                "sense": "possible"
+              }
+            ],
+            "span": {
+              "start": 1518,
+              "end": 1560,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C24",
+            "text": "what Mary gains on seeing red is an ability to recognise and imagine red",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [],
+            "span": {
+              "start": 1568,
+              "end": 1640,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C25",
+            "text": "Mary does not learn a new fact on seeing red.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "fact",
+                "sense": "fact"
+              }
+            ],
+            "span": {
+              "start": 1642,
+              "end": 1686,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C26",
+            "text": "Lois Lane can doubt that Clark Kent flies and cannot doubt that Superman flies, and they are one person.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "doubt",
+                "sense": "doubt"
+              }
+            ],
+            "span": {
+              "start": 1699,
+              "end": 1802,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C27",
+            "text": "What a person can doubt about a thing does not show it is two things.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "doubt",
+                "sense": "doubt"
+              }
+            ],
+            "span": {
+              "start": 1804,
+              "end": 1872,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C28",
+            "text": "a mind that acts through the brain adds a second kind of thing and predicts nothing further",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [],
+            "span": {
+              "start": 1893,
+              "end": 1984,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C29",
+            "text": "A mind that acts through the brain is not as good an explanation as a physical mind.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "physical",
+                "sense": "physical"
+              }
+            ],
+            "span": {
+              "start": 1986,
+              "end": 2069,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C30",
+            "text": "The water case is different.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [],
+            "span": {
+              "start": 2081,
+              "end": 2108,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C31",
+            "text": "Zombies stay conceivable when every physical fact is known, and water without H2O does not.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "conceivable",
+                "sense": "conceivable-ideal"
+              }
+            ],
+            "span": {
+              "start": 2110,
+              "end": 2200,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C32",
+            "text": "The water case does not show that conceivable zombies are impossible.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "conceivable",
+                "sense": "conceivable-ideal"
+              },
+              {
+                "word": "possible",
+                "sense": "possible"
+              }
+            ],
+            "span": {
+              "start": 2202,
+              "end": 2270,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C33",
+            "text": "You are both assuming matter.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [],
+            "span": {
+              "start": 2283,
+              "end": 2311,
+              "speaker": "IDEALIST"
+            }
+          },
+          {
+            "id": "C34",
+            "text": "All things we perceive are ideas.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "perceive",
+                "sense": "perceive-content"
+              },
+              {
+                "word": "ideas",
+                "sense": "idea"
+              }
+            ],
+            "span": {
+              "start": 2313,
+              "end": 2345,
+              "speaker": "IDEALIST"
+            }
+          },
+          {
+            "id": "C35",
+            "text": "All physical objects are things we perceive.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "perceive",
+                "sense": "perceive-object"
+              }
+            ],
+            "span": {
+              "start": 2347,
+              "end": 2390,
+              "speaker": "IDEALIST"
+            }
+          },
+          {
+            "id": "C36",
+            "text": "All physical objects are ideas.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "ideas",
+                "sense": "idea"
+              }
+            ],
+            "span": {
+              "start": 2392,
+              "end": 2422,
+              "speaker": "IDEALIST"
+            }
+          },
+          {
+            "id": "C37",
+            "text": "The act of perceiving is in the mind, and the thing perceived need not be.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [],
+            "span": {
+              "start": 2479,
+              "end": 2552,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C38",
+            "text": "Some things we perceive are not ideas.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "perceive",
+                "sense": "perceive-object"
+              },
+              {
+                "word": "ideas",
+                "sense": "idea"
+              }
+            ],
+            "span": {
+              "start": 2554,
+              "end": 2591,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C39",
+            "text": "Nothing can be conceived as existing unperceived",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [],
+            "span": {
+              "start": 2625,
+              "end": 2673,
+              "speaker": "IDEALIST"
+            }
+          },
+          {
+            "id": "C40",
+            "text": "to conceive it is to perceive it",
+            "basis": "definition",
+            "modality": "certain",
+            "kind": "definitional",
+            "terms": [
+              {
+                "word": "perceive",
+                "sense": "perceive-content"
+              }
+            ],
+            "span": {
+              "start": 2683,
+              "end": 2715,
+              "speaker": "IDEALIST"
+            }
+          },
+          {
+            "id": "C41",
+            "text": "No things we perceive are things outside the mind.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "perceive",
+                "sense": "perceive-content"
+              }
+            ],
+            "span": {
+              "start": 2717,
+              "end": 2766,
+              "speaker": "IDEALIST"
+            }
+          }
+        ],
+        "arguments": [
+          {
+            "id": "A1",
+            "premises": [
+              "C1",
+              "C4"
+            ],
+            "conclusion": "C5",
+            "scheme": "deductive",
+            "title": "Causal argument for a physical mind"
+          },
+          {
+            "id": "A2",
+            "premises": [
+              "C3"
+            ],
+            "conclusion": "C4",
+            "scheme": "deductive",
+            "title": "Causal closure implies mental causes are physical"
+          },
+          {
+            "id": "A3",
+            "premises": [
+              "C6",
+              "C7"
+            ],
+            "conclusion": "C5",
+            "scheme": "deductive",
+            "title": "Quick route from brain damage"
+          },
+          {
+            "id": "A4",
+            "premises": [
+              "C7",
+              "C8"
+            ],
+            "conclusion": "C5",
+            "scheme": "abductive",
+            "title": "Physical mind as simplest explanation of brain-mind dependence"
+          },
+          {
+            "id": "A5",
+            "premises": [
+              "C10",
+              "C11",
+              "C12"
+            ],
+            "conclusion": "C13",
+            "scheme": "deductive",
+            "title": "Zombie argument"
+          },
+          {
+            "id": "A6",
+            "premises": [
+              "C15"
+            ],
+            "conclusion": "C16",
+            "scheme": "deductive",
+            "title": "Mary learns a fact about experience"
+          },
+          {
+            "id": "A7",
+            "premises": [
+              "C14",
+              "C16"
+            ],
+            "conclusion": "C13",
+            "scheme": "deductive",
+            "title": "Knowledge argument"
+          },
+          {
+            "id": "A8",
+            "premises": [
+              "C17",
+              "C18"
+            ],
+            "conclusion": "C19",
+            "scheme": "deductive",
+            "title": "Cartesian argument from doubt"
+          },
+          {
+            "id": "A9",
+            "premises": [
+              "C20"
+            ],
+            "conclusion": "C21",
+            "scheme": "deductive",
+            "title": "Receiver model predicts the same correlations"
+          },
+          {
+            "id": "A10",
+            "premises": [
+              "C22"
+            ],
+            "conclusion": "C23",
+            "scheme": "deductive",
+            "title": "Water counterexample to conceivability-possibility"
+          },
+          {
+            "id": "A11",
+            "premises": [
+              "C24"
+            ],
+            "conclusion": "C25",
+            "scheme": "deductive",
+            "title": "Ability reply to Mary"
+          },
+          {
+            "id": "A12",
+            "premises": [
+              "C26"
+            ],
+            "conclusion": "C27",
+            "scheme": "analogical",
+            "title": "Superman reply to Descartes"
+          },
+          {
+            "id": "A13",
+            "premises": [
+              "C28"
+            ],
+            "conclusion": "C29",
+            "scheme": "abductive",
+            "title": "Receiver model is less parsimonious"
+          },
+          {
+            "id": "A14",
+            "premises": [
+              "C31"
+            ],
+            "conclusion": "C32",
+            "scheme": "deductive",
+            "title": "Disanalogy between zombies and water"
+          },
+          {
+            "id": "A15",
+            "premises": [
+              "C34",
+              "C35"
+            ],
+            "conclusion": "C36",
+            "scheme": "deductive",
+            "title": "Idealist syllogism"
+          },
+          {
+            "id": "A16",
+            "premises": [
+              "C37"
+            ],
+            "conclusion": "C38",
+            "scheme": "deductive",
+            "title": "Act/object distinction in perception"
+          },
+          {
+            "id": "A17",
+            "premises": [
+              "C40"
+            ],
+            "conclusion": "C39",
+            "scheme": "deductive",
+            "title": "Conceiving is perceiving"
+          },
+          {
+            "id": "A18",
+            "premises": [
+              "C39"
+            ],
+            "conclusion": "C41",
+            "scheme": "deductive",
+            "title": "Master argument: nothing perceived is outside the mind"
+          }
+        ],
+        "attacks": [
+          {
+            "from": "A5",
+            "type": "rebut",
+            "to": "A1",
+            "at": null,
+            "note": "Zombie argument concludes the mind is not physical, contradicting the causal argument's conclusion."
+          },
+          {
+            "from": "A7",
+            "type": "rebut",
+            "to": "A1",
+            "at": null,
+            "note": "Knowledge argument concludes the mind is not physical."
+          },
+          {
+            "from": "A1",
+            "type": "rebut",
+            "to": "A5",
+            "at": null,
+            "note": "Causal argument concludes the mind is physical, contradicting the zombie argument."
+          },
+          {
+            "from": "A9",
+            "type": "undercut",
+            "to": "A3",
+            "at": null,
+            "note": "If a non-physical mind acting through the brain also yields brain-damage effects, those effects do not establish a physical mind (the quick route affirms the consequent)."
+          },
+          {
+            "from": "A9",
+            "type": "undercut",
+            "to": "A4",
+            "at": null,
+            "note": "The correlations are equally predicted by a mind acting through the brain, so they do not favour a physical mind."
+          },
+          {
+            "from": "A10",
+            "type": "undermine",
+            "to": "A5",
+            "at": "C11",
+            "note": "Water without H2O is conceivable but impossible, so conceivability does not entail possibility."
+          },
+          {
+            "from": "A11",
+            "type": "rebut",
+            "to": "A6",
+            "at": null,
+            "note": "Mary gains an ability, not a new fact."
+          },
+          {
+            "from": "A11",
+            "type": "undermine",
+            "to": "A7",
+            "at": "C16",
+            "note": "Denies that Mary learns a new fact."
+          },
+          {
+            "from": "A12",
+            "type": "undercut",
+            "to": "A8",
+            "at": null,
+            "note": "Differences in what can be doubted do not show non-identity, as with Clark Kent and Superman."
+          },
+          {
+            "from": "A13",
+            "type": "undercut",
+            "to": "A9",
+            "at": null,
+            "note": "Equal predictions do not make the receiver model as good an explanation, since it adds a second kind of thing."
+          },
+          {
+            "from": "A14",
+            "type": "undercut",
+            "to": "A10",
+            "at": null,
+            "note": "Water without H2O is not conceivable once all physical facts are known, so the counterexample does not transfer to zombies."
+          },
+          {
+            "from": "A16",
+            "type": "undermine",
+            "to": "A15",
+            "at": "C34",
+            "note": "Some things perceived are not ideas; the syllogism trades on the act and object senses of 'perceive'."
+          },
+          {
+            "from": "A18",
+            "type": "rebut",
+            "to": "A16",
+            "at": null,
+            "note": "Concludes no things perceived are outside the mind, contradicting that some perceived things are not ideas."
+          }
+        ],
+        "rejected": [
+          {
+            "id": "C37:perceived",
+            "kind": "term-use",
+            "reason": "sense_of_another_word"
+          },
+          {
+            "id": "C39:unperceived",
+            "kind": "term-use",
+            "reason": "sense_of_another_word"
+          }
+        ],
+        "model": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 3029,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 9091,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard",
+          "iterations": [
+            {
+              "input_tokens": 3029,
+              "output_tokens": 9091,
+              "cache_read_input_tokens": 0,
+              "cache_creation_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "type": "message",
+              "model": null
+            }
+          ],
+          "output_tokens_details": {
+            "thinking_tokens": 3342
+          }
+        }
+      }
+    },
+    {
+      "case": "mind-body",
+      "run": 3,
+      "ms": 74614,
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input_tokens": 3029,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 9806,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "iterations": [
+          {
+            "input_tokens": 3029,
+            "output_tokens": 9806,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens_details": {
+          "thinking_tokens": 4508
+        }
+      },
+      "cost": 0.208236,
+      "score": {
+        "claims": {
+          "proposed": 38,
+          "key": 34,
+          "matched": 32,
+          "precision": 0.8421052631578947,
+          "recall": 0.9411764705882353
+        },
+        "hallucinated": 0,
+        "arguments": {
+          "proposed": 19,
+          "key": 16,
+          "matched": 14,
+          "precision": 0.7368421052631579,
+          "recall": 0.875
+        },
+        "attacks": {
+          "proposed": 12,
+          "key": 14,
+          "matched": 6,
+          "precision": 0.5,
+          "recall": 0.42857142857142855,
+          "edgesMatched": 7
+        },
+        "spans": {
+          "located": 1,
+          "speaker": 1
+        },
+        "scheme": {
+          "agreement": 0.8571428571428571,
+          "matched": 14
+        },
+        "verdicts": {
+          "agreement": 1,
+          "mismatches": []
+        },
+        "labels": {
+          "agreement": 0.14285714285714285,
+          "mismatches": [
+            {
+              "id": "A2",
+              "key": "A1",
+              "got": "defeated",
+              "want": "contested"
+            },
+            {
+              "id": "A4",
+              "key": "A3",
+              "got": "stands",
+              "want": "contested"
+            },
+            {
+              "id": "A5",
+              "key": "D1",
+              "got": "stands",
+              "want": "contested"
+            },
+            {
+              "id": "A6",
+              "key": "D4",
+              "got": "defeated",
+              "want": "contested"
+            },
+            {
+              "id": "A7",
+              "key": "D2",
+              "got": "defeated",
+              "want": "contested"
+            },
+            {
+              "id": "A9",
+              "key": "D5",
+              "got": "defeated",
+              "want": "contested"
+            },
+            {
+              "id": "A10",
+              "key": "M1",
+              "got": "defeated",
+              "want": "contested"
+            },
+            {
+              "id": "A11",
+              "key": "M2",
+              "got": "stands",
+              "want": "contested"
+            },
+            {
+              "id": "A13",
+              "key": "M4",
+              "got": "stands",
+              "want": "contested"
+            },
+            {
+              "id": "A14",
+              "key": "D6",
+              "got": "stands",
+              "want": "contested"
+            },
+            {
+              "id": "A15",
+              "key": "I1",
+              "got": "defeated",
+              "want": "contested"
+            },
+            {
+              "id": "A17",
+              "key": "M5",
+              "got": "defeated",
+              "want": "contested"
+            }
+          ]
+        },
+        "thesis": {
+          "match": true,
+          "proposed": null,
+          "key": null
+        },
+        "rejected": 3,
+        "composed": true,
+        "claimMap": {
+          "C1": "C2",
+          "C3": "C1",
+          "C4": "C3",
+          "C5": "C4",
+          "C6": "C5",
+          "C7": "C6",
+          "C9": "C9",
+          "C10": "C7",
+          "C11": "C8",
+          "C12": "C10",
+          "C13": "C11",
+          "C14": "C13",
+          "C15": "C12",
+          "C18": "C15",
+          "C19": "C16",
+          "C20": "C17",
+          "C21": "C20",
+          "C22": "C21",
+          "C23": "C22",
+          "C24": "C23",
+          "C25": "C24",
+          "C26": "C25",
+          "C27": "C26",
+          "C28": "C27",
+          "C30": "C18",
+          "C31": "C19",
+          "C33": "C28",
+          "C34": "C29",
+          "C35": "C30",
+          "C37": "C31",
+          "C38": "C32",
+          "C41": "C34"
+        },
+        "argumentMap": {
+          "A2": "A1",
+          "A3": "A2",
+          "A4": "A3",
+          "A5": "D1",
+          "A6": "D4",
+          "A7": "D2",
+          "A9": "D5",
+          "A10": "M1",
+          "A11": "M2",
+          "A12": "M3",
+          "A13": "M4",
+          "A14": "D6",
+          "A15": "I1",
+          "A17": "M5"
+        }
+      },
+      "proposal": {
+        "status": "proposed",
+        "question": "Is the mind physical, and do any of the things we perceive exist outside the mind?",
+        "thesis": null,
+        "terms": [
+          {
+            "key": "physical",
+            "word": "physical",
+            "definition": "belonging to or wholly made up of the material world that physics describes"
+          },
+          {
+            "key": "conceivable-prima-facie",
+            "word": "conceivable",
+            "definition": "imaginable without evident contradiction given what one currently knows"
+          },
+          {
+            "key": "conceivable-ideal",
+            "word": "conceivable",
+            "definition": "still coherently imaginable even when every relevant physical fact is known"
+          },
+          {
+            "key": "new-fact",
+            "word": "fact",
+            "definition": "a truth not previously known; an item of propositional knowledge"
+          },
+          {
+            "key": "perceive-act",
+            "word": "perceive",
+            "definition": "the mental act or content of perceiving, which is in the mind"
+          },
+          {
+            "key": "perceive-object",
+            "word": "perceive",
+            "definition": "to have something as the object perceived, which need not be in the mind"
+          },
+          {
+            "key": "idea",
+            "word": "ideas",
+            "definition": "mental items that exist only in a mind"
+          }
+        ],
+        "claims": [
+          {
+            "id": "C1",
+            "text": "The mind causes bodily movements",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [],
+            "span": {
+              "start": 49,
+              "end": 81,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C2",
+            "text": "every physical effect has a sufficient physical cause",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "physical",
+                "sense": "physical"
+              }
+            ],
+            "span": {
+              "start": 128,
+              "end": 181,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C3",
+            "text": "if the mind causes bodily movements, the mind is physical",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "physical",
+                "sense": "physical"
+              }
+            ],
+            "span": {
+              "start": 186,
+              "end": 243,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C4",
+            "text": "The mind is physical.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "physical",
+                "sense": "physical"
+              }
+            ],
+            "span": {
+              "start": 245,
+              "end": 265,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C5",
+            "text": "If the mind is physical, brain damage changes the mind.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "physical",
+                "sense": "physical"
+              }
+            ],
+            "span": {
+              "start": 297,
+              "end": 351,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C6",
+            "text": "Brain damage changes the mind",
+            "basis": "evidence",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [],
+            "span": {
+              "start": 353,
+              "end": 382,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C7",
+            "text": "a physical mind is the simplest explanation of why changes to the brain change the mind",
+            "basis": "assumption",
+            "modality": "probable",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "physical",
+                "sense": "physical"
+              }
+            ],
+            "span": {
+              "start": 441,
+              "end": 528,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C9",
+            "text": "Zombies are conceivable.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "conceivable",
+                "sense": "conceivable-ideal"
+              }
+            ],
+            "span": {
+              "start": 687,
+              "end": 710,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C10",
+            "text": "If zombies are conceivable, zombies are possible.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "conceivable",
+                "sense": "conceivable-ideal"
+              }
+            ],
+            "span": {
+              "start": 712,
+              "end": 760,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C11",
+            "text": "If zombies are possible, the mind is not physical.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "physical",
+                "sense": "physical"
+              }
+            ],
+            "span": {
+              "start": 762,
+              "end": 811,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C12",
+            "text": "the mind is not physical",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "physical",
+                "sense": "physical"
+              }
+            ],
+            "span": {
+              "start": 816,
+              "end": 840,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C13",
+            "text": "If Mary learns a new fact on seeing red, the mind is not physical.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "fact",
+                "sense": "new-fact"
+              },
+              {
+                "word": "physical",
+                "sense": "physical"
+              }
+            ],
+            "span": {
+              "start": 921,
+              "end": 986,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C14",
+            "text": "knowing what red looks like is knowing a fact about experience",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "fact",
+                "sense": "new-fact"
+              }
+            ],
+            "span": {
+              "start": 1002,
+              "end": 1064,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C15",
+            "text": "Mary learns a new fact on seeing red",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "fact",
+                "sense": "new-fact"
+              }
+            ],
+            "span": {
+              "start": 924,
+              "end": 960,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C16",
+            "text": "I cannot doubt that my mind exists",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [],
+            "span": {
+              "start": 1141,
+              "end": 1175,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C17",
+            "text": "I can doubt that my body exists",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [],
+            "span": {
+              "start": 1181,
+              "end": 1212,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C18",
+            "text": "My mind is not my body.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [],
+            "span": {
+              "start": 1214,
+              "end": 1236,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C19",
+            "text": "a mind that acts through the brain predicts the same effects of brain damage",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [],
+            "span": {
+              "start": 1264,
+              "end": 1340,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C20",
+            "text": "The correlations do not favour a physical mind over a mind that acts through the brain.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "physical",
+                "sense": "physical"
+              }
+            ],
+            "span": {
+              "start": 1342,
+              "end": 1428,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C21",
+            "text": "Water without H2O is conceivable and is not possible.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "conceivable",
+                "sense": "conceivable-prima-facie"
+              }
+            ],
+            "span": {
+              "start": 1464,
+              "end": 1516,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C22",
+            "text": "What is conceivable is not always possible.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "conceivable",
+                "sense": "conceivable-prima-facie"
+              }
+            ],
+            "span": {
+              "start": 1518,
+              "end": 1560,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C23",
+            "text": "what Mary gains on seeing red is an ability to recognise and imagine red",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [],
+            "span": {
+              "start": 1568,
+              "end": 1640,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C24",
+            "text": "Mary does not learn a new fact on seeing red.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "fact",
+                "sense": "new-fact"
+              }
+            ],
+            "span": {
+              "start": 1642,
+              "end": 1686,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C25",
+            "text": "Lois Lane can doubt that Clark Kent flies and cannot doubt that Superman flies, and they are one person.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [],
+            "span": {
+              "start": 1699,
+              "end": 1802,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C26",
+            "text": "What a person can doubt about a thing does not show it is two things.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [],
+            "span": {
+              "start": 1804,
+              "end": 1872,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C27",
+            "text": "a mind that acts through the brain adds a second kind of thing and predicts nothing further",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [],
+            "span": {
+              "start": 1893,
+              "end": 1984,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C28",
+            "text": "A mind that acts through the brain is not as good an explanation as a physical mind.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "physical",
+                "sense": "physical"
+              }
+            ],
+            "span": {
+              "start": 1986,
+              "end": 2069,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C30",
+            "text": "Zombies stay conceivable when every physical fact is known, and water without H2O does not.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "conceivable",
+                "sense": "conceivable-ideal"
+              },
+              {
+                "word": "physical",
+                "sense": "physical"
+              }
+            ],
+            "span": {
+              "start": 2110,
+              "end": 2200,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C31",
+            "text": "The water case does not show that conceivable zombies are impossible.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "conceivable",
+                "sense": "conceivable-ideal"
+              }
+            ],
+            "span": {
+              "start": 2202,
+              "end": 2270,
+              "speaker": "DUALIST"
+            }
+          },
+          {
+            "id": "C33",
+            "text": "All things we perceive are ideas.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "perceive",
+                "sense": "perceive-act"
+              },
+              {
+                "word": "ideas",
+                "sense": "idea"
+              }
+            ],
+            "span": {
+              "start": 2313,
+              "end": 2345,
+              "speaker": "IDEALIST"
+            }
+          },
+          {
+            "id": "C34",
+            "text": "All physical objects are things we perceive.",
+            "basis": "assumption",
+            "modality": "certain",
+            "kind": "empirical",
+            "terms": [
+              {
+                "word": "perceive",
+                "sense": "perceive-object"
+              }
+            ],
+            "span": {
+              "start": 2347,
+              "end": 2390,
+              "speaker": "IDEALIST"
+            }
+          },
+          {
+            "id": "C35",
+            "text": "All physical objects are ideas.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "ideas",
+                "sense": "idea"
+              }
+            ],
+            "span": {
+              "start": 2392,
+              "end": 2422,
+              "speaker": "IDEALIST"
+            }
+          },
+          {
+            "id": "C36",
+            "text": "That trades on two senses of \"perceive\".",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [],
+            "span": {
+              "start": 2438,
+              "end": 2477,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C37",
+            "text": "The act of perceiving is in the mind, and the thing perceived need not be.",
+            "basis": "definition",
+            "modality": "certain",
+            "kind": "definitional",
+            "terms": [],
+            "span": {
+              "start": 2479,
+              "end": 2552,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C38",
+            "text": "Some things we perceive are not ideas.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "perceive",
+                "sense": "perceive-object"
+              },
+              {
+                "word": "ideas",
+                "sense": "idea"
+              }
+            ],
+            "span": {
+              "start": 2554,
+              "end": 2591,
+              "speaker": "MATERIALIST"
+            }
+          },
+          {
+            "id": "C39",
+            "text": "Nothing can be conceived as existing unperceived",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [],
+            "span": {
+              "start": 2625,
+              "end": 2673,
+              "speaker": "IDEALIST"
+            }
+          },
+          {
+            "id": "C40",
+            "text": "to conceive it is to perceive it",
+            "basis": "definition",
+            "modality": "certain",
+            "kind": "definitional",
+            "terms": [
+              {
+                "word": "perceive",
+                "sense": "perceive-act"
+              }
+            ],
+            "span": {
+              "start": 2683,
+              "end": 2715,
+              "speaker": "IDEALIST"
+            }
+          },
+          {
+            "id": "C41",
+            "text": "No things we perceive are things outside the mind.",
+            "basis": "derived",
+            "modality": "certain",
+            "kind": "conceptual",
+            "terms": [
+              {
+                "word": "perceive",
+                "sense": "perceive-object"
+              }
+            ],
+            "span": {
+              "start": 2717,
+              "end": 2766,
+              "speaker": "IDEALIST"
+            }
+          }
+        ],
+        "arguments": [
+          {
+            "id": "A1",
+            "premises": [
+              "C2"
+            ],
+            "conclusion": "C3",
+            "scheme": "deductive",
+            "title": "Causal closure implies a mind that moves the body is physical"
+          },
+          {
+            "id": "A2",
+            "premises": [
+              "C1",
+              "C3"
+            ],
+            "conclusion": "C4",
+            "scheme": "deductive",
+            "title": "Mental causation argument for physicalism"
+          },
+          {
+            "id": "A3",
+            "premises": [
+              "C5",
+              "C6"
+            ],
+            "conclusion": "C4",
+            "scheme": "deductive",
+            "title": "Quick route from brain damage"
+          },
+          {
+            "id": "A4",
+            "premises": [
+              "C6",
+              "C7"
+            ],
+            "conclusion": "C4",
+            "scheme": "abductive",
+            "title": "Physical mind best explains brain-mind correlation"
+          },
+          {
+            "id": "A5",
+            "premises": [
+              "C9",
+              "C10",
+              "C11"
+            ],
+            "conclusion": "C12",
+            "scheme": "deductive",
+            "title": "Zombie conceivability argument"
+          },
+          {
+            "id": "A6",
+            "premises": [
+              "C14"
+            ],
+            "conclusion": "C15",
+            "scheme": "deductive",
+            "title": "Knowing what red looks like is a new fact"
+          },
+          {
+            "id": "A7",
+            "premises": [
+              "C13",
+              "C15"
+            ],
+            "conclusion": "C12",
+            "scheme": "deductive",
+            "title": "Knowledge argument (Mary)"
+          },
+          {
+            "id": "A8",
+            "premises": [
+              "C16",
+              "C17"
+            ],
+            "conclusion": "C18",
+            "scheme": "deductive",
+            "title": "Cartesian argument from doubt"
+          },
+          {
+            "id": "A9",
+            "premises": [
+              "C19"
+            ],
+            "conclusion": "C20",
+            "scheme": "deductive",
+            "title": "Receiver model predicts the same correlations"
+          },
+          {
+            "id": "A10",
+            "premises": [
+              "C21"
+            ],
+            "conclusion": "C22",
+            "scheme": "deductive",
+            "title": "Water/H2O counterexample to conceivability-possibility link"
+          },
+          {
+            "id": "A11",
+            "premises": [
+              "C23"
+            ],
+            "conclusion": "C24",
+            "scheme": "deductive",
+            "title": "Ability reply to Mary"
+          },
+          {
+            "id": "A12",
+            "premises": [
+              "C25"
+            ],
+            "conclusion": "C26",
+            "scheme": "analogical",
+            "title": "Superman/Clark Kent reply to Descartes"
+          },
+          {
+            "id": "A13",
+            "premises": [
+              "C27"
+            ],
+            "conclusion": "C28",
+            "scheme": "abductive",
+            "title": "Receiver model is less parsimonious"
+          },
+          {
+            "id": "A14",
+            "premises": [
+              "C30"
+            ],
+            "conclusion": "C31",
+            "scheme": "deductive",
+            "title": "Disanalogy between zombies and water"
+          },
+          {
+            "id": "A15",
+            "premises": [
+              "C33",
+              "C34"
+            ],
+            "conclusion": "C35",
+            "scheme": "deductive",
+            "title": "Idealist syllogism: physical objects are ideas"
+          },
+          {
+            "id": "A16",
+            "premises": [
+              "C37"
+            ],
+            "conclusion": "C36",
+            "scheme": "deductive",
+            "title": "Charge of equivocation on 'perceive'"
+          },
+          {
+            "id": "A17",
+            "premises": [
+              "C37"
+            ],
+            "conclusion": "C38",
+            "scheme": "deductive",
+            "title": "Some perceived things are not ideas"
+          },
+          {
+            "id": "A18",
+            "premises": [
+              "C40"
+            ],
+            "conclusion": "C39",
+            "scheme": "deductive",
+            "title": "Conceiving is perceiving"
+          },
+          {
+            "id": "A19",
+            "premises": [
+              "C39"
+            ],
+            "conclusion": "C41",
+            "scheme": "deductive",
+            "title": "Master argument: nothing perceived is outside the mind"
+          }
+        ],
+        "attacks": [
+          {
+            "from": "A5",
+            "type": "rebut",
+            "to": "A2",
+            "at": null,
+            "note": "Zombie argument concludes the mind is not physical, contradicting C4."
+          },
+          {
+            "from": "A7",
+            "type": "rebut",
+            "to": "A2",
+            "at": null,
+            "note": "Mary argument concludes the mind is not physical, contradicting C4."
+          },
+          {
+            "from": "A9",
+            "type": "undercut",
+            "to": "A4",
+            "at": null,
+            "note": "If the receiver model predicts the same effects, the correlations do not support a physical mind over it."
+          },
+          {
+            "from": "A9",
+            "type": "undercut",
+            "to": "A3",
+            "at": null,
+            "note": "Brain damage changing the mind does not single out a physical mind."
+          },
+          {
+            "from": "A10",
+            "type": "undermine",
+            "to": "A5",
+            "at": "C10",
+            "note": "Water/H2O case denies that conceivability implies possibility."
+          },
+          {
+            "from": "A11",
+            "type": "rebut",
+            "to": "A6",
+            "at": null,
+            "note": "Mary gains an ability, not a new fact."
+          },
+          {
+            "from": "A12",
+            "type": "undercut",
+            "to": "A8",
+            "at": null,
+            "note": "Differences in what can be doubted do not show non-identity."
+          },
+          {
+            "from": "A13",
+            "type": "rebut",
+            "to": "A9",
+            "at": null,
+            "note": "The receiver model is a worse explanation, so the evidence does favour a physical mind."
+          },
+          {
+            "from": "A14",
+            "type": "undercut",
+            "to": "A10",
+            "at": null,
+            "note": "Water case is conceivable only in a weaker sense, so it does not bear on zombies."
+          },
+          {
+            "from": "A16",
+            "type": "undercut",
+            "to": "A15",
+            "at": null,
+            "note": "Charges the syllogism with equivocating on 'perceive' between premises."
+          },
+          {
+            "from": "A17",
+            "type": "undermine",
+            "to": "A15",
+            "at": "C33",
+            "note": "Denies that all things perceived are ideas."
+          },
+          {
+            "from": "A19",
+            "type": "rebut",
+            "to": "A17",
+            "at": null,
+            "note": "Claims no perceived things are outside the mind, against C38."
+          }
+        ],
+        "rejected": [
+          {
+            "id": "C37:perceiving",
+            "kind": "term-use",
+            "reason": "sense_of_another_word"
+          },
+          {
+            "id": "C37:perceived",
+            "kind": "term-use",
+            "reason": "sense_of_another_word"
+          },
+          {
+            "id": "C39:unperceived",
+            "kind": "term-use",
+            "reason": "sense_of_another_word"
+          }
+        ],
+        "model": "claude-opus-5-5",
+        "usage": {
+          "input_tokens": 3029,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 9806,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard",
+          "iterations": [
+            {
+              "input_tokens": 3029,
+              "output_tokens": 9806,
+              "cache_read_input_tokens": 0,
+              "cache_creation_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "type": "message",
+              "model": null
+            }
+          ],
+          "output_tokens_details": {
+            "thinking_tokens": 4508
+          }
+        }
+      }
+    }
+  ]
+}

@@ -38,6 +38,18 @@ core types when LS1 lands. Nothing here builds a language or code renderer.
   verdict rather than a guessed one.
 - **One gate, one commit series.** Fixture + test for every feature (AGENTS.md).
 
+## Goal for now (the owner, 2026-12-05)
+
+Take someone's argument from a YouTube debate, break it into claims, propositions
+and supporting statements, define the terms, and show whether it is valid and
+sound or where it fails: a formal fallacy, an equivocation (a term used in two
+senses, each sense defined), an informal fallacy. Everything mapped in
+KnowShowGo. G7a–G7f are that path, in order of what blocks the judgement most.
+A bottom-up proposition ladder (concepts → propositions as their own objects →
+rendering back to English → small stories → circularity → classical proofs →
+Plato and Kant) was discussed the same week; it serves this goal and is taken a
+rung at a time as these gates need it, shared with KnowShowGo's LS ladder.
+
 ## Gates
 
 | Gate | What you can do when it closes | Opens with | State |
@@ -51,8 +63,13 @@ core types when LS1 lands. Nothing here builds a language or code renderer.
 | **G4b** On knowshowgo.com | The same component mounted in the KnowShowGo viewer (`knowshowgo-token-viewer`): open an argument by its KnowShowGo id and see the flow chart built from the stored objects. Deploying it to knowshowgo.com needs the owner's word | `tests/integration/argument_flow.test.mjs` in that repo | ✅ built and tested 2026-12-03 on branch `ccr-c430a2d4-szzdsj` of the viewer; **not deployed** (needs the owner's word, and the host needs a TruthApp checkout beside the viewer) |
 | **G5** Answer keys | Three hand-authored cases with every claim, term, argument, attack and verdict checked by hand: a short deductive debate, an inductive one, and the mind-body case (materialism, idealism, dualism). These are what extraction is scored against | `test/answer-keys.test.mjs` | ✅ 2026-12-03 |
 | **G6** Transcript in | Paste a transcript: a model proposes claims, terms, arguments and attacks, each tied to the span of text it came from; you accept or edit; only accepted units are judged. Scored against G5 (claims found, arguments matched, spans correct) with n and method in a report. First gate that spends model budget | `test/extract.test.mjs` + `.AGENT/reports/` | ✅ 2026-12-03 (`truth extract`; first benchmark `.AGENT/reports/2026-12-03-g6-extraction.md`) |
-| **G7** Debates and video | Speakers as parties, replies as attacks, the attack graph stored in KnowShowGo (its rung IR4); a YouTube link fetched to a transcript and run through G6 | `test/debate.test.mjs` | next |
-| **G8** Shareable | A public, read-only link to a mapped argument | — | after G7; needs the owner's word to publish |
+| **G7a** Terms and equivocation | Extraction proposes the senses of each key term (a definition per sense) and which sense each claim uses; one argument using two senses of a word is caught as equivocation (W001) and shown on the inference with both definitions | `test/senses.test.mjs` | ✅ 2026-12-05 (evaluator 0.5.0; `.AGENT/reports/2026-12-05-g7a-senses.md`) |
+| **G7b** Unstated premises | Debaters leave premises out. A model may supply the missing premise an inference needs, marked *unstated* (not quoted, basis assumption) and shown apart from what was said, so validity can be judged without pretending the speaker said it | `test/unstated.test.mjs` | next |
+| **G7c** Informal fallacies proposed | A model proposes informal fallacies (straw man, ad hominem, false dilemma, ...) from the catalogue, each with the quoted span and the reason, as *proposed* annotations a person accepts; formal fallacies stay the evaluators' | `test/informal.test.mjs` | after G7b |
+| **G7d** Debate structure | Speakers as parties, replies as attacks in both directions where both sides deny each other, circular support named; the attack graph stored in KnowShowGo (its rung IR4) | `test/debate.test.mjs` | after G7c |
+| **G7e** YouTube in | A YouTube link or caption file to a speaker-labelled transcript (captions have no speakers: a person labels them, or a model proposes the turns, marked proposed), then G6 | `test/youtube.test.mjs` | after G7d |
+| **G7f** A real debate, keyed | One real public debate excerpt mapped by hand as an answer key, and the whole path (link → map → KnowShowGo → flow chart) benchmarked against it | `test/answer-keys.test.mjs` + `.AGENT/reports/` | after G7e |
+| **G8** Shareable | A public, read-only link to a mapped argument | — | after G7f; needs the owner's word to publish |
 
 ### What G3 stores (so the viewer can read KnowShowGo alone)
 

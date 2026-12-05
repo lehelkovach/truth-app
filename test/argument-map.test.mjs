@@ -84,7 +84,9 @@ test('MAP-005 attacks are edges between inferences, and hand-made fallacy annota
   assert.ok(atk.some((e) => e.from === 'argument:B1' && e.operator === 'undercut'));
   assert.ok(atk.every((e) => node(m, e.from).kind === 'inference'));
   const a1 = node(m, 'argument:A1');
-  assert.ok(a1.fallacies.some((f) => f.code === 'equivocation' && f.source === 'annotated'));
+  // The annotated equivocation is also detected (W001), so it is listed once, as detected, with the annotation's note.
+  assert.ok(a1.fallacies.some((f) => f.code === 'equivocation' && f.source === 'detected' && f.alsoAnnotatedBy && f.note));
+  assert.ok(a1.fallacies.some((f) => f.source === 'annotated'), 'other annotations sit beside it');
   assert.equal(a1.label, 'defeated');
   assert.equal(a1.state, 'red');
   assert.equal(a1.reasoning, 'unclassified');

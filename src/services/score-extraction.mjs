@@ -57,8 +57,8 @@ export function keyAsProposal(key) {
   return {
     question,
     thesis: key.thesis?.claim ?? null,
-    terms: key.units.filter((u) => u.kind === 'concept').map((u) => ({ key: short(u.id), label: u.label ?? short(u.id), definition: u.definition ?? null })),
-    claims: keyClaims(key).map((u) => ({ id: short(u.id), text: u.text, speaker: speakerOf[short(u.positionRef)] ?? '', basis: u.basis, modality: u.modality, kind: u.claimKind, terms: (u.terms ?? []).map((t) => short(t.conceptRef ?? t)) })),
+    terms: key.units.filter((u) => u.kind === 'concept').map((u) => ({ key: short(u.id), word: u.senseOf ?? u.label ?? short(u.id), definition: u.definition ?? null })),
+    claims: keyClaims(key).map((u) => ({ id: short(u.id), text: u.text, speaker: speakerOf[short(u.positionRef)] ?? '', basis: u.basis, modality: u.modality, kind: u.claimKind, terms: (u.terms ?? []).filter((t) => t.conceptRef).map((t) => ({ word: t.symbol, sense: short(t.conceptRef) })) })),
     arguments: keyArgs(key).map((u) => ({ id: short(u.id), premises: u.premiseRefs.map(short), conclusion: short(u.conclusionRef), scheme: u.scheme, title: u.title ?? short(u.id) })),
     attacks: key.relations.filter((r) => ['rebut', 'undercut', 'undermine'].includes(r.operator)).map((r) => ({ from: short(r.from), type: r.operator, to: short(r.to), at: r.targetRef ? short(r.targetRef) : null, note: r.note ?? '' }))
   };

@@ -208,7 +208,7 @@ ${n.sources?.length ? `<h4>Sources</h4><ul>${n.sources.map((s) => `<li>${esc(s.t
 ${badge(n.reasoning === 'unclassified' ? 'form not read' : n.reasoning)}${badge(n.verdict ? words(n.verdict) : '', VERDICT[n.verdict])}${badge(n.label, LABEL[n.label])}${n.soundness ? badge(n.soundness, n.soundness === 'sound' ? 'green' : n.soundness === 'unsound' ? 'red' : 'yellow') : ''}
 ${idLines(n)}
 ${n.form ? `<h4>Form</h4><p>${esc(n.form)}</p>` : n.reasoning === 'unclassified' ? '<h4>Form</h4><p>The sentences are not in a form the checkers read, so there is no formal verdict. It is judged by the attacks made on it.</p>' : ''}
-${n.fallacies?.length ? `<h4>Fallacy</h4><ul>${n.fallacies.map((f) => `<li><b>${esc(f.name)}</b> <span class="tf-id">${esc(f.source)}</span>${f.message ? `<br>${esc(f.message)}` : ''}</li>`).join('')}</ul>` : ''}
+${n.fallacies?.length ? `<h4>Fallacy</h4><ul>${n.fallacies.map((f) => `<li><b>${esc(f.name)}</b> <span class="tf-id">${esc(f.source)}</span>${f.message ? `<br>${esc(f.message)}` : ''}${f.note ? `<br><i>${esc(f.note)}</i>` : ''}</li>`).join('')}</ul>` : ''}
 ${n.counterexample ? `<h4>Counterexample</h4><p>The premises are true and the conclusion false when:</p><table>${Object.entries(n.counterexample).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v ? 'true' : 'false'}</td></tr>`).join('')}</table>` : ''}
 ${n.questions?.length ? `<h4>Open questions</h4><ul>${n.questions.map((q) => `<li>${esc(q)}</li>`).join('')}</ul>` : ''}
 ${n.soundnessReason ? `<h4>Soundness</h4><p>${esc(n.soundnessReason)}</p>` : ''}

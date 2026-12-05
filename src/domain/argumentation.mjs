@@ -25,7 +25,7 @@ import { analyzeSyllogism, soundnessOf } from '../logic/syllogism.mjs';
 import { analyzeInductive, analyzePropositional } from '../logic/forms.mjs';
 
 export const EVALUATOR_ID = 'truth.native';
-export const EVALUATOR_VERSION = '0.4.0';
+export const EVALUATOR_VERSION = '0.5.0';
 
 export const MODALITIES = ['speculative', 'possible', 'plausible', 'probable', 'certain'];
 const ATTACK_OPERATORS = ['attacks', 'rebut', 'undercut', 'undermine'];
@@ -241,6 +241,13 @@ export function evaluateSnapshot(snapshot, options = {}) {
     const L = entails(snapshot, a);
     if (L.complete && (L.result === 'not_entailed' || L.result === 'contradicted')) rejected[a.id] = L.result === 'contradicted' ? 'its form is invalid: the premises entail the negation of the conclusion' : 'its form is invalid: the conclusion does not follow from the premises (non sequitur)';
   }
+  // An argument that uses one word in two senses (W001, major) only looks like
+  // it connects its premises: it is rejected too, whatever its scheme.
+  const shifts = equivocations(snapshot, edges);
+  for (const f of shifts) {
+    if (f.code !== 'W001' || f.severity !== 'major' || f.argument in rejected) continue;
+    rejected[f.argument] = `it equivocates: '${f.symbol}' is used in ${f.senses.length} senses (${f.senses.map((x) => `${snapshot.units[x.conceptRef]?.definition ?? x.label} in ${x.claims.join('/')}`).join('; ')})`;
+  }
   const result = evaluateGrounded({ arguments: args.map((a) => a.id), attacks: edges, premises, supports, independent, rejected });
   // Claims that are independently established but also argued for: report supporters.
   const verdicts = {};
@@ -254,7 +261,7 @@ export function evaluateSnapshot(snapshot, options = {}) {
     };
   }
   const findings = structuralFindings(snapshot, edges, result.labels);
-  findings.push(...equivocations(snapshot, edges));
+  findings.push(...shifts);
   const grounding = groundingReport(snapshot);
   const logic = { arguments: {}, claims: {} };
   for (const a of args) logic.arguments[a.id] = entails(snapshot, a);

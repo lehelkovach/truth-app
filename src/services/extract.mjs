@@ -31,21 +31,21 @@ const obj = (properties) => ({ type: 'object', properties, required: Object.keys
 export const EXTRACTION_SCHEMA = obj({
   question: str,
   thesis: nullable,
-  terms: { type: 'array', items: obj({ key: str, label: str, definition: nullable }) },
-  claims: { type: 'array', items: obj({ id: str, text: str, speaker: str, basis: { type: 'string', enum: ENUMS.basis }, modality: { type: 'string', enum: ENUMS.modality }, kind: { type: 'string', enum: ENUMS.kind }, terms: { type: 'array', items: str } }) },
+  terms: { type: 'array', items: obj({ key: str, word: str, definition: nullable }) },
+  claims: { type: 'array', items: obj({ id: str, text: str, speaker: str, basis: { type: 'string', enum: ENUMS.basis }, modality: { type: 'string', enum: ENUMS.modality }, kind: { type: 'string', enum: ENUMS.kind }, terms: { type: 'array', items: obj({ word: str, sense: str }) } }) },
   arguments: { type: 'array', items: obj({ id: str, premises: { type: 'array', items: str }, conclusion: str, scheme: { type: 'string', enum: ENUMS.scheme }, title: str }) },
   attacks: { type: 'array', items: obj({ from: str, type: { type: 'string', enum: ENUMS.attack }, to: str, at: nullable, note: str }) }
 });
 
 export const EXTRACTION_SYSTEM = `You map the reasoning in a transcript so that a reader can check it step by step. Another program judges validity, strength and fallacies afterwards; you only record what the speakers say and how they connect it.
 
-Claims (ids C1, C2, ...): each claim's text is copied verbatim from the transcript: one sentence or clause, the exact words, though you may leave out a leading connective such as "so" or "and". Never paraphrase, merge or complete a claim; a claim whose words are not in the transcript is discarded. Record only what a speaker asserts, including conditionals ("If ..., ...") as single claims. speaker is the label that opens the speaker's turn. basis: evidence for a reported observation or cited fact, definition for a statement of meaning, derived for a claim the speaker concludes from others in the transcript, assumption for anything asserted without support. modality follows the speaker's own hedging. terms lists the keys of the terms (below) the claim uses.
+Claims (ids C1, C2, ...): each claim's text is copied verbatim from the transcript: one sentence or clause, the exact words, though you may leave out a leading connective such as "so" or "and". Never paraphrase, merge or complete a claim; a claim whose words are not in the transcript is discarded. Record only what a speaker asserts, including conditionals ("If ..., ...") as single claims. speaker is the label that opens the speaker's turn. basis: evidence for a reported observation or cited fact, definition for a statement of meaning, derived for a claim the speaker concludes from others in the transcript, assumption for anything asserted without support. modality follows the speaker's own hedging. terms lists, for each key word the claim uses, the word and the key of the sense (below) it has in this claim.
 
 Arguments (ids A1, A2, ...): premises and conclusion are claim ids, as the speaker presents the inference. scheme is how the speaker offers it: deductive when the conclusion is meant to follow necessarily, inductive for samples, proportions and generalizations, abductive for an inference to the best explanation, analogical for a comparison.
 
 Attacks go from one argument to another: rebut when the attacker's conclusion contradicts the target's conclusion, undercut when it denies that the target's premises support its conclusion, undermine when it denies one of the target's premises (at is that premise's claim id; otherwise at is null).
 
-Terms (lowercase keys): only the words the dispute turns on, with the definition a speaker gives, or null.
+Terms are senses of words. List only the words the dispute or an inference turns on. Each entry is one sense of one word: key (lowercase, e.g. "end-goal"), word (as it appears, lowercase, e.g. "end") and definition (the meaning it has where it is used: a speaker's own definition when one is given, otherwise a short neutral gloss of that meaning; null only if the meaning cannot be told). When a word is used in different senses in different claims, list each sense separately and give each claim the sense it actually has there, even when the speaker treats them as one: that is how an equivocation is found. Do not split senses that are the same.
 
 question is the issue in question form. thesis is the claim id the transcript as a whole argues for, or null when the speakers disagree without one side's conclusion being the point.`;
 
@@ -96,18 +96,19 @@ export function locate(text, transcript, turns = splitTurns(transcript), speaker
   return best;
 }
 
+const wordOf = (w) => String(w).trim().toLowerCase().replace(/\s+/g, ' ').replace(/[,=()]/g, ' ').trim();
+
 /** Keep what is grounded in the transcript; set the rest aside with the reason. */
 export function checkProposal(raw, transcript) {
   const turns = splitTurns(transcript);
   const rejected = [];
-  const termKeys = new Set();
-  const terms = [];
+  const senses = new Map(); // key -> { key, word, definition }
   for (const t of raw.terms ?? []) {
     const key = String(t.key ?? '').trim().toLowerCase().replace(/[^a-z0-9_-]+/g, '_').replace(/^[_-]+|[_-]+$/g, '');
-    if (!key || termKeys.has(key)) continue;
-    termKeys.add(key);
-    terms.push({ key, label: String(t.label ?? key), definition: t.definition ?? null });
+    if (!key || senses.has(key)) continue;
+    senses.set(key, { key, word: wordOf(t.word ?? t.label ?? key), definition: t.definition ?? null });
   }
+  const terms = [...senses.values()];
   const claims = [];
   const ids = new Set();
   for (const c of raw.claims ?? []) {
@@ -121,9 +122,18 @@ export function checkProposal(raw, transcript) {
       basis: ENUMS.basis.includes(c.basis) ? c.basis : 'assumption',
       modality: ENUMS.modality.includes(c.modality) ? c.modality : 'plausible',
       kind: ENUMS.kind.includes(c.kind) ? c.kind : 'empirical',
-      terms: (c.terms ?? []).map((k) => String(k).toLowerCase()).filter((k) => termKeys.has(k)),
+      terms: [],
       span: { start: span.start, end: span.end, speaker: span.speaker }
     };
+    for (const use of c.terms ?? []) {
+      // An older answer gave bare sense keys; read one as that sense of its own word.
+      const sense = String(typeof use === 'string' ? use : use.sense ?? '').toLowerCase();
+      const word = typeof use === 'string' ? senses.get(sense)?.word : wordOf(use.word ?? '');
+      const known = senses.get(sense);
+      if (!known) { rejected.push({ id: `${id}:${word || sense}`, kind: 'term-use', reason: 'unknown_sense' }); continue; }
+      if (known.word !== word) { rejected.push({ id: `${id}:${word}`, kind: 'term-use', reason: 'sense_of_another_word' }); continue; }
+      if (!kept.terms.some((x) => x.word === word)) kept.terms.push({ word, sense });
+    }
     if (c.speaker && String(c.speaker).trim().toUpperCase() !== span.speaker) kept.speakerAsProposed = String(c.speaker);
     claims.push(kept);
   }
@@ -165,7 +175,7 @@ function accepted(p, accept) {
   const claimIds = new Set(p.claims.filter((c) => want.has(c.id)).map((c) => c.id));
   for (const a of args) for (const c of [...a.premises, a.conclusion]) claimIds.add(c);
   const claims = p.claims.filter((c) => claimIds.has(c.id));
-  const used = new Set(claims.flatMap((c) => c.terms));
+  const used = new Set(claims.flatMap((c) => c.terms.map((t) => t.sense)));
   return { claims, args, attacks: p.attacks.filter((x) => argIds.has(x.from) && argIds.has(x.to)), terms: p.terms.filter((t) => used.has(t.key)) };
 }
 
@@ -180,11 +190,12 @@ export function proposalToCase(p, { accept = null } = {}) {
   lines.push('');
   for (const [id, name] of speakers) lines.push(`party ${id}: ${name}`);
   if (u.terms.length) lines.push('');
-  for (const t of u.terms) lines.push(`concept ${t.key} (${one(t.label).replace(/[()]/g, '')})${t.definition ? `: ${one(t.definition)}` : ''}`);
+  // Each sense is its own concept, labelled with its word; senses of one word share the label.
+  for (const t of u.terms) lines.push(`concept ${t.key} (${t.word})${t.definition ? `: ${one(t.definition)}` : ''}`);
   lines.push('');
   for (const c of u.claims) {
     lines.push(`${c.id} [${c.modality}, ${c.basis}, ${c.kind}, ${party[c.id]}]: ${one(c.text).replace(/=>/g, '⇒')}`);
-    if (c.terms.length) lines.push(`  terms: ${c.terms.join(', ')}`);
+    if (c.terms.length) lines.push(`  terms: ${c.terms.map((t) => `${t.word}=${t.sense}`).join(', ')}`);
   }
   lines.push('');
   for (const a of u.args) {

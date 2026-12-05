@@ -43,11 +43,23 @@ function inferenceVerdict(a, evaluation) {
 
 function inferenceState(v, label, scheme) {
   if (label === 'defeated') return 'red';
+  if (v.fallacies.some((f) => f.code === 'equivocation')) return 'red';
   if (v.verdict === 'invalid') return scheme === 'deductive' || v.family === 'logic_ir' ? 'red' : 'yellow';
   if (label === 'contested') return 'yellow';
   if (['conditionally_valid', 'moderate', 'weak'].includes(v.verdict)) return 'yellow';
   if (v.verdict === 'valid' || v.verdict === 'strong') return 'green';
   return 'unchecked';
+}
+
+/** A fallacy both detected and annotated is listed once, as detected, with the annotation's note. */
+function mergeFallacies(detected, annotated) {
+  const out = detected.map((f) => ({ ...f }));
+  for (const a of annotated) {
+    const same = out.find((f) => f.source === 'detected' && f.code === a.code);
+    if (same) Object.assign(same, { alsoAnnotatedBy: a.by, note: a.message });
+    else out.push(a);
+  }
+  return out;
 }
 
 export function buildArgumentMap({ snapshot, evaluation, ksgIds = {} }) {
@@ -56,7 +68,14 @@ export function buildArgumentMap({ snapshot, evaluation, ksgIds = {} }) {
   const args = units.filter((u) => u.kind === 'argument');
   const supported = new Set(args.map((a) => a.conclusionRef));
   const thesis = units.find((u) => u.kind === 'issue')?.thesisRef ?? evaluation.thesis?.claim ?? null;
-  const equivocal = new Set((evaluation.findings ?? []).filter((f) => f.code === 'W001').flatMap((f) => (f.senses ?? []).map((s) => s.concept).filter(Boolean)));
+  const shifts = (evaluation.findings ?? []).filter((f) => f.code === 'W001' && f.severity === 'major');
+  const equivocal = new Set(shifts.flatMap((f) => (f.senses ?? []).map((s) => s.conceptRef).filter(Boolean)));
+  // An argument that uses one word in two senses: the equivocation, with each sense's definition.
+  const equivocationOf = (argId) => shifts.filter((f) => f.argument === argId).map((f) => {
+    const senses = f.senses.map((s) => ({ concept: s.conceptRef, label: s.label, definition: snapshot.units[s.conceptRef]?.definition ?? null, claims: s.claims }));
+    const said = senses.map((s) => `"${s.definition ?? s.label}" in ${s.claims.map((c) => c.split(':')[1]).join(', ')}`).join(' but ');
+    return { code: 'equivocation', name: 'Equivocation', source: 'detected', word: f.symbol, senses, message: `'${f.symbol}' means ${said}, so the premises do not connect.` };
+  });
   const nodes = [];
   for (const u of units) {
     if (u.kind === 'claim') {
@@ -71,11 +90,13 @@ export function buildArgumentMap({ snapshot, evaluation, ksgIds = {} }) {
       });
     } else if (u.kind === 'argument') {
       const v = inferenceVerdict(u, evaluation);
+      const shift = equivocationOf(u.id);
+      if (shift.length) v.fallacies = [...v.fallacies, ...shift];
       const label = WORD[evaluation.labels?.[u.id]] ?? 'not evaluated';
       const annotated = units.filter((x) => x.kind === 'annotation' && x.annotationType === 'fallacy' && x.targetRef === u.id).map((x) => ({ code: x.name, name: (FALLACIES[x.name]?.name ?? x.name).replace(/_/g, ' '), message: x.text ?? '', source: 'annotated', by: x.byRef ?? null }));
       nodes.push({
         id: u.id, kind: 'inference', ids: idsOf(u), title: u.title ?? u.id, scheme: u.scheme ?? null, warrant: u.warrant ?? null, party: u.positionRef ?? null,
-        ...v, fallacies: [...v.fallacies, ...annotated], label, reason: evaluation.derivation?.[u.id]?.reason ?? null,
+        ...v, fallacies: mergeFallacies(v.fallacies, annotated), label, reason: evaluation.derivation?.[u.id]?.reason ?? null,
         state: inferenceState(v, label, u.scheme)
       });
     } else if (u.kind === 'concept') {
