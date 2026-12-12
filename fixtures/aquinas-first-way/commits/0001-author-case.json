@@ -1,0 +1,667 @@
+{
+ "patchVersion": "0.1",
+ "id": "patch:aquinas-first-way-0001",
+ "baseCommitRef": null,
+ "message": "Encode the passage (AI-encoded, not yet reviewed by a person)",
+ "provenance": {
+  "sourceType": "llm",
+  "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+  "method": "ai_encoding_unreviewed"
+ },
+ "operations": [
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "issue:composed",
+    "kind": "issue",
+    "title": "Aquinas, the First Way (Summa Theologiae I, q.2, a.3)",
+    "question": "Does the First Way show that God exists?",
+    "thesisRef": "claim:C6"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "position:aquinas",
+    "kind": "position",
+    "issueRef": "issue:composed",
+    "name": "Aquinas (Summa Theologiae I, q.2, a.3)"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "position:critic",
+    "kind": "position",
+    "issueRef": "issue:composed",
+    "name": "Standard objections (entered by the encoder)"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "source:src1",
+    "kind": "source",
+    "title": "Aquinas, Summa Theologiae I, q.2, a.3"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "source:src2",
+    "kind": "source",
+    "title": "Aquinas, Summa Theologiae I, q.2, a.3"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "source:src3",
+    "kind": "source",
+    "title": "Aquinas, Summa Theologiae I, q.2, a.3"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "source:src4",
+    "kind": "source",
+    "title": "Aquinas, Summa Theologiae I, q.2, a.3"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "source:src5",
+    "kind": "source",
+    "title": "Aquinas, Summa Theologiae I, q.2, a.3"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "source:src6",
+    "kind": "source",
+    "title": "Aquinas, Summa Theologiae I, q.2, a.3"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "source:src7",
+    "kind": "source",
+    "title": "Aquinas, Summa Theologiae I, q.2, a.3"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "concept:first_mover",
+    "kind": "concept",
+    "label": "the first mover",
+    "definition": "The mover at the head of the series of movers.",
+    "conceptKind": "entity",
+    "ksgRef": null,
+    "text": "The mover at the head of the series of movers."
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "concept:unmoved",
+    "kind": "concept",
+    "label": "moved by no other",
+    "definition": "Puts other things in motion and is put in motion by nothing else.",
+    "conceptKind": "predicate",
+    "ksgRef": null,
+    "text": "Puts other things in motion and is put in motion by nothing else."
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "concept:is_god",
+    "kind": "concept",
+    "label": "God",
+    "definition": "What the argument concludes exists.",
+    "conceptKind": "predicate",
+    "ksgRef": null,
+    "text": "What the argument concludes exists."
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "claim:C1",
+    "kind": "claim",
+    "text": "Some things in the world are in motion; this is evident to the senses.",
+    "claimKind": "empirical",
+    "modality": "certain",
+    "basis": "evidence",
+    "positionRef": "position:aquinas",
+    "sourceRefs": [
+     "source:src1"
+    ]
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "claim:C2",
+    "kind": "claim",
+    "text": "Whatever is in motion is put in motion by another.",
+    "claimKind": "conceptual",
+    "modality": "certain",
+    "basis": "assumption",
+    "positionRef": "position:aquinas",
+    "sourceRefs": [
+     "source:src2"
+    ]
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "claim:C3a",
+    "kind": "claim",
+    "text": "Later movers move only because the first mover moves them, as a staff moves only because the hand moves it.",
+    "claimKind": "conceptual",
+    "modality": "certain",
+    "basis": "assumption",
+    "positionRef": "position:aquinas",
+    "sourceRefs": [
+     "source:src3"
+    ]
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "claim:C3",
+    "kind": "claim",
+    "text": "The series of movers cannot go on to infinity, because then there would be no first mover and so no other mover.",
+    "claimKind": "conceptual",
+    "modality": "certain",
+    "basis": "derived",
+    "positionRef": "position:aquinas",
+    "sourceRefs": [
+     "source:src4"
+    ]
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "claim:C4",
+    "kind": "claim",
+    "text": "There is a first mover, put in motion by no other.",
+    "claimKind": "conceptual",
+    "modality": "certain",
+    "basis": "derived",
+    "positionRef": "position:aquinas",
+    "sourceRefs": [
+     "source:src5"
+    ],
+    "terms": [
+     {
+      "symbol": "the first mover",
+      "conceptRef": "concept:first_mover"
+     },
+     {
+      "symbol": "moved by no other",
+      "conceptRef": "concept:unmoved"
+     }
+    ],
+    "logicIr": {
+     "logicIrVersion": "0.0.1",
+     "kind": "Predicate",
+     "predicate": {
+      "kind": "ConceptRef",
+      "uuid": "concept:unmoved"
+     },
+     "args": [
+      {
+       "kind": "EntityRef",
+       "uuid": "concept:first_mover"
+      }
+     ]
+    },
+    "logicText": "unmoved(first_mover)"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "claim:C5",
+    "kind": "claim",
+    "text": "Everyone understands this first mover to be God.",
+    "claimKind": "empirical",
+    "modality": "certain",
+    "basis": "assumption",
+    "positionRef": "position:aquinas",
+    "sourceRefs": [
+     "source:src6"
+    ]
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "claim:C6",
+    "kind": "claim",
+    "text": "God exists.",
+    "claimKind": "conceptual",
+    "modality": "certain",
+    "basis": "derived",
+    "positionRef": "position:aquinas",
+    "sourceRefs": [
+     "source:src7"
+    ],
+    "terms": [
+     {
+      "symbol": "the first mover",
+      "conceptRef": "concept:first_mover"
+     },
+     {
+      "symbol": "God",
+      "conceptRef": "concept:is_god"
+     }
+    ],
+    "logicIr": {
+     "logicIrVersion": "0.0.1",
+     "kind": "Predicate",
+     "predicate": {
+      "kind": "ConceptRef",
+      "uuid": "concept:is_god"
+     },
+     "args": [
+      {
+       "kind": "EntityRef",
+       "uuid": "concept:first_mover"
+      }
+     ]
+    },
+    "logicText": "is_god(first_mover)"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "claim:O1",
+    "kind": "claim",
+    "text": "The staff-and-hand premise already speaks of 'the first mover', which is the thing to be shown.",
+    "claimKind": "conceptual",
+    "modality": "certain",
+    "basis": "assumption",
+    "positionRef": "position:critic"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "claim:O2",
+    "kind": "claim",
+    "text": "The passage does not establish that the series cannot be infinite.",
+    "claimKind": "conceptual",
+    "modality": "certain",
+    "basis": "derived",
+    "positionRef": "position:critic"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "claim:O3",
+    "kind": "claim",
+    "text": "The passage gives no argument that a first unmoved mover is one, personal, good or all-knowing.",
+    "claimKind": "conceptual",
+    "modality": "certain",
+    "basis": "assumption",
+    "positionRef": "position:critic"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "claim:O4",
+    "kind": "claim",
+    "text": "What everyone understands a thing to be does not establish what it is.",
+    "claimKind": "conceptual",
+    "modality": "certain",
+    "basis": "assumption",
+    "positionRef": "position:critic"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "claim:O5",
+    "kind": "claim",
+    "text": "'God exists' does not follow from a first mover plus common understanding.",
+    "claimKind": "conceptual",
+    "modality": "certain",
+    "basis": "derived",
+    "positionRef": "position:critic"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "argument:A0",
+    "kind": "argument",
+    "title": "Why the series cannot be infinite",
+    "premiseRefs": [
+     "claim:C3a"
+    ],
+    "conclusionRef": "claim:C3",
+    "scheme": "deductive",
+    "strict": true,
+    "warrant": "If later movers act only through the first, a series with no first has no motion at all.",
+    "positionRef": "position:aquinas"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "argument:A1",
+    "kind": "argument",
+    "title": "From motion to a first mover",
+    "premiseRefs": [
+     "claim:C1",
+     "claim:C2",
+     "claim:C3"
+    ],
+    "conclusionRef": "claim:C4",
+    "scheme": "deductive",
+    "strict": true,
+    "warrant": "Things move, each is moved by another, and the series ends, so it ends in a mover moved by no other.",
+    "positionRef": "position:aquinas"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "argument:A2",
+    "kind": "argument",
+    "title": "From a first mover to God",
+    "premiseRefs": [
+     "claim:C4",
+     "claim:C5"
+    ],
+    "conclusionRef": "claim:C6",
+    "scheme": "deductive",
+    "strict": true,
+    "warrant": "The first unmoved mover is what everyone understands to be God.",
+    "positionRef": "position:aquinas"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "argument:B1",
+    "kind": "argument",
+    "title": "The regress premise assumes a first mover",
+    "premiseRefs": [
+     "claim:O1"
+    ],
+    "conclusionRef": "claim:O2",
+    "scheme": "deductive",
+    "strict": true,
+    "warrant": "A premise that mentions the first mover cannot be used to prove there is one.",
+    "positionRef": "position:critic"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "argument:B2",
+    "kind": "argument",
+    "title": "A first mover is not yet God",
+    "premiseRefs": [
+     "claim:O3",
+     "claim:O4"
+    ],
+    "conclusionRef": "claim:O5",
+    "scheme": "deductive",
+    "strict": true,
+    "warrant": "The step rests on what people understand, and gives the first mover none of God's attributes.",
+    "positionRef": "position:critic"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "annotation:fallacy-01",
+    "kind": "annotation",
+    "annotationType": "fallacy",
+    "targetRef": "argument:A0",
+    "name": "circular_reasoning",
+    "where": "premise:claim:C3a",
+    "severity": "note",
+    "byRef": "position:critic",
+    "text": "Test applied: 'the first mover' appears in the premise used to show there is a first mover. Defenders read the premise as a claim about dependent series, which removes the circle."
+   }
+  },
+  {
+   "op": "addRelation",
+   "relation": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "rel:X1",
+    "operator": "undermine",
+    "from": "argument:B1",
+    "to": "argument:A0",
+    "targetRef": "claim:C3a",
+    "note": "The premise presupposes the conclusion."
+   }
+  },
+  {
+   "op": "addRelation",
+   "relation": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "rel:X2",
+    "operator": "undercut",
+    "from": "argument:B2",
+    "to": "argument:A2",
+    "note": "The step from first mover to God is not argued in the passage."
+   }
+  }
+ ],
+ "createdAt": "2026-12-12T00:00:00Z",
+ "authorRef": "actor:ai-encoder"
+}

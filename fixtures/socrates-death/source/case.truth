@@ -1,0 +1,82 @@
+# Socrates on death, Plato's Apology 40c-41d (Jowett translation).
+# Encoded by an AI assistant from the text; not yet reviewed by a person.
+# The "critic" entries are two standard objections, entered by the encoder.
+# Socrates' side holds only what the passage itself says.
+issue: Does Socrates' argument show that death is a good?
+title: Socrates on death (Apology 40c-41d)
+thesis: C8
+party socrates: Socrates (Plato, Apology)
+party critic: Standard objections (entered by the encoder)
+
+predicate unconscious (unconsciousness): Death as a state of nothingness and utter unconsciousness.
+predicate migration (migration of the soul): Death as a change and migration of the soul from this world to another.
+predicate good (a good): Something that benefits the one it happens to.
+  aliases: gain
+entity death (death): The end of a person's life.
+
+C1 [certain, assumption, conceptual, socrates]: Death is one of two things: a state of nothingness and utter unconsciousness, or a change and migration of the soul from this world to another.
+  logic: unconscious(death) | migration(death)
+  terms: death, unconsciousness, migration of the soul
+  source: Plato, Apology 40c (Jowett) | https://www.gutenberg.org/ebooks/1656
+C2 [certain, assumption, conceptual, socrates]: If there is no consciousness, death is like a sleep undisturbed even by dreams.
+  terms: death, unconsciousness
+  source: Plato, Apology 40d (Jowett) | https://www.gutenberg.org/ebooks/1656
+C3 [probable, assumption, empirical, socrates]: Few days or nights of anyone's life are better and more pleasant than a night of sleep undisturbed even by dreams.
+  source: Plato, Apology 40d-e (Jowett) | https://www.gutenberg.org/ebooks/1656
+C4 [certain, derived, normative, socrates]: If death is unconsciousness, to die is gain.
+  logic: unconscious(death) -> good(death)
+  terms: death, unconsciousness, gain
+  source: Plato, Apology 40e (Jowett) | https://www.gutenberg.org/ebooks/1656
+C5 [possible, assumption, empirical, socrates]: If death is a journey to another place, then, as men say, all the dead abide there, among them true judges, poets and heroes.
+  terms: death, migration of the soul
+  source: Plato, Apology 40e-41a (Jowett) | https://www.gutenberg.org/ebooks/1656
+C6 [certain, assumption, normative, socrates]: To converse with the great dead and question them would be an infinite delight.
+  source: Plato, Apology 41b-c (Jowett) | https://www.gutenberg.org/ebooks/1656
+C7 [certain, derived, normative, socrates]: If death is a journey to another place, no good can be greater.
+  logic: migration(death) -> good(death)
+  terms: death, migration of the soul, a good
+  source: Plato, Apology 40e (Jowett) | https://www.gutenberg.org/ebooks/1656
+C8 [probable, derived, normative, socrates]: Death is a good.
+  logic: good(death)
+  terms: death, a good
+  source: Plato, Apology 40c (Jowett) | https://www.gutenberg.org/ebooks/1656
+C10 [certain, assumption, normative, socrates]: No evil can happen to a good man, either in life or after death; he and his are not neglected by the gods.
+  source: Plato, Apology 41c-d (Jowett) | https://www.gutenberg.org/ebooks/1656
+C11 [certain, derived, conceptual, socrates]: A bad afterlife is not a live outcome for a good man.
+
+O1 [possible, assumption, conceptual, critic]: The soul could survive death into a state that is bad for it, such as punishment.
+O2 [certain, derived, conceptual, critic]: The two outcomes Socrates names are not the only ones.
+O3 [certain, assumption, conceptual, critic]: A dreamless night is judged pleasant by a sleeper who wakes and compares it with other nights.
+O4 [certain, assumption, conceptual, critic]: In permanent unconsciousness no one wakes, so no one remains to receive a gain.
+O5 [certain, derived, conceptual, critic]: The pleasantness of one dreamless night does not carry over to permanent unconsciousness.
+
+A1 [analogical, socrates]: C2, C3 => C4
+  title: The dreamless-sleep horn
+  warrant: Death without consciousness is like dreamless sleep, and dreamless sleep is among the best nights, so such a death is gain.
+  source: Plato, Apology 40d-e (Jowett) | https://www.gutenberg.org/ebooks/1656
+A2 [deductive, socrates]: C5, C6 => C7
+  title: The other-world horn
+  warrant: If the dead are all there and their company is a delight, the journey is the greatest good.
+  source: Plato, Apology 40e-41c (Jowett) | https://www.gutenberg.org/ebooks/1656
+A3 [deductive, socrates]: C1, C4, C7 => C8
+  title: The dilemma: either way death is a good
+  warrant: Death is one of two things, and each of the two is a good, so death is a good.
+  source: Plato, Apology 40c (Jowett) | https://www.gutenberg.org/ebooks/1656
+R1 [deductive, socrates]: C10 => C11
+  title: Socrates' reply in the text: the gods do not neglect a good man
+  warrant: If no evil can happen to a good man after death, a bad afterlife is ruled out for him.
+  source: Plato, Apology 41c-d (Jowett) | https://www.gutenberg.org/ebooks/1656
+
+B1 [deductive, critic]: O1 => O2
+  title: A third outcome is left out
+  warrant: A bad afterlife is neither unconsciousness nor the happy journey Socrates describes.
+B2 [deductive, critic]: O3, O4 => O5
+  title: One night is not eternity
+  warrant: The night is pleasant only to someone who wakes; in death no one wakes.
+
+B1 undermines A3 at C1: The two options are not exhaustive.
+B2 undercuts A1: The analogy from one night to permanent unconsciousness fails.
+R1 undermines B1 at O1: For a good man, Socrates rules a bad afterlife out.
+
+fallacy A3 false_dilemma [premise:C1, weakens, critic]: Test applied: the excluded outcome is survival into a bad state, which Greek tradition itself treats as live.
+fallacy A1 equivocation [inference, note, critic]: 'Gain' is an experienced benefit in the premise about sleep and the absence of all experience in the conclusion.

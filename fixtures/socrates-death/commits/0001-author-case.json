@@ -1,0 +1,1049 @@
+{
+ "patchVersion": "0.1",
+ "id": "patch:socrates-death-0001",
+ "baseCommitRef": null,
+ "message": "Encode the passage (AI-encoded, not yet reviewed by a person)",
+ "provenance": {
+  "sourceType": "llm",
+  "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+  "method": "ai_encoding_unreviewed"
+ },
+ "operations": [
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "issue:composed",
+    "kind": "issue",
+    "title": "Socrates on death (Apology 40c-41d)",
+    "question": "Does Socrates' argument show that death is a good?",
+    "thesisRef": "claim:C8"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "position:socrates",
+    "kind": "position",
+    "issueRef": "issue:composed",
+    "name": "Socrates (Plato, Apology)"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "position:critic",
+    "kind": "position",
+    "issueRef": "issue:composed",
+    "name": "Standard objections (entered by the encoder)"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "source:src1",
+    "kind": "source",
+    "title": "Plato, Apology 40c (Jowett)",
+    "url": "https://www.gutenberg.org/ebooks/1656"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "source:src2",
+    "kind": "source",
+    "title": "Plato, Apology 40d (Jowett)",
+    "url": "https://www.gutenberg.org/ebooks/1656"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "source:src3",
+    "kind": "source",
+    "title": "Plato, Apology 40d-e (Jowett)",
+    "url": "https://www.gutenberg.org/ebooks/1656"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "source:src4",
+    "kind": "source",
+    "title": "Plato, Apology 40e (Jowett)",
+    "url": "https://www.gutenberg.org/ebooks/1656"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "source:src5",
+    "kind": "source",
+    "title": "Plato, Apology 40e-41a (Jowett)",
+    "url": "https://www.gutenberg.org/ebooks/1656"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "source:src6",
+    "kind": "source",
+    "title": "Plato, Apology 41b-c (Jowett)",
+    "url": "https://www.gutenberg.org/ebooks/1656"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "source:src7",
+    "kind": "source",
+    "title": "Plato, Apology 40e (Jowett)",
+    "url": "https://www.gutenberg.org/ebooks/1656"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "source:src8",
+    "kind": "source",
+    "title": "Plato, Apology 40c (Jowett)",
+    "url": "https://www.gutenberg.org/ebooks/1656"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "source:src9",
+    "kind": "source",
+    "title": "Plato, Apology 41c-d (Jowett)",
+    "url": "https://www.gutenberg.org/ebooks/1656"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "source:src10",
+    "kind": "source",
+    "title": "Plato, Apology 40d-e (Jowett)",
+    "url": "https://www.gutenberg.org/ebooks/1656"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "source:src11",
+    "kind": "source",
+    "title": "Plato, Apology 40e-41c (Jowett)",
+    "url": "https://www.gutenberg.org/ebooks/1656"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "source:src12",
+    "kind": "source",
+    "title": "Plato, Apology 40c (Jowett)",
+    "url": "https://www.gutenberg.org/ebooks/1656"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "source:src13",
+    "kind": "source",
+    "title": "Plato, Apology 41c-d (Jowett)",
+    "url": "https://www.gutenberg.org/ebooks/1656"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "concept:unconscious",
+    "kind": "concept",
+    "label": "unconsciousness",
+    "definition": "Death as a state of nothingness and utter unconsciousness.",
+    "conceptKind": "predicate",
+    "ksgRef": null,
+    "text": "Death as a state of nothingness and utter unconsciousness."
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "concept:migration",
+    "kind": "concept",
+    "label": "migration of the soul",
+    "definition": "Death as a change and migration of the soul from this world to another.",
+    "conceptKind": "predicate",
+    "ksgRef": null,
+    "text": "Death as a change and migration of the soul from this world to another."
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "concept:good",
+    "kind": "concept",
+    "label": "a good",
+    "aliases": [
+     "gain"
+    ],
+    "definition": "Something that benefits the one it happens to.",
+    "conceptKind": "predicate",
+    "ksgRef": null,
+    "text": "Something that benefits the one it happens to."
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "concept:death",
+    "kind": "concept",
+    "label": "death",
+    "definition": "The end of a person's life.",
+    "conceptKind": "entity",
+    "ksgRef": null,
+    "text": "The end of a person's life."
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "claim:C1",
+    "kind": "claim",
+    "text": "Death is one of two things: a state of nothingness and utter unconsciousness, or a change and migration of the soul from this world to another.",
+    "claimKind": "conceptual",
+    "modality": "certain",
+    "basis": "assumption",
+    "positionRef": "position:socrates",
+    "sourceRefs": [
+     "source:src1"
+    ],
+    "terms": [
+     {
+      "symbol": "death",
+      "conceptRef": "concept:death"
+     },
+     {
+      "symbol": "unconsciousness",
+      "conceptRef": "concept:unconscious"
+     },
+     {
+      "symbol": "migration of the soul",
+      "conceptRef": "concept:migration"
+     }
+    ],
+    "logicIr": {
+     "logicIrVersion": "0.0.1",
+     "kind": "Or",
+     "args": [
+      {
+       "kind": "Predicate",
+       "predicate": {
+        "kind": "ConceptRef",
+        "uuid": "concept:unconscious"
+       },
+       "args": [
+        {
+         "kind": "EntityRef",
+         "uuid": "concept:death"
+        }
+       ]
+      },
+      {
+       "kind": "Predicate",
+       "predicate": {
+        "kind": "ConceptRef",
+        "uuid": "concept:migration"
+       },
+       "args": [
+        {
+         "kind": "EntityRef",
+         "uuid": "concept:death"
+        }
+       ]
+      }
+     ]
+    },
+    "logicText": "unconscious(death) | migration(death)"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "claim:C2",
+    "kind": "claim",
+    "text": "If there is no consciousness, death is like a sleep undisturbed even by dreams.",
+    "claimKind": "conceptual",
+    "modality": "certain",
+    "basis": "assumption",
+    "positionRef": "position:socrates",
+    "sourceRefs": [
+     "source:src2"
+    ],
+    "terms": [
+     {
+      "symbol": "death",
+      "conceptRef": "concept:death"
+     },
+     {
+      "symbol": "unconsciousness",
+      "conceptRef": "concept:unconscious"
+     }
+    ]
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "claim:C3",
+    "kind": "claim",
+    "text": "Few days or nights of anyone's life are better and more pleasant than a night of sleep undisturbed even by dreams.",
+    "claimKind": "empirical",
+    "modality": "probable",
+    "basis": "assumption",
+    "positionRef": "position:socrates",
+    "sourceRefs": [
+     "source:src3"
+    ]
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "claim:C4",
+    "kind": "claim",
+    "text": "If death is unconsciousness, to die is gain.",
+    "claimKind": "normative",
+    "modality": "certain",
+    "basis": "derived",
+    "positionRef": "position:socrates",
+    "sourceRefs": [
+     "source:src4"
+    ],
+    "terms": [
+     {
+      "symbol": "death",
+      "conceptRef": "concept:death"
+     },
+     {
+      "symbol": "unconsciousness",
+      "conceptRef": "concept:unconscious"
+     },
+     {
+      "symbol": "gain",
+      "conceptRef": "concept:good"
+     }
+    ],
+    "logicIr": {
+     "logicIrVersion": "0.0.1",
+     "kind": "Implies",
+     "if": {
+      "kind": "Predicate",
+      "predicate": {
+       "kind": "ConceptRef",
+       "uuid": "concept:unconscious"
+      },
+      "args": [
+       {
+        "kind": "EntityRef",
+        "uuid": "concept:death"
+       }
+      ]
+     },
+     "then": {
+      "kind": "Predicate",
+      "predicate": {
+       "kind": "ConceptRef",
+       "uuid": "concept:good"
+      },
+      "args": [
+       {
+        "kind": "EntityRef",
+        "uuid": "concept:death"
+       }
+      ]
+     }
+    },
+    "logicText": "unconscious(death) -> good(death)"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "claim:C5",
+    "kind": "claim",
+    "text": "If death is a journey to another place, then, as men say, all the dead abide there, among them true judges, poets and heroes.",
+    "claimKind": "empirical",
+    "modality": "possible",
+    "basis": "assumption",
+    "positionRef": "position:socrates",
+    "sourceRefs": [
+     "source:src5"
+    ],
+    "terms": [
+     {
+      "symbol": "death",
+      "conceptRef": "concept:death"
+     },
+     {
+      "symbol": "migration of the soul",
+      "conceptRef": "concept:migration"
+     }
+    ]
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "claim:C6",
+    "kind": "claim",
+    "text": "To converse with the great dead and question them would be an infinite delight.",
+    "claimKind": "normative",
+    "modality": "certain",
+    "basis": "assumption",
+    "positionRef": "position:socrates",
+    "sourceRefs": [
+     "source:src6"
+    ]
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "claim:C7",
+    "kind": "claim",
+    "text": "If death is a journey to another place, no good can be greater.",
+    "claimKind": "normative",
+    "modality": "certain",
+    "basis": "derived",
+    "positionRef": "position:socrates",
+    "sourceRefs": [
+     "source:src7"
+    ],
+    "terms": [
+     {
+      "symbol": "death",
+      "conceptRef": "concept:death"
+     },
+     {
+      "symbol": "migration of the soul",
+      "conceptRef": "concept:migration"
+     },
+     {
+      "symbol": "a good",
+      "conceptRef": "concept:good"
+     }
+    ],
+    "logicIr": {
+     "logicIrVersion": "0.0.1",
+     "kind": "Implies",
+     "if": {
+      "kind": "Predicate",
+      "predicate": {
+       "kind": "ConceptRef",
+       "uuid": "concept:migration"
+      },
+      "args": [
+       {
+        "kind": "EntityRef",
+        "uuid": "concept:death"
+       }
+      ]
+     },
+     "then": {
+      "kind": "Predicate",
+      "predicate": {
+       "kind": "ConceptRef",
+       "uuid": "concept:good"
+      },
+      "args": [
+       {
+        "kind": "EntityRef",
+        "uuid": "concept:death"
+       }
+      ]
+     }
+    },
+    "logicText": "migration(death) -> good(death)"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "claim:C8",
+    "kind": "claim",
+    "text": "Death is a good.",
+    "claimKind": "normative",
+    "modality": "probable",
+    "basis": "derived",
+    "positionRef": "position:socrates",
+    "sourceRefs": [
+     "source:src8"
+    ],
+    "terms": [
+     {
+      "symbol": "death",
+      "conceptRef": "concept:death"
+     },
+     {
+      "symbol": "a good",
+      "conceptRef": "concept:good"
+     }
+    ],
+    "logicIr": {
+     "logicIrVersion": "0.0.1",
+     "kind": "Predicate",
+     "predicate": {
+      "kind": "ConceptRef",
+      "uuid": "concept:good"
+     },
+     "args": [
+      {
+       "kind": "EntityRef",
+       "uuid": "concept:death"
+      }
+     ]
+    },
+    "logicText": "good(death)"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "claim:C10",
+    "kind": "claim",
+    "text": "No evil can happen to a good man, either in life or after death; he and his are not neglected by the gods.",
+    "claimKind": "normative",
+    "modality": "certain",
+    "basis": "assumption",
+    "positionRef": "position:socrates",
+    "sourceRefs": [
+     "source:src9"
+    ]
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "claim:C11",
+    "kind": "claim",
+    "text": "A bad afterlife is not a live outcome for a good man.",
+    "claimKind": "conceptual",
+    "modality": "certain",
+    "basis": "derived",
+    "positionRef": "position:socrates"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "claim:O1",
+    "kind": "claim",
+    "text": "The soul could survive death into a state that is bad for it, such as punishment.",
+    "claimKind": "conceptual",
+    "modality": "possible",
+    "basis": "assumption",
+    "positionRef": "position:critic"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "claim:O2",
+    "kind": "claim",
+    "text": "The two outcomes Socrates names are not the only ones.",
+    "claimKind": "conceptual",
+    "modality": "certain",
+    "basis": "derived",
+    "positionRef": "position:critic"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "claim:O3",
+    "kind": "claim",
+    "text": "A dreamless night is judged pleasant by a sleeper who wakes and compares it with other nights.",
+    "claimKind": "conceptual",
+    "modality": "certain",
+    "basis": "assumption",
+    "positionRef": "position:critic"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "claim:O4",
+    "kind": "claim",
+    "text": "In permanent unconsciousness no one wakes, so no one remains to receive a gain.",
+    "claimKind": "conceptual",
+    "modality": "certain",
+    "basis": "assumption",
+    "positionRef": "position:critic"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "claim:O5",
+    "kind": "claim",
+    "text": "The pleasantness of one dreamless night does not carry over to permanent unconsciousness.",
+    "claimKind": "conceptual",
+    "modality": "certain",
+    "basis": "derived",
+    "positionRef": "position:critic"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "argument:A1",
+    "kind": "argument",
+    "title": "The dreamless-sleep horn",
+    "premiseRefs": [
+     "claim:C2",
+     "claim:C3"
+    ],
+    "conclusionRef": "claim:C4",
+    "scheme": "analogical",
+    "strict": false,
+    "warrant": "Death without consciousness is like dreamless sleep, and dreamless sleep is among the best nights, so such a death is gain.",
+    "positionRef": "position:socrates",
+    "sourceRefs": [
+     "source:src10"
+    ]
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "argument:A2",
+    "kind": "argument",
+    "title": "The other-world horn",
+    "premiseRefs": [
+     "claim:C5",
+     "claim:C6"
+    ],
+    "conclusionRef": "claim:C7",
+    "scheme": "deductive",
+    "strict": true,
+    "warrant": "If the dead are all there and their company is a delight, the journey is the greatest good.",
+    "positionRef": "position:socrates",
+    "sourceRefs": [
+     "source:src11"
+    ]
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "argument:A3",
+    "kind": "argument",
+    "title": "The dilemma: either way death is a good",
+    "premiseRefs": [
+     "claim:C1",
+     "claim:C4",
+     "claim:C7"
+    ],
+    "conclusionRef": "claim:C8",
+    "scheme": "deductive",
+    "strict": true,
+    "warrant": "Death is one of two things, and each of the two is a good, so death is a good.",
+    "positionRef": "position:socrates",
+    "sourceRefs": [
+     "source:src12"
+    ]
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "argument:R1",
+    "kind": "argument",
+    "title": "Socrates' reply in the text: the gods do not neglect a good man",
+    "premiseRefs": [
+     "claim:C10"
+    ],
+    "conclusionRef": "claim:C11",
+    "scheme": "deductive",
+    "strict": true,
+    "warrant": "If no evil can happen to a good man after death, a bad afterlife is ruled out for him.",
+    "positionRef": "position:socrates",
+    "sourceRefs": [
+     "source:src13"
+    ]
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "argument:B1",
+    "kind": "argument",
+    "title": "A third outcome is left out",
+    "premiseRefs": [
+     "claim:O1"
+    ],
+    "conclusionRef": "claim:O2",
+    "scheme": "deductive",
+    "strict": true,
+    "warrant": "A bad afterlife is neither unconsciousness nor the happy journey Socrates describes.",
+    "positionRef": "position:critic"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "argument:B2",
+    "kind": "argument",
+    "title": "One night is not eternity",
+    "premiseRefs": [
+     "claim:O3",
+     "claim:O4"
+    ],
+    "conclusionRef": "claim:O5",
+    "scheme": "deductive",
+    "strict": true,
+    "warrant": "The night is pleasant only to someone who wakes; in death no one wakes.",
+    "positionRef": "position:critic"
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "annotation:fallacy-01",
+    "kind": "annotation",
+    "annotationType": "fallacy",
+    "targetRef": "argument:A3",
+    "name": "false_dilemma",
+    "where": "premise:claim:C1",
+    "severity": "weakens",
+    "byRef": "position:critic",
+    "text": "Test applied: the excluded outcome is survival into a bad state, which Greek tradition itself treats as live."
+   }
+  },
+  {
+   "op": "addUnit",
+   "unit": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "annotation:fallacy-02",
+    "kind": "annotation",
+    "annotationType": "fallacy",
+    "targetRef": "argument:A1",
+    "name": "equivocation",
+    "where": "inference",
+    "severity": "note",
+    "byRef": "position:critic",
+    "text": "'Gain' is an experienced benefit in the premise about sleep and the absence of all experience in the conclusion."
+   }
+  },
+  {
+   "op": "addRelation",
+   "relation": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "rel:X1",
+    "operator": "undermine",
+    "from": "argument:B1",
+    "to": "argument:A3",
+    "targetRef": "claim:C1",
+    "note": "The two options are not exhaustive."
+   }
+  },
+  {
+   "op": "addRelation",
+   "relation": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "rel:X2",
+    "operator": "undercut",
+    "from": "argument:B2",
+    "to": "argument:A1",
+    "note": "The analogy from one night to permanent unconsciousness fails."
+   }
+  },
+  {
+   "op": "addRelation",
+   "relation": {
+    "status": "accepted",
+    "provenance": {
+     "sourceType": "llm",
+     "sourceRef": "Plato, Apology 40c-41d (Jowett)",
+     "method": "ai_encoding_unreviewed"
+    },
+    "id": "rel:X3",
+    "operator": "undermine",
+    "from": "argument:R1",
+    "to": "argument:B1",
+    "targetRef": "claim:O1",
+    "note": "For a good man, Socrates rules a bad afterlife out."
+   }
+  }
+ ],
+ "createdAt": "2026-12-12T00:00:00Z",
+ "authorRef": "actor:ai-encoder"
+}

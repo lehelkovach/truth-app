@@ -22,10 +22,10 @@ import { KINDS, expressionOf, hashIr, render, serialize } from './ir.mjs';
 import { bareNode, buildKb, claimExpression, groundingState } from './kb.mjs';
 
 export const NATIVE_EVALUATOR_ID = 'logic.native';
-export const NATIVE_EVALUATOR_VERSION = '0.1.0';
+export const NATIVE_EVALUATOR_VERSION = '0.2.0';
 export const TRUTH = Object.freeze({ TRUE: 'true', FALSE: 'false', UNKNOWN: 'unknown' });
 export const LOGIC_RESULT = Object.freeze({ ENTAILED: 'entailed', CONTRADICTED: 'contradicted', NOT_ENTAILED: 'not_entailed', OUTSIDE_COVERAGE: 'outside_coverage' });
-export const RULE = Object.freeze({ FACT: 'fact', UMP: 'universal_modus_ponens', MP: 'modus_ponens', CONJ_ELIM: 'conjunction_elimination', CONJ_INTRO: 'conjunction_introduction', REITERATION: 'reiteration' });
+export const RULE = Object.freeze({ FACT: 'fact', UMP: 'universal_modus_ponens', MP: 'modus_ponens', CONJ_ELIM: 'conjunction_elimination', CONJ_INTRO: 'conjunction_introduction', REITERATION: 'reiteration', CASE: 'case_assumption', CASES: 'proof_by_cases' });
 
 const key = (node) => serialize(node);
 
@@ -251,8 +251,64 @@ export function entails(snapshot, argument) {
   const ev = evaluateFormula(ex.ir, sat, kb);
   const result = ev.truth === TRUTH.TRUE ? LOGIC_RESULT.ENTAILED : ev.truth === TRUTH.FALSE ? LOGIC_RESULT.CONTRADICTED : LOGIC_RESULT.NOT_ENTAILED;
   const out = { ...base, result, truth: ev.truth, expression: render(ex.ir, kb.names), proof: proofFor(ev.consulted, sat, kb), rounds: sat.rounds, complete: sat.complete, domain: ev.domain, domainSize: ev.domainSize };
-  if (result === LOGIC_RESULT.NOT_ENTAILED) out.missingCondition = missingCondition(sat, kb, ex.ir);
+  if (result === LOGIC_RESULT.NOT_ENTAILED) {
+    const cases = proveByCases(kb, sat, ex.ir);
+    if (cases) return { ...out, result: LOGIC_RESULT.ENTAILED, truth: TRUTH.TRUE, proof: cases.proof, byCases: cases.summary };
+    out.missingCondition = missingCondition(sat, kb, ex.ir);
+  }
   return out;
+}
+
+const MAX_CASES = 4;
+const MAX_CASE_DEPTH = 2;
+
+/**
+ * Proof by cases (disjunction elimination). Forward chaining alone cannot
+ * use a premise `A | B` when neither side is known, so a valid dilemma
+ * (A | B, A -> G, B -> G, therefore G) came back not_entailed. Here each
+ * disjunct is assumed in turn; if the conclusion holds in every case that the
+ * premises leave open, it follows. A case the premises already rule out is
+ * closed. If they rule out every case the premises are inconsistent and
+ * nothing is concluded from that. Bounded: ground disjunctions of at most
+ * MAX_CASES sides, nested at most MAX_CASE_DEPTH deep.
+ */
+function proveByCases(kb, saturated, conclusionIr, depth = 0, used = new Set()) {
+  if (depth >= MAX_CASE_DEPTH) return null;
+  const splits = [...saturated.store.values()]
+    .filter((v) => v.node.kind === KINDS.Or && isGround(v.node) && v.node.args.length >= 2 && v.node.args.length <= MAX_CASES && !used.has(key(v.node)));
+  for (const split of splits) {
+    const steps = [{ step: split.id, rule: split.derivation.rule, from: split.derivation.from, expression: render(split.node, kb.names) }];
+    const summary = { on: render(split.node, kb.names), cases: [] };
+    let open = 0;
+    let ok = true;
+    split.node.args.forEach((arg, i) => {
+      if (!ok) return;
+      const label = `case${i + 1}`;
+      const assumed = render(arg, kb.names);
+      if (evaluateFormula(arg, saturated, kb).truth === TRUTH.FALSE) {
+        summary.cases.push({ assume: assumed, closed: 'ruled out by the premises' });
+        return;
+      }
+      open += 1;
+      const caseId = `${split.id}#${label}`;
+      const kb2 = { ...kb, facts: [...kb.facts, { id: caseId, node: bareNode(arg), from: 'case' }] };
+      const sat2 = saturate(kb2);
+      const ev2 = evaluateFormula(conclusionIr, sat2, kb2);
+      let caseSteps = null;
+      if (ev2.truth === TRUTH.TRUE) caseSteps = proofFor(ev2.consulted, sat2, kb2);
+      else if (ev2.truth !== TRUTH.FALSE) caseSteps = proveByCases(kb2, sat2, conclusionIr, depth + 1, new Set([...used, key(split.node)]))?.proof ?? null;
+      if (!caseSteps) { ok = false; return; }
+      for (const s of caseSteps) {
+        const isAssumption = s.rule === RULE.FACT && s.from.includes(caseId);
+        steps.push({ ...s, step: `${label}.${s.step}`, rule: isAssumption ? RULE.CASE : s.rule, from: s.from.map((f) => (f === caseId ? split.id : f)), case: assumed });
+      }
+      summary.cases.push({ assume: assumed, holds: true });
+    });
+    if (!ok || open === 0) continue;
+    steps.push({ step: `cases(${split.id})`, rule: RULE.CASES, from: [split.id], expression: render(bareNode(conclusionIr), kb.names) });
+    return { proof: steps, summary };
+  }
+  return null;
 }
 
 /**

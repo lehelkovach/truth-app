@@ -1,0 +1,61 @@
+# Aquinas, the First Way (Summa Theologiae I, q.2, a.3), paraphrased closely.
+# Encoded by an AI assistant; not yet reviewed by a person.
+# This maps one passage. It does not settle whether God exists.
+# Aquinas' side holds only what the passage says. The critic's side holds
+# two standard objections entered by the encoder.
+issue: Does the First Way show that God exists?
+title: Aquinas, the First Way (Summa Theologiae I, q.2, a.3)
+thesis: C6
+party aquinas: Aquinas (Summa Theologiae I, q.2, a.3)
+party critic: Standard objections (entered by the encoder)
+
+entity first_mover (the first mover): The mover at the head of the series of movers.
+predicate unmoved (moved by no other): Puts other things in motion and is put in motion by nothing else.
+predicate is_god (God): What the argument concludes exists.
+
+C1 [certain, evidence, empirical, aquinas]: Some things in the world are in motion; this is evident to the senses.
+  source: Aquinas, Summa Theologiae I, q.2, a.3
+C2 [certain, assumption, conceptual, aquinas]: Whatever is in motion is put in motion by another.
+  source: Aquinas, Summa Theologiae I, q.2, a.3
+C3a [certain, assumption, conceptual, aquinas]: Later movers move only because the first mover moves them, as a staff moves only because the hand moves it.
+  source: Aquinas, Summa Theologiae I, q.2, a.3
+C3 [certain, derived, conceptual, aquinas]: The series of movers cannot go on to infinity, because then there would be no first mover and so no other mover.
+  source: Aquinas, Summa Theologiae I, q.2, a.3
+C4 [certain, derived, conceptual, aquinas]: There is a first mover, put in motion by no other.
+  logic: unmoved(first_mover)
+  terms: the first mover, moved by no other
+  source: Aquinas, Summa Theologiae I, q.2, a.3
+C5 [certain, assumption, empirical, aquinas]: Everyone understands this first mover to be God.
+  source: Aquinas, Summa Theologiae I, q.2, a.3
+C6 [certain, derived, conceptual, aquinas]: God exists.
+  logic: is_god(first_mover)
+  terms: the first mover, God
+  source: Aquinas, Summa Theologiae I, q.2, a.3
+
+O1 [certain, assumption, conceptual, critic]: The staff-and-hand premise already speaks of 'the first mover', which is the thing to be shown.
+O2 [certain, derived, conceptual, critic]: The passage does not establish that the series cannot be infinite.
+O3 [certain, assumption, conceptual, critic]: The passage gives no argument that a first unmoved mover is one, personal, good or all-knowing.
+O4 [certain, assumption, conceptual, critic]: What everyone understands a thing to be does not establish what it is.
+O5 [certain, derived, conceptual, critic]: 'God exists' does not follow from a first mover plus common understanding.
+
+A0 [deductive, aquinas]: C3a => C3
+  title: Why the series cannot be infinite
+  warrant: If later movers act only through the first, a series with no first has no motion at all.
+A1 [deductive, aquinas]: C1, C2, C3 => C4
+  title: From motion to a first mover
+  warrant: Things move, each is moved by another, and the series ends, so it ends in a mover moved by no other.
+A2 [deductive, aquinas]: C4, C5 => C6
+  title: From a first mover to God
+  warrant: The first unmoved mover is what everyone understands to be God.
+
+B1 [deductive, critic]: O1 => O2
+  title: The regress premise assumes a first mover
+  warrant: A premise that mentions the first mover cannot be used to prove there is one.
+B2 [deductive, critic]: O3, O4 => O5
+  title: A first mover is not yet God
+  warrant: The step rests on what people understand, and gives the first mover none of God's attributes.
+
+B1 undermines A0 at C3a: The premise presupposes the conclusion.
+B2 undercuts A2: The step from first mover to God is not argued in the passage.
+
+fallacy A0 circular_reasoning [premise:C3a, note, critic]: Test applied: 'the first mover' appears in the premise used to show there is a first mover. Defenders read the premise as a claim about dependent series, which removes the circle.

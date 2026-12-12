@@ -1,0 +1,75 @@
+{
+ "patchVersion": "0.1",
+ "id": "patch:aquinas-first-way-definition-0001",
+ "message": "Read C5 as a definition of 'God' instead of a claim about what people understand",
+ "createdAt": "2026-12-12T00:00:00Z",
+ "authorRef": "actor:ai-encoder",
+ "provenance": {
+  "sourceType": "llm",
+  "sourceRef": "Aquinas, Summa Theologiae I, q.2, a.3",
+  "method": "ai_encoding_unreviewed"
+ },
+ "operations": [
+  {
+   "op": "reviseUnit",
+   "target": {
+    "id": "claim:C5",
+    "revision": 1
+   },
+   "next": {
+    "text": "By God is meant a first mover moved by no other.",
+    "claimKind": "definitional",
+    "basis": "definition",
+    "terms": [
+     {
+      "symbol": "God",
+      "conceptRef": "concept:is_god"
+     },
+     {
+      "symbol": "moved by no other",
+      "conceptRef": "concept:unmoved"
+     }
+    ],
+    "logicIr": {
+     "logicIrVersion": "0.0.1",
+     "kind": "ForAll",
+     "variable": {
+      "kind": "Variable",
+      "name": "x"
+     },
+     "body": {
+      "kind": "Implies",
+      "if": {
+       "kind": "Predicate",
+       "predicate": {
+        "kind": "ConceptRef",
+        "uuid": "concept:unmoved"
+       },
+       "args": [
+        {
+         "kind": "Variable",
+         "name": "x"
+        }
+       ]
+      },
+      "then": {
+       "kind": "Predicate",
+       "predicate": {
+        "kind": "ConceptRef",
+        "uuid": "concept:is_god"
+       },
+       "args": [
+        {
+         "kind": "Variable",
+         "name": "x"
+        }
+       ]
+      }
+     }
+    },
+    "logicText": "forall x: unmoved(x) -> is_god(x)"
+   },
+   "reason": "The passage says 'this everyone understands to be God'. One reading takes that as a definition of the word."
+  }
+ ]
+}

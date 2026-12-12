@@ -100,12 +100,15 @@ analyst's belief and not a probability.
 | `ir.mjs` | Mirror of KSG Logic IR v0.0.1: AST, `validate` (E004–E006), `inspectBindings` (E001–E003), `canonicalize`, `hashIr`, `render`. Parity-tested against KSG vectors. |
 | `text.mjs` | Authoring syntax (`forall x: mammal(x) -> warm_blooded(x)`) → IR; IR → Prolog / Datalog projections. |
 | `kb.mjs` | Claim → expression (`logicIr`, else `proposition` roles → one predicate), grounding state from `terms`, KB of facts and rules with claim provenance. |
-| `evaluate.mjs` | Bounded forward chaining (UMP, MP, conjunction), Kleene three-valued evaluation with quantifiers over the snapshot's entities, `entails(argument)` → entailed / contradicted / not_entailed / outside_coverage with a proof trace and a missing-condition hint. |
+| `evaluate.mjs` | Bounded forward chaining (UMP, MP, conjunction), proof by cases over ground disjunctions (at most 4 sides, nested 2 deep; a case the premises rule out is closed), Kleene three-valued evaluation with quantifiers over the snapshot's entities, `entails(argument)` → entailed / contradicted / not_entailed / outside_coverage with a proof trace and a missing-condition hint. |
 | `infer.mjs` | Byte-faithful mirror of KSG `infer.js`: `inferArgument` (universal modus ponens, modus ponens, hypothetical syllogism, reiteration) → valid / invalid / unresolved. Parity-tested; the fake KSG client decides through it. |
 | `formalize.mjs` | Shapes a claim for KSG's `Proposition` / `Claim` prototypes (the property names KSG's matcher reads) and remaps local `concept:` refs in `logicIr` / `terms` to KSG object uuids. |
 
-Results carry `evaluator: logic.native@0.1.0`, the claims checked, the proof
-steps and the domain used, so every green or red can be re-derived.
+Results carry `evaluator: logic.native@0.2.0`, the claims checked, the proof
+steps and the domain used, so every green or red can be re-derived. Version
+0.2.0 added proof by cases: 0.1.0 reported a valid dilemma (`A | B`, `A -> G`,
+`B -> G`, so `G`) as not entailed. The KSG mirror in `infer.mjs` does not have
+this rule, so a KSG-side evaluation of the same argument can still differ.
 
 ## Grounding and diagnostics (src/domain)
 

@@ -1,0 +1,8 @@
+{
+  "id": "repo:aquinas-first-way",
+  "title": "Aquinas, the First Way (Summa Theologiae I, q.2, a.3)",
+  "question": "Does the First Way show that God exists?",
+  "description": "A close paraphrase of one passage, encoded by an AI assistant and not yet reviewed by a person. It maps this passage only and does not settle whether God exists. Aquinas' side holds only what the passage says. The critic's side holds two standard objections entered by the encoder.",
+  "authorRef": "actor:ai-encoder",
+  "createdAt": "2026-12-12T00:00:00Z"
+}
