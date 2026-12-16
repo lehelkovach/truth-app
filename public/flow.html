@@ -12,6 +12,10 @@
 .tf-compose summary{cursor:pointer;font-size:12px;color:var(--muted)}
 .tf-compose textarea{width:100%;min-height:120px;margin-top:6px;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px}
 .tf-compose button{margin-top:6px}
+.tf-compose input[type=url]{width:100%;margin-top:6px;padding:6px 8px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;font:inherit}
+.tf-compose .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+#said{padding:6px 16px;border-bottom:1px solid var(--line);background:var(--card);font-size:13px}
+#said q{font-style:italic}
 </style>
 </head>
 <body>
@@ -27,6 +31,14 @@
   <textarea spellcheck="false" placeholder="C1 [certain, assumption]: If it is raining, the ground is wet.&#10;C2 [certain, assumption]: The ground is wet.&#10;C3 [certain, derived]: It is raining.&#10;A1 [deductive]: C1, C2 => C3"></textarea>
   <button type="button">Draw</button> <span id="compose-msg" class="small"></span>
 </details>
+<details class="tf-compose" id="transcript-in">
+  <summary>Map a video or a transcript: a model proposes the claims and arguments, the evaluators judge them</summary>
+  <input type="url" id="yt" placeholder="YouTube link (fetched if YouTube lets this server; otherwise paste the transcript)">
+  <div class="row"><label class="small">or a caption file <input type="file" id="capfile" accept=".vtt,.srt,.txt,text/vtt"></label></div>
+  <textarea spellcheck="false" placeholder="Or paste a transcript, captions, or the text of YouTube's Show transcript panel. Speaker labels (NAME: …) help."></textarea>
+  <div class="row"><button type="button" class="map">Map</button> <button type="button" class="save" hidden>Accept and save to KnowShowGo</button> <span id="transcript-msg" class="small"></span></div>
+</details>
+<div id="said" hidden></div>
 <div id="flow"></div>
 <script type="module">
 import { mountFlowChart } from './flowchart.mjs';
@@ -35,7 +47,17 @@ const sel = document.getElementById('case');
 const q = new URLSearchParams(location.search);
 let chart = null;
 const setQuery = (k, v) => { const u = new URL(location.href); if (v) u.searchParams.set(k, v); else u.searchParams.delete(k); history.replaceState(null, '', u); };
-function show(map, node = null) { chart = mountFlowChart(el, map, { selected: node, view: q.get('view'), onSelect: (id) => setQuery('node', id), onView: (v) => setQuery('view', v) }); return chart; }
+let said = {}; // claim node id -> { speaker, at, link, quote } from the last mapped transcript
+const said$ = document.getElementById('said');
+const clock = (t) => { const h = Math.floor(t / 3600); const m = Math.floor((t % 3600) / 60); const x = String(Math.floor(t % 60)).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
+const esc = (x) => String(x ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function showSaid(id) {
+  const c = said[id];
+  if (!c) { said$.hidden = !Object.keys(said).length; if (!said$.hidden) said$.innerHTML = 'Click a claim to see who said it and when.'; return; }
+  said$.hidden = false;
+  said$.innerHTML = `Said by <b>${esc(c.speaker)}</b>${c.speakerProposed ? ' (speaker proposed by the model)' : ''}${c.at != null ? ` at ${c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener">${clock(c.at)}</a>` : clock(c.at)}` : ''}: <q>${esc(c.quote)}</q>`;
+}
+function show(map, node = null) { chart = mountFlowChart(el, map, { selected: node, view: q.get('view'), onSelect: (id) => { setQuery('node', id); showSaid(id); }, onView: (v) => setQuery('view', v) }); return chart; }
 async function load(name, node = null) {
   const bundle = await (await fetch(`data/${name}.json`)).json();
   const heads = Object.fromEntries(bundle.branches.map((b) => [b.name, b.head]));
@@ -51,6 +73,40 @@ box.querySelector('button').onclick = async () => {
   const res = await (await fetch('/api/compose', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: box.querySelector('textarea').value }) })).json();
   document.getElementById('compose-msg').textContent = res.map ? '' : (res.error ?? 'That could not be read; see the Compose tab of the workbench for line-by-line marks.');
   if (res.map) { setQuery('node', null); show(res.map); }
+};
+const tin = document.getElementById('transcript-in');
+const msg = document.getElementById('transcript-msg');
+const saveBtn = tin.querySelector('button.save');
+let mapped = null;
+document.getElementById('capfile').onchange = async (ev) => { const f = ev.target.files[0]; if (f) tin.querySelector('textarea').value = await f.text(); };
+tin.querySelector('button.map').onclick = async () => {
+  const text = tin.querySelector('textarea').value.trim();
+  const link = document.getElementById('yt').value.trim();
+  if (!text && !link) { msg.textContent = 'Paste a transcript or give a link first.'; return; }
+  msg.textContent = 'Mapping… the model reads the whole transcript; a long video takes a minute or more.';
+  saveBtn.hidden = true;
+  const res = await (await fetch('/api/extract', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: text || undefined, url: link || undefined }) })).json();
+  if (!res.map) { msg.textContent = res.message ?? 'That could not be mapped.'; return; }
+  mapped = res;
+  said = Object.fromEntries(res.claims.map((c) => [`claim:${c.id}`, c]));
+  box.open = true;
+  box.querySelector('textarea').value = res.caseText;
+  setQuery('case', null); setQuery('node', null);
+  if (!sel.querySelector('option[value=""]')) { const o = document.createElement('option'); o.value = ''; o.textContent = 'Mapped transcript (not saved)'; sel.prepend(o); }
+  sel.value = '';
+  show(res.map);
+  showSaid(null);
+  said$.dataset.ready = '1';
+  const n = res.map.summary.counts;
+  msg.textContent = `Proposed by ${res.model ?? 'the model'}: ${n.claims} claims, ${n.inferences} arguments, ${n.attacks} attacks${res.rejected?.length ? `, ${res.rejected.length} set aside` : ''}. Nothing is saved: edit the text in the box above and press Draw to judge it again, or accept it.`;
+  saveBtn.hidden = false;
+};
+saveBtn.onclick = async () => {
+  msg.textContent = 'Saving…';
+  const res = await (await fetch('/api/save', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ caseText: box.querySelector('textarea').value, title: (/^issue:\s*(.+)$/m.exec(box.querySelector('textarea').value)?.[1] ?? 'Mapped transcript').trim(), source: mapped?.source, model: mapped?.model }) })).json();
+  if (!res.ok) { msg.textContent = res.message ?? `Not saved: ${(res.diagnostics ?? []).map((d) => d.message).join('; ') || res.reason}`; return; }
+  show(res.map);
+  msg.textContent = `Saved to KnowShowGo as case ${res.caseUuid}. Every box now carries its KnowShowGo id.`;
 };
 window.truthFlow = { show, get chart() { return chart; } };
 const first = q.get('case') ?? index.projects[0].file.replace(/\.json$/, '');

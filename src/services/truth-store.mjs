@@ -51,8 +51,8 @@ export function createTruthStore({ ksg = null, repo = null, project = {} } = {})
     return u;
   }
 
-  async function commitPatch(patch, { branch = DEFAULT_BRANCH, authorRef, createdAt, message } = {}) {
-    const record = makeCommit(repository, { patch, branch, authorRef, createdAt, message });
+  async function commitPatch(patch, { branch = DEFAULT_BRANCH, authorRef, createdAt, message, provenance } = {}) {
+    const record = makeCommit(repository, { patch, branch, authorRef, createdAt, message, provenance });
     if (ksg) await ksg.mirrorCommit({ commit: record, patch, snapshot: repository.snapshots.get(record.id), project: repository });
     return record;
   }

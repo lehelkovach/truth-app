@@ -39,7 +39,7 @@ export const EXTRACTION_SCHEMA = obj({
 
 export const EXTRACTION_SYSTEM = `You map the reasoning in a transcript so that a reader can check it step by step. Another program judges validity, strength and fallacies afterwards; you only record what the speakers say and how they connect it.
 
-Claims (ids C1, C2, ...): each claim's text is copied verbatim from the transcript: one sentence or clause, the exact words, though you may leave out a leading connective such as "so" or "and". Never paraphrase, merge or complete a claim; a claim whose words are not in the transcript is discarded. Record only what a speaker asserts, including conditionals ("If ..., ...") as single claims. speaker is the label that opens the speaker's turn. basis: evidence for a reported observation or cited fact, definition for a statement of meaning, derived for a claim the speaker concludes from others in the transcript, assumption for anything asserted without support. modality follows the speaker's own hedging. terms lists, for each key word the claim uses, the word and the key of the sense (below) it has in this claim.
+Claims (ids C1, C2, ...): each claim's text is copied verbatim from the transcript: one sentence or clause, the exact words, though you may leave out a leading connective such as "so" or "and". Never paraphrase, merge or complete a claim; a claim whose words are not in the transcript is discarded. Record only what a speaker asserts, including conditionals ("If ..., ...") as single claims. speaker is the label that opens the speaker's turn; when the transcript has no labels (captions), name the speaker as best the text allows (a name used, a role, or SPEAKER 1, SPEAKER 2), consistently. Captions may lack capitals and punctuation: quote their words in order, adding punctuation if you like. basis: evidence for a reported observation or cited fact, definition for a statement of meaning, derived for a claim the speaker concludes from others in the transcript, assumption for anything asserted without support. modality follows the speaker's own hedging. terms lists, for each key word the claim uses, the word and the key of the sense (below) it has in this claim.
 
 Arguments (ids A1, A2, ...): premises and conclusion are claim ids, as the speaker presents the inference. scheme is how the speaker offers it: deductive when the conclusion is meant to follow necessarily, inductive for samples, proportions and generalizations, abductive for an inference to the best explanation, analogical for a comparison.
 
@@ -59,7 +59,8 @@ export function splitTurns(transcript) {
     const name = m[2].trim();
     if (/^[A-Z][A-Z .'-]*$/.test(name)) heads.push({ speaker: name, start: m.index + m[0].length, headAt: m.index + m[1].length });
   }
-  if (!heads.length) return [{ speaker: 'SPEAKER', start: 0, end: transcript.length, text: transcript }];
+  // No speaker labels (captions, most video transcripts): one turn; claims keep the speaker the model names, marked proposed.
+  if (!heads.length) return [{ speaker: 'SPEAKER', start: 0, end: transcript.length, text: transcript, unlabelled: true }];
   heads.forEach((h, i) => {
     let end = i + 1 < heads.length ? heads[i + 1].headAt : transcript.length;
     while (end > h.start && /\s/.test(transcript[end - 1])) end -= 1;
@@ -84,17 +85,32 @@ export function locate(text, transcript, turns = splitTurns(transcript), speaker
   const want = speaker ? String(speaker).trim().toUpperCase() : null;
   let best = null;
   let bestRank = -1;
-  for (let at = hay.indexOf(needle); at >= 0; at = hay.indexOf(needle, at + 1)) {
-    const turn = turns.find((t) => at >= t.start && at + needle.length <= t.end);
-    if (!turn) continue;
+  const consider = (at, end) => {
+    const turn = turns.find((t) => at >= t.start && end <= t.end);
+    if (!turn) return;
     const before = transcript.slice(turn.start, at);
-    const after = transcript[at + needle.length] ?? '';
-    const standalone = (before === '' || LEAD.test(before)) && (after === '' || /[.!?,;\n]/.test(after));
+    const after = transcript[end] ?? '';
+    const standalone = (before === '' || LEAD.test(before)) && (after === '' || /[.!?,;\n]/.test(after) || UNPUNCTUATED.test(transcript.slice(end)));
     const rank = (standalone ? 2 : 0) + (turn.speaker === want ? 1 : 0);
-    if (rank > bestRank) { best = { start: at, end: at + needle.length, speaker: turn.speaker, standalone }; bestRank = rank; }
+    if (rank > bestRank) { best = { start: at, end, speaker: turn.speaker, standalone }; bestRank = rank; }
+  };
+  for (let at = hay.indexOf(needle); at >= 0; at = hay.indexOf(needle, at + 1)) consider(at, at + needle.length);
+  if (best) return best;
+  // Captions have no capitals or punctuation, and a model quoting them adds some:
+  // match word by word, ignoring both, and span the words as they stand.
+  const words = [...transcript.matchAll(/[\p{L}\p{N}']+/gu)].map((m) => ({ w: m[0].toLowerCase().replace(/'/g, ''), start: m.index, end: m.index + m[0].length }));
+  const want2 = (needle.match(/[\p{L}\p{N}']+/gu) ?? []).map((w) => w.replace(/'/g, ''));
+  if (want2.length < 2) return null;
+  for (let i = 0; i + want2.length <= words.length; i += 1) {
+    let k = 0;
+    while (k < want2.length && words[i + k].w === want2[k]) k += 1;
+    if (k === want2.length) consider(words[i].start, words[i + k - 1].end);
   }
   return best;
 }
+
+// In unpunctuated text a clause ends where a connective starts the next one.
+const UNPUNCTUATED = /^\s+(?:so|and|but|then|because|therefore|if)\b/i;
 
 const wordOf = (w) => String(w).trim().toLowerCase().replace(/\s+/g, ' ').replace(/[,=()]/g, ' ').trim();
 
@@ -118,7 +134,8 @@ export function checkProposal(raw, transcript) {
     if (!span) { rejected.push({ id, kind: 'claim', reason: 'not_in_transcript', text: c.text }); continue; }
     ids.add(id);
     const kept = {
-      id, text: String(c.text).trim().replace(/\s+/g, ' '),
+      // A conclusion quoted with its "so" or "therefore" is the claim without it.
+      id, text: String(c.text).trim().replace(/\s+/g, ' ').replace(/^(?:(?:so|therefore|thus|hence|and)[, ]+)+/i, ''),
       basis: ENUMS.basis.includes(c.basis) ? c.basis : 'assumption',
       modality: ENUMS.modality.includes(c.modality) ? c.modality : 'plausible',
       kind: ENUMS.kind.includes(c.kind) ? c.kind : 'empirical',
@@ -134,7 +151,8 @@ export function checkProposal(raw, transcript) {
       if (known.word !== word) { rejected.push({ id: `${id}:${word}`, kind: 'term-use', reason: 'sense_of_another_word' }); continue; }
       if (!kept.terms.some((x) => x.word === word)) kept.terms.push({ word, sense });
     }
-    if (c.speaker && String(c.speaker).trim().toUpperCase() !== span.speaker) kept.speakerAsProposed = String(c.speaker);
+    if (turns[0]?.unlabelled && c.speaker) { kept.span.speaker = String(c.speaker).trim().toUpperCase(); kept.span.speakerProposed = true; }
+    else if (c.speaker && String(c.speaker).trim().toUpperCase() !== span.speaker) kept.speakerAsProposed = String(c.speaker);
     claims.push(kept);
   }
   const args = [];
