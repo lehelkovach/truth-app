@@ -208,6 +208,7 @@ function detailHtml(map, id) {
     const t = trace(map, id);
     return `<h2>${esc(n.label)}</h2>
 ${badge(n.standing, STANDING[n.standing])}${badge(n.basis)}${badge(n.modality)}${n.thesis ? badge('thesis') : ''}${n.assumption ? badge('assumption', 'yellow') : ''}${n.unsupported ? badge('no support given', 'red') : ''}${n.unstated ? badge('not said', 'yellow') : ''}${n.objection ? badge(`objection ${n.objection}`, LABEL[n.objection]) : ''}
+${n.notes ? `<p><i>${esc(n.notes)}</i></p>` : ''}
 ${n.unstated ? `<p><i>Not said by the speaker: ${esc(n.unstated)}. Delete it from the case text to judge the step as it was said.</i></p>` : ''}
 ${idLines(n)}
 ${d.supportedBy.length ? `<h4>Supported by</h4><ul>${d.supportedBy.map((i) => `<li>${inferenceLine(i)}<ul>${i.premises.map((p) => `<li>${go(p)}</li>`).join('')}</ul></li>`).join('')}</ul>` : `<h4>Supported by</h4><p>${n.assumption ? 'Nothing: it is assumed.' : n.basis === 'derived' ? 'No argument is given for it.' : `Nothing in this case argues for it; it is held as ${esc(n.basis)}.`}</p>`}

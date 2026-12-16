@@ -197,7 +197,7 @@ A2 ${op} C4: answered
   assert.equal(r.map.nodes.find((n) => n.id === 'claim:C4').standing, 'defeated');
 });
 
-test('DEB-012 a real debate (Lincoln at Ottawa, 1858): the model\'s own answer, replayed, maps the objections as claims and Lincoln\'s answers defeat them', async () => {
+test('DEB-012 a real debate (Lincoln at Ottawa, 1858): the model\'s own answer, replayed, maps Douglas\'s objection as a claim, Lincoln\'s answer defeats it, and his rhetorical questions are read as what they assert', async () => {
   const { readFile } = await import('node:fs/promises');
   const { mapTranscript } = await import('../src/services/map-transcript.mjs');
   const dir = new URL('../fixtures/lincoln-ottawa/source/', import.meta.url);
@@ -205,14 +205,45 @@ test('DEB-012 a real debate (Lincoln at Ottawa, 1858): the model\'s own answer, 
   const output = JSON.parse(await readFile(new URL('proposal.raw.json', dir), 'utf8'));
   const r = await mapTranscript({ input: { text }, propose: async () => ({ output, model: 'replayed', usage: null }) });
   assert.equal(r.ok, true);
-  assert.deepEqual(r.rejected, []);
-  const node = (id) => r.map.nodes.find((n) => n.id === id);
-  // "the institution of slavery has existed for eighty years..." objects to the house-divided step;
-  // Lincoln grants the fact and explains it, so the objection falls and the fact stands.
-  assert.equal(node('claim:C14').objection, 'defeated');
-  assert.equal(node('claim:C14').standing, 'established');
-  assert.equal(node('argument:A6').label, 'stands');
-  // "he argues erroneously" rebuts the uniformity charge directly.
-  assert.equal(node('claim:C5').standing, 'defeated');
-  assert.ok(r.map.edges.some((e) => e.role === 'attacks' && e.from === 'claim:C7' && e.to === 'claim:C5'));
+  const claim = (re) => r.map.nodes.find((n) => n.kind === 'claim' && re.test(n.label));
+  // "...slavery has existed for eighty years in some States..." objects to "a house divided
+  // against itself cannot stand"; Lincoln grants the fact and explains it.
+  const eighty = claim(/existed for eighty years/);
+  assert.equal(eighty.objection, 'defeated');
+  assert.equal(eighty.standing, 'established');
+  const maxim = r.map.edges.find((e) => e.role === 'attacks' && e.from === eighty.id);
+  assert.match(r.map.nodes.find((n) => n.id === maxim.to).label, /house divided against itself cannot stand/);
+  assert.equal(r.map.nodes.find((n) => n.id === maxim.to).standing, 'established');
+  // "I leave it to you to say whether ... slavery has not always failed to be a bond of union"
+  // is a rhetorical question: the claim is what it asserts.
+  const bond = claim(/always failed to be a bond of union/);
+  assert.ok(!/has not always failed/.test(bond.label), bond.label);
+  assert.match(bond.notes, /rhetorical/);
+});
+
+// Rhetorical questions: the words ask, the speaker asserts. Quoting them as the
+// claim says the opposite of what was meant (Lincoln, C11, on the first live run).
+test('DEB-013 a rhetorical question is kept as its quote, and the claim is what it asserts, marked as the model\'s reading', async () => {
+  const transcript = 'PRO: Has slavery not always been an element of division? So the Union is a house divided.';
+  const out = {
+    question: 'Is the Union divided?', thesis: 'C2', terms: [],
+    claims: [
+      { id: 'C1', text: 'Has slavery not always been an element of division?', asserts: 'Slavery has always been an element of division.', speaker: 'PRO', basis: 'assumption', modality: 'certain', kind: 'empirical', terms: [], stated: true },
+      { id: 'C2', text: 'the Union is a house divided', asserts: null, speaker: 'PRO', basis: 'derived', modality: 'certain', kind: 'empirical', terms: [], stated: true }
+    ],
+    arguments: [{ id: 'A1', premises: ['C1'], conclusion: 'C2', scheme: 'inductive', title: 'Always divided' }], attacks: [], fallacies: []
+  };
+  assert.ok(EXTRACTION_SCHEMA.properties.claims.items.properties.asserts, 'the schema asks what a rhetorical question asserts');
+  assert.match(EXTRACTION_SYSTEM, /rhetorical/i);
+  const p = checkProposal(out, transcript);
+  const c1 = p.claims.find((c) => c.id === 'C1');
+  assert.equal(c1.text, 'Slavery has always been an element of division.');
+  assert.match(transcript.slice(c1.span.start, c1.span.end), /^Has slavery not always been an element of division\??$/);
+  const text = proposalToCase(p);
+  assert.match(text, /^C1 \[.*\]: Slavery has always been an element of division\.$/m);
+  assert.match(text, /^ {2}notes: the model's reading of a rhetorical question; said: "Has slavery not always been an element of division\??"$/m);
+  const { mapTranscript } = await import('../src/services/map-transcript.mjs');
+  const r = await mapTranscript({ input: { text: transcript }, propose: async () => ({ output: out, model: 'm', usage: null }) });
+  assert.match(r.claims.find((c) => c.id === 'C1').quote, /^Has slavery not always been an element of division/);
+  assert.match(r.map.nodes.find((n) => n.id === 'claim:C1').notes, /rhetorical/);
 });

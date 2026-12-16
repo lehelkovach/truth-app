@@ -8,6 +8,6 @@ In it Lincoln answers two of Douglas's objections to "a house divided against it
 cannot stand": that it means favouring uniformity of all institutions, and that the
 nation has lasted eighty years half slave and half free.
 
-`source/proposal.raw.json` is what a model proposed for it on 2026-12-16 (one run of
-`truth extract`, the system under test), kept so tests can replay a real answer
+`source/proposal.raw.json` is what a model proposed for it on 2026-12-16 (the second run
+of `truth extract`, the system under test, after rhetorical questions were handled), kept so tests can replay a real answer
 without spending. It is not an answer key: nobody has checked it by hand.

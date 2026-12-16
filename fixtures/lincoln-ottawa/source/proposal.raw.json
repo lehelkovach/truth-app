@@ -1,37 +1,33 @@
 {
-  "question": "Is the Union, on the question of slavery, a house divided against itself that cannot stand, and does saying so mean favoring uniformity of all institutions across the States?",
-  "thesis": "C13",
+  "question": "Is the Union, on the question of slavery, a house divided against itself that cannot stand, and what follows for slavery's future?",
+  "thesis": "C11",
   "terms": [
     {
       "key": "house-divided",
-      "word": "house divided against itself",
-      "definition": "a polity split by a fundamental antagonism that keeps setting its parts against each other"
-    },
-    {
-      "key": "one-thing-slavery",
-      "word": "one thing or all the other",
-      "definition": "uniformity specifically on slavery: the nation all free or all slave"
-    },
-    {
-      "key": "uniformity-all",
-      "word": "dead uniformity",
-      "definition": "sameness of all institutions in every State"
+      "word": "house divided",
+      "definition": "a polity split by a fundamental antagonism among its parts, as opposed to one whose differences complement each other"
     },
     {
       "key": "bond-of-union",
       "word": "bonds of union",
-      "definition": "local differences whose products supply each other's wants and so tie the sections together"
+      "definition": "differences between sections that tie them together because each supplies the other's wants"
+    },
+    {
+      "key": "uniformity",
+      "word": "uniformity",
+      "definition": "sameness of all institutions across the various States"
     },
     {
       "key": "ultimate-extinction",
       "word": "ultimate extinction",
-      "definition": "gradual eventual disappearance of slavery"
+      "definition": "slavery's eventual disappearance once its spread is restricted"
     }
   ],
   "claims": [
     {
       "id": "C1",
       "text": "a house divided against itself cannot stand",
+      "asserts": null,
       "speaker": "LINCOLN",
       "stated": true,
       "basis": "assumption",
@@ -39,14 +35,15 @@
       "kind": "conceptual",
       "terms": [
         {
-          "word": "house divided against itself",
+          "word": "house divided",
           "sense": "house-divided"
         }
       ]
     },
     {
       "id": "C2",
-      "text": "If he does, then there is a question of veracity, not between him and me, but between the Judge and an Authority of a somewhat higher character.",
+      "text": "the maxim which was put forth by the Savior is true",
+      "asserts": null,
       "speaker": "LINCOLN",
       "stated": true,
       "basis": "assumption",
@@ -56,7 +53,8 @@
     },
     {
       "id": "C3",
-      "text": "the maxim which was put forth by the Savior is true",
+      "text": "If he does, then there is a question of veracity, not between him and me, but between the Judge and an Authority of a somewhat higher character.",
+      "asserts": null,
       "speaker": "LINCOLN",
       "stated": true,
       "basis": "assumption",
@@ -66,71 +64,77 @@
     },
     {
       "id": "C4",
-      "text": "this nation, so far as the question of slavery is concerned, will all become one thing or all the other",
+      "text": "When he undertakes to say that because I think this nation, so far as the question of slavery is concerned, will all become one thing or all the other, I am in favor of bringing about a dead uniformity in the various States, in all their institutions, he argues erroneously.",
+      "asserts": null,
       "speaker": "LINCOLN",
       "stated": true,
-      "basis": "assumption",
-      "modality": "probable",
-      "kind": "predictive",
+      "basis": "derived",
+      "modality": "certain",
+      "kind": "conceptual",
       "terms": [
         {
-          "word": "one thing or all the other",
-          "sense": "one-thing-slavery"
+          "word": "uniformity",
+          "sense": "uniformity"
         }
       ]
     },
     {
       "id": "C5",
-      "text": "I am in favor of bringing about a dead uniformity in the various States, in all their institutions",
-      "speaker": "DOUGLAS",
+      "text": "The great variety of the local institutions in the States, springing from differences in the soil, differences in the face of the country, and in the climate, are bonds of Union.",
+      "asserts": null,
+      "speaker": "LINCOLN",
       "stated": true,
-      "basis": "derived",
+      "basis": "assumption",
       "modality": "certain",
       "kind": "empirical",
       "terms": [
         {
-          "word": "dead uniformity",
-          "sense": "uniformity-all"
+          "word": "bonds of union",
+          "sense": "bond-of-union"
         }
       ]
     },
     {
       "id": "C6",
-      "text": "Whoever thinks the nation will become all one thing on slavery favors uniformity of all institutions across the States.",
-      "speaker": "DOUGLAS",
-      "stated": false,
-      "basis": "assumption",
+      "text": "They do not make \"a house divided against itself,\" but they make a house united.",
+      "asserts": null,
+      "speaker": "LINCOLN",
+      "stated": true,
+      "basis": "derived",
       "modality": "certain",
       "kind": "conceptual",
       "terms": [
         {
-          "word": "one thing or all the other",
-          "sense": "one-thing-slavery"
-        },
-        {
-          "word": "dead uniformity",
-          "sense": "uniformity-all"
+          "word": "house divided",
+          "sense": "house-divided"
         }
       ]
     },
     {
       "id": "C7",
-      "text": "he argues erroneously.",
+      "text": "If they produce in one section of the country what is called for, by the wants of another section, and this other section can supply the wants of the first, they are not matters of discord, but bonds of union, true bonds of union.",
+      "asserts": null,
       "speaker": "LINCOLN",
       "stated": true,
-      "basis": "derived",
+      "basis": "assumption",
       "modality": "certain",
       "kind": "conceptual",
-      "terms": []
+      "terms": [
+        {
+          "word": "bonds of union",
+          "sense": "bond-of-union"
+        }
+      ]
     },
     {
       "id": "C8",
-      "text": "The great variety of the local institutions in the States, springing from differences in the soil, differences in the face of the country, and in the climate, are bonds of Union.",
+      "text": "But can this question of slavery be considered as among these varieties in the institutions of the country?",
+      "asserts": "Slavery cannot be considered as among these varieties in the institutions of the country that are bonds of union.",
       "speaker": "LINCOLN",
       "stated": true,
-      "basis": "derived",
+      "basis": "assumption",
       "modality": "certain",
-      "kind": "empirical",
+      "kind": "conceptual",
       "terms": [
         {
           "word": "bonds of union",
@@ -140,62 +144,35 @@
     },
     {
       "id": "C9",
-      "text": "They do not make \"a house divided against itself,\" but they make a house united.",
+      "text": "I leave it to you to say whether, in the history of our government, this institution of slavery has not always failed to be a bond of union, and, on the contrary, been an apple of discord and an element of division in the house.",
+      "asserts": "In the history of our government, slavery has always failed to be a bond of union and has been an apple of discord and an element of division in the house.",
       "speaker": "LINCOLN",
       "stated": true,
-      "basis": "derived",
+      "basis": "evidence",
       "modality": "certain",
-      "kind": "conceptual",
+      "kind": "empirical",
       "terms": [
         {
-          "word": "house divided against itself",
-          "sense": "house-divided"
+          "word": "bonds of union",
+          "sense": "bond-of-union"
         }
       ]
     },
     {
       "id": "C10",
-      "text": "If they produce in one section of the country what is called for, by the wants of another section, and this other section can supply the wants of the first, they are not matters of discord, but bonds of union, true bonds of union.",
+      "text": "I ask you to consider whether, so long as the moral constitution of men's minds shall continue to be the same, after this generation and assemblage shall sink into the grave, and another race shall arise, with the same moral and intellectual development we have, whether, if that institution is standing in the same irritating position in which it now is, it will not continue an element of division?",
+      "asserts": "So long as men's moral constitution stays the same, if slavery stands in the same irritating position it now does, it will continue to be an element of division.",
       "speaker": "LINCOLN",
       "stated": true,
-      "basis": "assumption",
-      "modality": "certain",
-      "kind": "conceptual",
-      "terms": [
-        {
-          "word": "bonds of union",
-          "sense": "bond-of-union"
-        }
-      ]
-    },
-    {
-      "id": "C11",
-      "text": "in the history of our government, this institution of slavery has not always failed to be a bond of union, and, on the contrary, been an apple of discord and an element of division in the house",
-      "speaker": "LINCOLN",
-      "stated": true,
-      "basis": "evidence",
-      "modality": "certain",
-      "kind": "empirical",
-      "terms": [
-        {
-          "word": "bonds of union",
-          "sense": "bond-of-union"
-        }
-      ]
-    },
-    {
-      "id": "C12",
-      "text": "if that institution is standing in the same irritating position in which it now is, it will not continue an element of division",
-      "speaker": "LINCOLN",
-      "stated": true,
-      "basis": "assumption",
+      "basis": "derived",
       "modality": "probable",
       "kind": "predictive",
       "terms": []
     },
     {
-      "id": "C13",
+      "id": "C11",
       "text": "I have a right to say that, in regard to this question, the Union is a house divided against itself",
+      "asserts": null,
       "speaker": "LINCOLN",
       "stated": true,
       "basis": "derived",
@@ -203,15 +180,16 @@
       "kind": "conceptual",
       "terms": [
         {
-          "word": "house divided against itself",
+          "word": "house divided",
           "sense": "house-divided"
         }
       ]
     },
     {
-      "id": "C14",
+      "id": "C12",
       "text": "the institution of slavery has existed for eighty years in some States, and yet it does not exist in some others",
-      "speaker": "DOUGLAS",
+      "asserts": null,
+      "speaker": "LINCOLN",
       "stated": true,
       "basis": "evidence",
       "modality": "certain",
@@ -219,23 +197,52 @@
       "terms": []
     },
     {
-      "id": "C15",
+      "id": "C13",
       "text": "I account for it by looking at the position in which our fathers originally placed it--restricting it from the new Territories where it had not gone, and legislating to cut off its source by the abrogation of the slave trade, thus putting the seal of legislation against its spread.",
+      "asserts": null,
+      "speaker": "LINCOLN",
+      "stated": true,
+      "basis": "derived",
+      "modality": "plausible",
+      "kind": "empirical",
+      "terms": []
+    },
+    {
+      "id": "C14",
+      "text": "The public mind did rest in the belief that it was in the course of ultimate extinction.",
+      "asserts": null,
       "speaker": "LINCOLN",
       "stated": true,
       "basis": "evidence",
       "modality": "certain",
+      "kind": "empirical",
+      "terms": [
+        {
+          "word": "ultimate extinction",
+          "sense": "ultimate-extinction"
+        }
+      ]
+    },
+    {
+      "id": "C15",
+      "text": "lately, I think that he, and those acting with him, have placed that institution on a new basis, which looks to the perpetuity and nationalization of slavery.",
+      "asserts": null,
+      "speaker": "LINCOLN",
+      "stated": true,
+      "basis": "assumption",
+      "modality": "plausible",
       "kind": "empirical",
       "terms": []
     },
     {
       "id": "C16",
-      "text": "The public mind did rest in the belief that it was in the course of ultimate extinction.",
+      "text": "I believe we shall not have peace upon the question until the opponents of slavery arrest the further spread of it, and place it where the public mind shall rest in the belief that it is in the course of ultimate extinction; or, on the other hand, that its advocates will push it forward until it shall become alike lawful in all the States, old as well as new, North as well as South.",
+      "asserts": null,
       "speaker": "LINCOLN",
       "stated": true,
-      "basis": "evidence",
-      "modality": "certain",
-      "kind": "empirical",
+      "basis": "derived",
+      "modality": "probable",
+      "kind": "predictive",
       "terms": [
         {
           "word": "ultimate extinction",
@@ -245,47 +252,24 @@
     },
     {
       "id": "C17",
-      "text": "lately, I think that he, and those acting with him, have placed that institution on a new basis, which looks to the perpetuity and nationalization of slavery.",
+      "text": "if we could arrest the spread, and place it where Washington and Jefferson and Madison placed it, it would be in the course of ultimate extinction, and the public mind would, as for eighty years past, believe that it was in the course of ultimate extinction.",
+      "asserts": null,
       "speaker": "LINCOLN",
       "stated": true,
       "basis": "assumption",
-      "modality": "plausible",
-      "kind": "empirical",
-      "terms": []
+      "modality": "probable",
+      "kind": "predictive",
+      "terms": [
+        {
+          "word": "ultimate extinction",
+          "sense": "ultimate-extinction"
+        }
+      ]
     },
     {
       "id": "C18",
-      "text": "I believe we shall not have peace upon the question until the opponents of slavery arrest the further spread of it, and place it where the public mind shall rest in the belief that it is in the course of ultimate extinction; or, on the other hand, that its advocates will push it forward until it shall become alike lawful in all the States, old as well as new, North as well as South.",
-      "speaker": "LINCOLN",
-      "stated": true,
-      "basis": "derived",
-      "modality": "probable",
-      "kind": "predictive",
-      "terms": [
-        {
-          "word": "ultimate extinction",
-          "sense": "ultimate-extinction"
-        }
-      ]
-    },
-    {
-      "id": "C19",
-      "text": "I believe if we could arrest the spread, and place it where Washington and Jefferson and Madison placed it, it would be in the course of ultimate extinction, and the public mind would, as for eighty years past, believe that it was in the course of ultimate extinction.",
-      "speaker": "LINCOLN",
-      "stated": true,
-      "basis": "derived",
-      "modality": "probable",
-      "kind": "predictive",
-      "terms": [
-        {
-          "word": "ultimate extinction",
-          "sense": "ultimate-extinction"
-        }
-      ]
-    },
-    {
-      "id": "C20",
       "text": "The crisis would be past, and the institution might be let alone for a hundred years, if it should live so long, in the States where it exists",
+      "asserts": null,
       "speaker": "LINCOLN",
       "stated": true,
       "basis": "derived",
@@ -294,135 +278,164 @@
       "terms": []
     },
     {
-      "id": "C21",
-      "text": "yet it would be going out of existence in the way best for both the black and the white races.",
+      "id": "C19",
+      "text": "it would be going out of existence in the way best for both the black and the white races.",
+      "asserts": null,
       "speaker": "LINCOLN",
       "stated": true,
       "basis": "derived",
       "modality": "plausible",
       "kind": "normative",
       "terms": []
+    },
+    {
+      "id": "C20",
+      "text": "Holding that the nation must become all one thing on slavery does not commit one to uniformity in institutions that unite the sections rather than divide them.",
+      "asserts": null,
+      "speaker": "LINCOLN",
+      "stated": false,
+      "basis": "assumption",
+      "modality": "certain",
+      "kind": "conceptual",
+      "terms": [
+        {
+          "word": "uniformity",
+          "sense": "uniformity"
+        }
+      ]
+    },
+    {
+      "id": "C21",
+      "text": "A house divided against itself must, to stand, cease to be divided by becoming all one thing or all the other.",
+      "asserts": null,
+      "speaker": "LINCOLN",
+      "stated": false,
+      "basis": "assumption",
+      "modality": "certain",
+      "kind": "conceptual",
+      "terms": [
+        {
+          "word": "house divided",
+          "sense": "house-divided"
+        }
+      ]
     }
   ],
   "arguments": [
     {
       "id": "A1",
       "premises": [
-        "C4",
-        "C6"
+        "C2",
+        "C3"
       ],
-      "conclusion": "C5",
+      "conclusion": "C1",
       "scheme": "deductive",
-      "title": "Douglas: expecting one outcome on slavery means favoring uniformity of all institutions"
+      "title": "The maxim is the Savior's, so denying it disputes a higher Authority"
     },
     {
       "id": "A2",
       "premises": [
-        "C10"
+        "C5",
+        "C7"
       ],
-      "conclusion": "C8",
+      "conclusion": "C6",
       "scheme": "deductive",
-      "title": "Complementary local differences are bonds of union"
+      "title": "Complementary local varieties make a house united"
     },
     {
       "id": "A3",
       "premises": [
-        "C8"
+        "C5",
+        "C6",
+        "C20"
       ],
-      "conclusion": "C9",
+      "conclusion": "C4",
       "scheme": "deductive",
-      "title": "Local variety makes a house united, not divided"
+      "title": "Unity on slavery does not mean dead uniformity"
     },
     {
       "id": "A4",
       "premises": [
-        "C8",
-        "C9",
-        "C11"
+        "C9"
       ],
-      "conclusion": "C7",
-      "scheme": "deductive",
-      "title": "Slavery is unlike the uniting varieties, so the uniformity charge is mistaken"
+      "conclusion": "C10",
+      "scheme": "inductive",
+      "title": "Slavery has always divided, so it will keep dividing"
     },
     {
       "id": "A5",
       "premises": [
-        "C11",
-        "C12"
+        "C8",
+        "C10"
       ],
-      "conclusion": "C13",
-      "scheme": "inductive",
-      "title": "Slavery has always divided and will continue to, so the Union is a house divided"
+      "conclusion": "C11",
+      "scheme": "deductive",
+      "title": "Slavery is a dividing institution, so the Union is a house divided"
     },
     {
       "id": "A6",
       "premises": [
-        "C13",
         "C1",
-        "C17"
+        "C11",
+        "C15",
+        "C21"
       ],
-      "conclusion": "C18",
+      "conclusion": "C16",
       "scheme": "deductive",
-      "title": "No peace until slavery is either restricted toward extinction or made lawful everywhere"
+      "title": "No peace until slavery is put on course to extinction or made lawful everywhere"
     },
     {
       "id": "A7",
       "premises": [
-        "C15"
+        "C14"
       ],
-      "conclusion": "C16",
+      "conclusion": "C13",
       "scheme": "abductive",
-      "title": "The fathers' restriction explains why the divided Union has lasted eighty years"
+      "title": "The fathers' restriction explains eighty years of coexistence"
     },
     {
       "id": "A8",
       "premises": [
-        "C15",
-        "C16"
+        "C17"
       ],
-      "conclusion": "C19",
-      "scheme": "inductive",
-      "title": "Restoring the fathers' policy would again put slavery on course to extinction"
+      "conclusion": "C18",
+      "scheme": "deductive",
+      "title": "Restoring the fathers' policy would end the crisis"
     },
     {
       "id": "A9",
       "premises": [
-        "C19"
+        "C17",
+        "C18"
       ],
-      "conclusion": "C20",
+      "conclusion": "C19",
       "scheme": "deductive",
-      "title": "With the spread arrested the crisis would pass"
+      "title": "Gradual extinction is best for both races"
     }
   ],
   "attacks": [
     {
-      "from": "A4",
-      "type": "undercut",
-      "to": "A1",
-      "at": null,
-      "note": "Uniformity on slavery, a divisive institution, does not imply uniformity in the varied local institutions that unite the States."
-    },
-    {
-      "from": "C7",
+      "from": "C12",
       "type": "rebut",
-      "to": "C5",
+      "to": "C1",
       "at": null,
-      "note": "Lincoln denies that he favors a dead uniformity of institutions."
-    },
-    {
-      "from": "C14",
-      "type": "undermine",
-      "to": "A6",
-      "at": "C1",
-      "note": "Douglas's reminder that slavery has existed in some States and not others for eighty years suggests that a divided house can stand."
+      "note": "Douglas's reminder, as Lincoln reports it: the Union has existed half slave and half free for eighty years, which tells against the claim that a house divided cannot stand."
     },
     {
       "from": "A7",
       "type": "undercut",
-      "to": "C14",
+      "to": "C12",
       "at": null,
-      "note": "Lincoln accepts the fact but explains it by the fathers' restriction, which made the public expect slavery's extinction, so it does not show that the divided house can stand indefinitely."
+      "note": "Lincoln grants the fact but holds that the coexistence lasted only because the fathers placed slavery on a course to extinction, so it does not tell against the maxim."
     }
   ],
-  "fallacies": []
+  "fallacies": [
+    {
+      "argument": "A1",
+      "code": "appeal_to_authority",
+      "severity": "weakens",
+      "quote": "then there is a question of veracity, not between him and me, but between the Judge and an Authority of a somewhat higher character",
+      "why": "Lincoln rests the truth of the maxim on its divine source rather than on reasons, though he then goes on to argue its application."
+    }
+  ]
 }

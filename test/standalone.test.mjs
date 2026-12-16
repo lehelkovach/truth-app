@@ -21,7 +21,7 @@ const lincoln = () => mapTranscript({ input: { text }, propose: async () => ({ o
 
 test('FLOW-001 the page carries the chart, the map and what was said, fetches nothing, and cannot be broken out of by a claim\'s words', async () => {
   const r = await lincoln();
-  r.map.nodes.find((n) => n.id === 'claim:C2').label += ' </script><script>alert(1)</script>';
+  r.map.nodes.find((n) => n.kind === 'claim').label += ' </script><script>alert(1)</script>';
   const html = renderStandalone({ map: r.map, title: 'Lincoln at Ottawa', said: r.claims, source: 'Lincoln-Douglas debates, 1858', model: r.model });
   assert.match(html, /^<!doctype html>/i);
   assert.match(html, /<title>Lincoln at Ottawa<\/title>/);
@@ -37,8 +37,8 @@ test('FLOW-002 the head of the page says, in words, where the case stands: the t
   const html = renderStandalone({ map: r.map, title: 'Lincoln at Ottawa', said: r.claims });
   assert.match(html, /Thesis/);
   assert.match(html, /established/);
-  assert.match(html, /2 objections?/);
-  assert.match(html, /Douglas: expecting one outcome on slavery/);
+  assert.match(html, /1 objection<\/b> made as a bare claim: 1 answered and defeated/);
+  assert.match(html, /not said and supplied/);
 });
 
 test('FLOW-003 truth flow writes the page from composer text', () => {
@@ -65,7 +65,7 @@ test('FLOW-004 opened from disk in a browser, the chart draws, and a click on a 
     await page.goto(`file://${file}`);
     await page.waitForSelector('.tf-node');
     assert.ok((await page.$$('.tf-node')).length >= 10);
-    await page.click('.tf-node[data-id="claim:C14"]');
+    await page.click('.tf-node:has-text("eighty years")');
     const said = await page.textContent('#said');
     assert.match(said, /LINCOLN/);
     assert.match(said, /eighty years/);

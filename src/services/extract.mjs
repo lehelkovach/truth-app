@@ -36,7 +36,7 @@ export const EXTRACTION_SCHEMA = obj({
   question: str,
   thesis: nullable,
   terms: { type: 'array', items: obj({ key: str, word: str, definition: nullable }) },
-  claims: { type: 'array', items: obj({ id: str, text: str, speaker: str, stated: { type: 'boolean' }, basis: { type: 'string', enum: ENUMS.basis }, modality: { type: 'string', enum: ENUMS.modality }, kind: { type: 'string', enum: ENUMS.kind }, terms: { type: 'array', items: obj({ word: str, sense: str }) } }) },
+  claims: { type: 'array', items: obj({ id: str, text: str, asserts: { type: ['string', 'null'], description: 'only for a rhetorical question or irony: what the speaker asserts by it, in plain words; otherwise null' }, speaker: str, stated: { type: 'boolean' }, basis: { type: 'string', enum: ENUMS.basis }, modality: { type: 'string', enum: ENUMS.modality }, kind: { type: 'string', enum: ENUMS.kind }, terms: { type: 'array', items: obj({ word: str, sense: str }) } }) },
   arguments: { type: 'array', items: obj({ id: str, premises: { type: 'array', items: str }, conclusion: str, scheme: { type: 'string', enum: ENUMS.scheme }, title: str }) },
   attacks: { type: 'array', items: obj({ from: { type: 'string', description: 'the attacking argument id, or a claim id when the objection is a single claim' }, type: { type: 'string', enum: ENUMS.attack }, to: str, at: nullable, note: str }) },
   fallacies: { type: 'array', items: obj({ argument: str, code: { type: 'string', enum: PROPOSABLE_FALLACIES }, severity: { type: 'string', enum: ['fatal', 'weakens'] }, quote: str, why: str }) }
@@ -45,6 +45,8 @@ export const EXTRACTION_SCHEMA = obj({
 export const EXTRACTION_SYSTEM = `You map the reasoning in a transcript so that a reader can check it step by step. Another program judges validity, strength and fallacies afterwards; you only record what the speakers say and how they connect it.
 
 Claims (ids C1, C2, ...): each claim's text is copied verbatim from the transcript: one sentence or clause, the exact words, though you may leave out a leading connective such as "so" or "and". Never paraphrase, merge or complete a claim; a claim whose words are not in the transcript is discarded. Record only what a speaker asserts, including conditionals ("If ..., ...") as single claims. speaker is the label that opens the speaker's turn; when the transcript has no labels (captions), name the speaker as best the text allows (a name used, a role, or SPEAKER 1, SPEAKER 2), consistently. Captions may lack capitals and punctuation: quote their words in order, adding punctuation if you like. basis: evidence for a reported observation or cited fact, definition for a statement of meaning, derived for a claim the speaker concludes from others in the transcript, assumption for anything asserted without support. modality follows the speaker's own hedging. terms lists, for each key word the claim uses, the word and the key of the sense (below) it has in this claim.
+
+Rhetorical questions and irony: text is still the exact words, and asserts is what the speaker asserts by them, as a plain statement ("Have we not always had quarrels over it?" asserts "We have always had quarrels over it."). Give asserts only when the words, read literally, would not say what the speaker means; otherwise null.
 
 Unstated premises: speakers often leave out a premise their inference needs ("Socrates is a man, so he is mortal" leaves out that all men are mortal). Only then, add that premise as a claim with stated false, worded as the most reasonable premise that makes the step work as the speaker intends (the charitable reading, not the weakest), used only as a premise of that argument, with speaker the side making the argument. A supplied premise states only the general link the step needs: it adds no facts, names, numbers or examples the speaker did not give. Every other claim has stated true and is quoted. Never mark a quoted claim unstated, and never supply a conclusion.
 
@@ -161,6 +163,9 @@ export function checkProposal(raw, transcript) {
       if (known.word !== word) { rejected.push({ id: `${id}:${word}`, kind: 'term-use', reason: 'sense_of_another_word' }); continue; }
       if (!kept.terms.some((x) => x.word === word)) kept.terms.push({ word, sense });
     }
+    // A rhetorical question: the claim is what it asserts; the quote stays the words said.
+    const asserts = !unstated && typeof c.asserts === 'string' ? c.asserts.trim().replace(/\s+/g, ' ') : '';
+    if (asserts && asserts !== kept.text) { kept.quoted = transcript.slice(span.start, span.end); kept.text = asserts; kept.reading = 'rhetorical'; }
     if (unstated) kept.unstated = true;
     else if (turns[0]?.unlabelled && c.speaker) { kept.span.speaker = String(c.speaker).trim().toUpperCase(); kept.span.speakerProposed = true; }
     else if (c.speaker && String(c.speaker).trim().toUpperCase() !== span.speaker) kept.speakerAsProposed = String(c.speaker);
@@ -252,6 +257,7 @@ export function proposalToCase(p, { accept = null } = {}) {
     lines.push(`${c.id} [${c.modality}, ${c.basis}, ${c.kind}, ${party[c.id]}]: ${one(c.text).replace(/=>/g, '⇒')}`);
     if (c.terms.length) lines.push(`  terms: ${c.terms.map((t) => `${t.word}=${t.sense}`).join(', ')}`);
     if (c.unstated) lines.push(`  unstated: supplied to complete ${c.completes.join(', ')}; not said in the transcript`);
+    if (c.reading === 'rhetorical') lines.push(`  notes: the model's reading of a rhetorical question; said: "${one(c.quoted).replace(/"/g, "'")}"`);
   }
   lines.push('');
   for (const a of u.args) {
