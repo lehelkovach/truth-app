@@ -43,10 +43,11 @@ function inferenceVerdict(a, evaluation) {
 
 function inferenceState(v, label, scheme) {
   if (label === 'defeated') return 'red';
-  if (v.fallacies.some((f) => f.code === 'equivocation')) return 'red';
+  if (v.fallacies.some((f) => f.code === 'equivocation' || (f.source === 'annotated' && f.severity === 'fatal'))) return 'red';
   if (v.verdict === 'invalid') return scheme === 'deductive' || v.family === 'logic_ir' ? 'red' : 'yellow';
   if (label === 'contested') return 'yellow';
   if (['conditionally_valid', 'moderate', 'weak'].includes(v.verdict)) return 'yellow';
+  if (v.fallacies.some((f) => f.source === 'annotated' && f.severity === 'weakens')) return 'yellow';
   if (v.verdict === 'valid' || v.verdict === 'strong') return 'green';
   return 'unchecked';
 }
@@ -93,11 +94,12 @@ export function buildArgumentMap({ snapshot, evaluation, ksgIds = {} }) {
       const shift = equivocationOf(u.id);
       if (shift.length) v.fallacies = [...v.fallacies, ...shift];
       const label = WORD[evaluation.labels?.[u.id]] ?? 'not evaluated';
-      const annotated = units.filter((x) => x.kind === 'annotation' && x.annotationType === 'fallacy' && x.targetRef === u.id).map((x) => ({ code: x.name, name: (FALLACIES[x.name]?.name ?? x.name).replace(/_/g, ' '), message: x.text ?? '', source: 'annotated', by: x.byRef ?? null }));
+      const annotated = units.filter((x) => x.kind === 'annotation' && x.annotationType === 'fallacy' && x.targetRef === u.id).map((x) => ({ code: x.name, name: (FALLACIES[x.name]?.name ?? x.name).replace(/_/g, ' '), message: x.text ?? '', source: 'annotated', by: x.byRef ?? null, severity: x.severity ?? 'weakens', test: FALLACIES[x.name]?.test ?? null }));
+      const merged = mergeFallacies(v.fallacies, annotated);
       nodes.push({
         id: u.id, kind: 'inference', ids: idsOf(u), title: u.title ?? u.id, scheme: u.scheme ?? null, warrant: u.warrant ?? null, party: u.positionRef ?? null,
-        ...v, fallacies: mergeFallacies(v.fallacies, annotated), label, reason: evaluation.derivation?.[u.id]?.reason ?? null,
-        state: inferenceState(v, label, u.scheme)
+        ...v, fallacies: merged, label, reason: evaluation.derivation?.[u.id]?.reason ?? null,
+        state: inferenceState({ ...v, fallacies: merged }, label, u.scheme)
       });
     } else if (u.kind === 'concept') {
       nodes.push({ id: u.id, kind: 'term', ids: idsOf(u), label: u.label ?? u.id, definition: u.definition ?? null, termKind: u.conceptKind ?? null, aliases: u.aliases ?? [], senseOf: u.senseOf ?? null, equivocal: equivocal.has(u.id), state: 'none' });

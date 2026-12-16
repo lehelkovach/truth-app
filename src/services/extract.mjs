@@ -15,6 +15,7 @@
  * come from the deterministic evaluators, after acceptance, as for any case.
  */
 import { compose } from './compose.mjs';
+import { FALLACIES } from '../domain/fallacies.mjs';
 
 const ENUMS = {
   basis: ['evidence', 'definition', 'assumption', 'derived'],
@@ -23,6 +24,9 @@ const ENUMS = {
   scheme: ['deductive', 'inductive', 'abductive', 'analogical'],
   attack: ['rebut', 'undercut', 'undermine']
 };
+
+// Fallacies the model may propose: the catalogue, less those the evaluators find themselves.
+export const PROPOSABLE_FALLACIES = Object.keys(FALLACIES).filter((k) => !['equivocation', 'unsupported_premise'].includes(k));
 
 const str = { type: 'string' };
 const nullable = { type: ['string', 'null'] };
@@ -34,7 +38,8 @@ export const EXTRACTION_SCHEMA = obj({
   terms: { type: 'array', items: obj({ key: str, word: str, definition: nullable }) },
   claims: { type: 'array', items: obj({ id: str, text: str, speaker: str, basis: { type: 'string', enum: ENUMS.basis }, modality: { type: 'string', enum: ENUMS.modality }, kind: { type: 'string', enum: ENUMS.kind }, terms: { type: 'array', items: obj({ word: str, sense: str }) } }) },
   arguments: { type: 'array', items: obj({ id: str, premises: { type: 'array', items: str }, conclusion: str, scheme: { type: 'string', enum: ENUMS.scheme }, title: str }) },
-  attacks: { type: 'array', items: obj({ from: str, type: { type: 'string', enum: ENUMS.attack }, to: str, at: nullable, note: str }) }
+  attacks: { type: 'array', items: obj({ from: str, type: { type: 'string', enum: ENUMS.attack }, to: str, at: nullable, note: str }) },
+  fallacies: { type: 'array', items: obj({ argument: str, code: { type: 'string', enum: PROPOSABLE_FALLACIES }, severity: { type: 'string', enum: ['fatal', 'weakens'] }, quote: str, why: str }) }
 });
 
 export const EXTRACTION_SYSTEM = `You map the reasoning in a transcript so that a reader can check it step by step. Another program judges validity, strength and fallacies afterwards; you only record what the speakers say and how they connect it.
@@ -46,6 +51,8 @@ Arguments (ids A1, A2, ...): premises and conclusion are claim ids, as the speak
 Attacks go from one argument to another: rebut when the attacker's conclusion contradicts the target's conclusion, undercut when it denies that the target's premises support its conclusion, undermine when it denies one of the target's premises (at is that premise's claim id; otherwise at is null).
 
 Terms are senses of words. List only the words the dispute or an inference turns on. Each entry is one sense of one word: key (lowercase, e.g. "end-goal"), word (as it appears, lowercase, e.g. "end") and definition (the meaning it has where it is used: a speaker's own definition when one is given, otherwise a short neutral gloss of that meaning; null only if the meaning cannot be told). When a word is used in different senses in different claims, list each sense separately and give each claim the sense it actually has there, even when the speaker treats them as one: that is how an equivocation is found. Do not split senses that are the same.
+
+Fallacies: for an argument you mapped, name an informal fallacy it commits, if any, from the listed codes: argument is its id, quote is the exact words that commit it (copied from the transcript), why is one plain sentence, and severity is fatal when the premises give the conclusion no support at all (they are irrelevant to it, as in an ad hominem or an appeal to popularity) or weakens when they give some support but less than claimed (a small sample, a single anecdote). Map the argument as the speaker makes it even when it is fallacious; the fallacy is recorded here, not by changing the argument. Do not list equivocation: it is found from the term senses. List none when there is none; a fallacy you are unsure of is better left out.
 
 question is the issue in question form. thesis is the claim id the transcript as a whole argues for, or null when the speakers disagree without one side's conclusion being the point.`;
 
@@ -173,11 +180,20 @@ export function checkProposal(raw, transcript) {
     if (!ok || (x.type === 'undermine' && !at)) { rejected.push({ id: `attack:${x.from}>${x.to}`, kind: 'attack', reason: ok ? 'undermine_without_premise' : 'attacker_or_target_missing' }); continue; }
     attacks.push({ from: String(x.from), type: x.type, to: String(x.to), at, note: String(x.note ?? '').replace(/\s+/g, ' ').trim() });
   }
+  const fallacies = [];
+  for (const f of raw.fallacies ?? []) {
+    const id = `fallacy:${f.argument}:${f.code}`;
+    if (!argIds.has(String(f.argument))) { rejected.push({ id, kind: 'fallacy', reason: 'argument_missing' }); continue; }
+    if (!PROPOSABLE_FALLACIES.includes(f.code)) { rejected.push({ id, kind: 'fallacy', reason: 'unknown_fallacy' }); continue; }
+    const span = locate(f.quote, transcript, turns);
+    if (!span) { rejected.push({ id, kind: 'fallacy', reason: 'not_in_transcript', text: f.quote }); continue; }
+    fallacies.push({ argument: String(f.argument), code: f.code, severity: f.severity === 'weakens' ? 'weakens' : 'fatal', quote: transcript.slice(span.start, span.end), why: String(f.why ?? '').replace(/\s+/g, ' ').trim(), span: { start: span.start, end: span.end } });
+  }
   return {
     status: 'proposed',
     question: String(raw.question ?? 'What does the transcript argue?').replace(/\s+/g, ' ').trim(),
     thesis: raw.thesis && ids.has(String(raw.thesis)) ? String(raw.thesis) : null,
-    terms, claims, arguments: args, attacks, rejected
+    terms, claims, arguments: args, attacks, fallacies, rejected
   };
 }
 
@@ -186,7 +202,7 @@ const ATTACK_WORD = { rebut: 'rebuts', undercut: 'undercuts', undermine: 'underm
 
 /** Which units an acceptance keeps: listed ids, plus every claim an accepted argument uses. */
 function accepted(p, accept) {
-  if (!accept) return { claims: p.claims, args: p.arguments, attacks: p.attacks, terms: p.terms };
+  if (!accept) return { claims: p.claims, args: p.arguments, attacks: p.attacks, terms: p.terms, fallacies: p.fallacies ?? [] };
   const want = new Set(accept);
   const args = p.arguments.filter((a) => want.has(a.id));
   const argIds = new Set(args.map((a) => a.id));
@@ -194,7 +210,7 @@ function accepted(p, accept) {
   for (const a of args) for (const c of [...a.premises, a.conclusion]) claimIds.add(c);
   const claims = p.claims.filter((c) => claimIds.has(c.id));
   const used = new Set(claims.flatMap((c) => c.terms.map((t) => t.sense)));
-  return { claims, args, attacks: p.attacks.filter((x) => argIds.has(x.from) && argIds.has(x.to)), terms: p.terms.filter((t) => used.has(t.key)) };
+  return { claims, args, attacks: p.attacks.filter((x) => argIds.has(x.from) && argIds.has(x.to)), terms: p.terms.filter((t) => used.has(t.key)), fallacies: (p.fallacies ?? []).filter((f) => argIds.has(f.argument)) };
 }
 
 /** The proposal (or the accepted part of it) as composer text. */
@@ -222,6 +238,8 @@ export function proposalToCase(p, { accept = null } = {}) {
   }
   if (u.attacks.length) lines.push('');
   for (const x of u.attacks) lines.push(`${x.from} ${ATTACK_WORD[x.type]} ${x.to}${x.at ? ` at ${x.at}` : ''}: ${x.note || x.type}`);
+  if (u.fallacies.length) lines.push('', '# Fallacies the model points out. Keep a line to accept it; delete it to reject it.');
+  for (const f of u.fallacies) lines.push(`fallacy ${f.argument} ${f.code} [inference, ${f.severity}]: ${one(f.why)} (quote: "${one(f.quote).replace(/"/g, "'")}")`);
   return `${lines.join('\n')}\n`;
 }
 

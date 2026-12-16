@@ -31,7 +31,28 @@ const entries = [
   ['straw_man', 'relevance', "Attacking a weaker version of the opponent's argument.", 'Would the opponent recognise the version being attacked as their own?'],
   ['burden_shift', 'presumption', 'Demanding the other side disprove a claim the proponent has not supported.', 'Who asserted, and who is being asked to prove?'],
   ['base_rate_neglect', 'probability', 'Ignoring the prior frequency of an outcome when weighing new evidence.', 'What is the base rate, and does the argument say why this case differs?'],
-  ['tu_quoque', 'relevance', "Dismissing a claim because the speaker does not act consistently with it.", "Does the speaker's behaviour bear on whether the claim is true?"]
+  ['tu_quoque', 'relevance', "Dismissing a claim because the speaker does not act consistently with it.", "Does the speaker's behaviour bear on whether the claim is true?"],
+  // Common in debate (G7c, 2026-12-16).
+  ['ad_hominem', 'relevance', 'Rejecting a claim or argument by attacking the person who makes it (their character, motives, record or group) instead of what they said.', 'Would the argument be any weaker if someone else, with no such trait, had made it?'],
+  ['appeal_to_popularity', 'relevance', 'Treating the number of people who believe or do something as evidence that it is true or right.', 'Does the popularity carry information here (an expert consensus with reasons), or is it only a head count?'],
+  ['red_herring', 'relevance', 'Bringing in a different topic so that the question at issue is dropped while seeming to be answered.', 'Restate the question: does the reply bear on it, or on something else?'],
+  ['appeal_to_emotion', 'relevance', 'Using fear, pity, anger or pride in place of reasons for the conclusion.', 'Strip the emotional language: what reason remains for the conclusion?'],
+  ['genetic_fallacy', 'relevance', 'Judging a claim true or false by where it came from rather than by its merits.', 'Could the same claim be true (or false) had it come from somewhere else?'],
+  ['post_hoc', 'causal', 'Inferring that one thing caused another only because it came first.', 'Is there a mechanism, a comparison group or a reason to rule out coincidence and common causes?'],
+  ['loaded_question', 'presumption', 'A question that presupposes a disputed claim, so any direct answer concedes it.', 'What must already be true for the question to be answerable? Is that agreed?'],
+  ['no_true_scotsman', 'ambiguity', 'Saving a generalization from a counterexample by redefining the group to exclude it.', 'Was the definition fixed before the counterexample, or changed to exclude it?'],
+  ['composition', 'ambiguity', 'Inferring that the whole has a property because its parts have it.', 'Does the property survive being combined (a team of good players, a wall of light bricks)?'],
+  ['division', 'ambiguity', 'Inferring that the parts have a property because the whole has it.', 'Does the property belong to the whole only as a whole?'],
+  ['whataboutism', 'relevance', 'Answering a charge by pointing to a different wrong by the other side.', 'If the other wrong is real, does it make the first charge false?'],
+  ['begging_the_question', 'presumption', 'A premise assumes, in other words, the conclusion it is meant to support.', 'Would anyone who doubts the conclusion accept the premise?'],
+  ['false_equivalence', 'analogy', 'Treating two things as equal in the respect that matters when they differ greatly in it.', 'Name the respect being compared: are the two really alike in it, and in degree?'],
+  ['moving_the_goalposts', 'presumption', 'Raising the standard of evidence after it has been met, so no evidence can count.', 'What evidence would have settled it, stated before it arrived?'],
+  ['appeal_to_tradition', 'relevance', 'Treating the fact that something has long been done or believed as a reason it is right.', 'What reason, besides its age, supports the practice?'],
+  ['appeal_to_nature', 'relevance', 'Treating "natural" as meaning good or right, and "unnatural" as bad or wrong.', 'Which sense of natural is meant, and why would that make it good?'],
+  ['anecdotal_evidence', 'induction', 'Using a vivid personal case in place of evidence about how often something happens.', 'How typical is the case? What do counts or studies say?'],
+  ['cherry_picking', 'induction', 'Citing only the cases that support the conclusion and leaving out those that do not.', 'What do the cases left out show? How were these chosen?'],
+  ['gish_gallop', 'presumption', 'Piling up many weak points quickly so that they cannot all be answered, and treating the unanswered as conceded.', 'Take the points one at a time: which survive on their own?'],
+  ['personal_incredulity', 'presumption', 'Concluding that something is false because the speaker cannot imagine or understand how it could be true.', "Is the difficulty in the claim, or in the speaker's knowledge of it?"],
 ];
 
 export const FALLACIES = Object.freeze(Object.fromEntries(entries.map(([name, category, definition, test, code]) => [name, Object.freeze({ name, category, definition, test, code: code ?? null })])));

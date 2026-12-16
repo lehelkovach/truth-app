@@ -25,7 +25,7 @@ import { analyzeSyllogism, soundnessOf } from '../logic/syllogism.mjs';
 import { analyzeInductive, analyzePropositional } from '../logic/forms.mjs';
 
 export const EVALUATOR_ID = 'truth.native';
-export const EVALUATOR_VERSION = '0.5.0';
+export const EVALUATOR_VERSION = '0.6.0';
 
 export const MODALITIES = ['speculative', 'possible', 'plausible', 'probable', 'certain'];
 const ATTACK_OPERATORS = ['attacks', 'rebut', 'undercut', 'undermine'];
@@ -247,6 +247,13 @@ export function evaluateSnapshot(snapshot, options = {}) {
   for (const f of shifts) {
     if (f.code !== 'W001' || f.severity !== 'major' || f.argument in rejected) continue;
     rejected[f.argument] = `it equivocates: '${f.symbol}' is used in ${f.senses.length} senses (${f.senses.map((x) => `${snapshot.units[x.conceptRef]?.definition ?? x.label} in ${x.claims.join('/')}`).join('; ')})`;
+  }
+  // A fallacy a person accepted as fatal (by keeping its annotation): the
+  // premises give the conclusion no support, so the inference is rejected too.
+  for (const ann of unitsOfKind(snapshot, 'annotation')) {
+    if (ann.annotationType !== 'fallacy' || ann.severity !== 'fatal' || !(ann.targetRef in snapshot.units) || ann.targetRef in rejected) continue;
+    if (snapshot.units[ann.targetRef].kind !== 'argument') continue;
+    rejected[ann.targetRef] = `an accepted fallacy: ${(FALLACIES[ann.name]?.name ?? ann.name).replace(/_/g, ' ')}${ann.text ? ` (${ann.text})` : ''}`;
   }
   const result = evaluateGrounded({ arguments: args.map((a) => a.id), attacks: edges, premises, supports, independent, rejected });
   // Claims that are independently established but also argued for: report supporters.
