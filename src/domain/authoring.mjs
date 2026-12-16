@@ -80,6 +80,7 @@ export function compileCase(c, { provenance = null, message = null } = {}) {
       positionRef: posRef(p.party),
       sourceRefs: p.sources?.length ? p.sources.map(srcRef) : undefined,
       notes: p.notes,
+      unstated: p.unstated,
       tags: p.tags,
       terms: p.terms?.length ? compileTerms(p.terms) : undefined,
       proposition: compileProposition(p.proposition),

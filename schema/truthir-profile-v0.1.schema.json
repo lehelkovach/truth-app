@@ -219,6 +219,10 @@
             },
             "logicText": {
               "type": "string"
+            },
+            "unstated": {
+              "type": "string",
+              "description": "A premise the speaker left out, supplied to complete an inference; the reason. Never a quote."
             }
           },
           "required": [

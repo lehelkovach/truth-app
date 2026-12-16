@@ -55,6 +55,7 @@ function showSaid(id) {
   const c = said[id];
   if (!c) { said$.hidden = !Object.keys(said).length; if (!said$.hidden) said$.innerHTML = 'Click a claim to see who said it and when.'; return; }
   said$.hidden = false;
+  if (c.unstated) { said$.innerHTML = `<b>Not said.</b> The model supplied this premise to complete ${esc(c.completes.join(', '))} for ${esc(c.speaker)}'s side. Delete it from the case text to judge the step as it was said.`; return; }
   said$.innerHTML = `Said by <b>${esc(c.speaker)}</b>${c.speakerProposed ? ' (speaker proposed by the model)' : ''}${c.at != null ? ` at ${c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener">${clock(c.at)}</a>` : clock(c.at)}` : ''}: <q>${esc(c.quote)}</q>`;
 }
 function show(map, node = null) { chart = mountFlowChart(el, map, { selected: node, view: q.get('view'), onSelect: (id) => { setQuery('node', id); showSaid(id); }, onView: (v) => setQuery('view', v) }); return chart; }

@@ -83,7 +83,7 @@ export function buildArgumentMap({ snapshot, evaluation, ksgIds = {} }) {
       const standing = evaluation.claims?.[u.id] ?? (u.basis === 'derived' ? 'open' : 'established');
       nodes.push({
         id: u.id, kind: 'claim', ids: idsOf(u), label: u.text, modality: u.modality ?? null, basis: u.basis ?? null, claimKind: u.claimKind ?? null,
-        assumption: u.basis === 'assumption', unsupported: u.basis === 'derived' && !supported.has(u.id), thesis: u.id === thesis, standing,
+        assumption: u.basis === 'assumption', unstated: u.unstated ?? null, unsupported: u.basis === 'derived' && !supported.has(u.id), thesis: u.id === thesis, standing,
         party: u.positionRef ?? null,
         sources: (u.sourceRefs ?? []).map((s) => snapshot.units[s]).filter(Boolean).map((s) => ({ id: s.id, title: s.title ?? s.text ?? s.id, url: s.url ?? null })),
         grounding: evaluation.grounding?.[u.id]?.state ?? 'none',

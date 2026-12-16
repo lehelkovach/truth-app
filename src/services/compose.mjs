@@ -20,6 +20,7 @@
  *     terms: mammal, warm-blooded, intelligence=intelligence-agency
  *     source: Bostrom 2012 | https://…
  *     kind: empirical                          # empirical | predictive | normative | definitional | conceptual
+ *     unstated: supplied to complete A1        # a premise the speaker left out; never a quote
  *   A1 [deductive, author]: C1, C2 => C3
  *     title: Hermione is warm-blooded
  *     warrant: Universal instantiation, then modus ponens.
@@ -90,6 +91,7 @@ export function parseComposer(text) {
           else if (key === 'modality') { if (!MODALITIES.includes(value)) err(line, `unknown modality "${value}"`); else o.modality = value; }
           else if (key === 'basis') { if (!BASES.includes(value)) err(line, `unknown basis "${value}"`); else o.basis = value; }
           else if (key === 'notes') o.notes = value;
+          else if (key === 'unstated') o.unstated = value || 'not said by the speaker';
           else if (key === 'predicate') { const [pred, ...roles] = value.split(/\s+/); o.proposition = { predicate: pred, roles: Object.fromEntries(roles.map((r) => r.split('=').map((x) => x.trim()))) }; }
           else err(line, `unknown claim property "${key}"`);
           break;

@@ -147,7 +147,7 @@ const CSS = `
 .tf-inference{border-radius:22px;background:var(--tf-soft);align-items:center;text-align:center}
 .tf-inference .tf-t{font-weight:600;-webkit-line-clamp:1}
 .tf-green{border-left-color:var(--tf-green)}.tf-red{border-left-color:var(--tf-red)}.tf-yellow{border-left-color:var(--tf-yellow)}
-.tf-assumption{border-style:dashed}.tf-thesis{box-shadow:0 0 0 2px var(--tf-fg)}
+.tf-assumption{border-style:dashed}.tf-unstated{border-style:dotted;font-style:italic;opacity:.92}.tf-thesis{box-shadow:0 0 0 2px var(--tf-fg)}
 .tf-selected{border-color:var(--tf-accent);box-shadow:0 0 0 3px var(--tf-accent)}
 .tf-dim{opacity:.28}.tf-edge.tf-dim{opacity:.12}
 .tf-edge{fill:none;stroke:var(--tf-muted);stroke-width:1.5}
@@ -195,7 +195,8 @@ function detailHtml(map, id) {
   if (n.kind === 'claim') {
     const t = trace(map, id);
     return `<h2>${esc(n.label)}</h2>
-${badge(n.standing, STANDING[n.standing])}${badge(n.basis)}${badge(n.modality)}${n.thesis ? badge('thesis') : ''}${n.assumption ? badge('assumption', 'yellow') : ''}${n.unsupported ? badge('no support given', 'red') : ''}
+${badge(n.standing, STANDING[n.standing])}${badge(n.basis)}${badge(n.modality)}${n.thesis ? badge('thesis') : ''}${n.assumption ? badge('assumption', 'yellow') : ''}${n.unsupported ? badge('no support given', 'red') : ''}${n.unstated ? badge('not said', 'yellow') : ''}
+${n.unstated ? `<p><i>Not said by the speaker: ${esc(n.unstated)}. Delete it from the case text to judge the step as it was said.</i></p>` : ''}
 ${idLines(n)}
 ${d.supportedBy.length ? `<h4>Supported by</h4><ul>${d.supportedBy.map((i) => `<li>${inferenceLine(i)}<ul>${i.premises.map((p) => `<li>${go(p)}</li>`).join('')}</ul></li>`).join('')}</ul>` : `<h4>Supported by</h4><p>${n.assumption ? 'Nothing: it is assumed.' : n.basis === 'derived' ? 'No argument is given for it.' : `Nothing in this case argues for it; it is held as ${esc(n.basis)}.`}</p>`}
 ${t.restsOn.length ? `<h4>Rests on</h4><ul>${t.restsOn.map((c) => `<li>${go(c)} <span class="tf-id">${esc(c.basis)}${c.standing ? `, ${esc(c.standing)}` : ''}</span></li>`).join('')}</ul>` : ''}
@@ -283,9 +284,9 @@ export function mountFlowChart(el, map, { selected = null, onSelect = null, view
     const drawnEdges = map.edges.filter((e) => e.role !== 'uses' && at[e.from] && at[e.to]);
     const boxes = L.nodes.map((b) => {
       const n = node[b.id];
-      const cls = ['tf-node', `tf-${n.kind}`, n.state && n.state !== 'none' && n.state !== 'unchecked' ? `tf-${n.state}` : '', n.assumption ? 'tf-assumption' : '', n.thesis ? 'tf-thesis' : ''].filter(Boolean).join(' ');
+      const cls = ['tf-node', `tf-${n.kind}`, n.state && n.state !== 'none' && n.state !== 'unchecked' ? `tf-${n.state}` : '', n.assumption ? 'tf-assumption' : '', n.unstated ? 'tf-unstated' : '', n.thesis ? 'tf-thesis' : ''].filter(Boolean).join(' ');
       const kicker = n.kind === 'claim'
-        ? [short(n.id), n.basis, n.standing].filter(Boolean).join(' · ')
+        ? [short(n.id), n.unstated ? 'not said' : n.basis, n.standing].filter(Boolean).join(' · ')
         : [n.reasoning !== 'unclassified' ? n.reasoning : null, n.verdict ? words(n.verdict) : null, n.label].filter(Boolean).join(' · ');
       const text = n.kind === 'claim' ? n.label : `${short(n.id)}${n.form ? ` · ${n.form}` : n.fallacies?.[0] ? ` · ${n.fallacies[0].name}` : n.title ? ` · ${n.title}` : ''}`;
       return `<button type="button" class="${cls}" data-id="${esc(n.id)}" title="${esc(n.kind === 'claim' ? n.label : n.title ?? n.id)}" style="left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px"><span class="tf-t">${esc(text)}</span><span class="tf-k">${esc(kicker)}</span></button>`;

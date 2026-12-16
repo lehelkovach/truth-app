@@ -84,7 +84,11 @@ function matchClaims(proposal, key) {
   return { map, pool };
 }
 
-export function scoreProposal({ proposal, key }) {
+export function scoreProposal({ proposal: full, key }) {
+  // Premises the model supplied are not claims found in the transcript; they are counted apart.
+  const supplied = new Set(full.claims.filter((c) => c.unstated).map((c) => c.id));
+  const unstated = supplied.size;
+  const proposal = { ...full, claims: full.claims.filter((c) => !c.unstated) };
   const { map: claimMap, pool } = matchClaims(proposal, key);
   const keyParty = Object.fromEntries(pool.map((k) => [k.id, k.party]));
   const matchedClaims = proposal.claims.filter((c) => claimMap[c.id]);
@@ -94,7 +98,8 @@ export function scoreProposal({ proposal, key }) {
   const argMap = {};
   const takenArgs = new Set();
   for (const a of proposal.arguments) {
-    const premises = a.premises.map((p) => claimMap[p]);
+    // The key holds what was said: a premise the model supplied is not part of the match.
+    const premises = a.premises.filter((p) => !supplied.has(p)).map((p) => claimMap[p]);
     if (premises.some((p) => !p) || !claimMap[a.conclusion]) continue;
     const k = kArgs.find((x) => !takenArgs.has(x.id) && x.conclusion === claimMap[a.conclusion] && x.premises === [...premises].sort().join(','));
     if (k) { argMap[a.id] = k.id; takenArgs.add(k.id); }
@@ -113,7 +118,7 @@ export function scoreProposal({ proposal, key }) {
     if (typed >= 0) { usedTyped.add(typed); attacksMatched += 1; }
   }
 
-  const accepted = acceptProposal(proposal);
+  const accepted = acceptProposal(full);
   const nodes = Object.fromEntries((accepted.map?.nodes ?? []).map((n) => [n.id, n]));
   const verdictMismatches = []; const labelMismatches = [];
   for (const a of matchedArgs) {
@@ -131,6 +136,7 @@ export function scoreProposal({ proposal, key }) {
   return {
     claims: { proposed: proposal.claims.length, key: pool.length, matched: matchedClaims.length, precision: ratio(matchedClaims.length, proposal.claims.length), recall: ratio(matchedClaims.length, pool.length) },
     hallucinated: notFound,
+    unstated,
     arguments: { proposed: proposal.arguments.length, key: kArgs.length, matched: matchedArgs.length, precision: ratio(matchedArgs.length, proposal.arguments.length), recall: ratio(matchedArgs.length, kArgs.length) },
     attacks: { proposed: proposal.attacks.length, key: kAttacks.length, matched: attacksMatched, precision: ratio(attacksMatched, proposal.attacks.length), recall: ratio(attacksMatched, kAttacks.length), edgesMatched },
     spans: { located: ratio(proposal.claims.length, proposal.claims.length + notFound), speaker: ratio(spokenRight, matchedClaims.length) },

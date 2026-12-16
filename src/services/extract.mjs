@@ -36,7 +36,7 @@ export const EXTRACTION_SCHEMA = obj({
   question: str,
   thesis: nullable,
   terms: { type: 'array', items: obj({ key: str, word: str, definition: nullable }) },
-  claims: { type: 'array', items: obj({ id: str, text: str, speaker: str, basis: { type: 'string', enum: ENUMS.basis }, modality: { type: 'string', enum: ENUMS.modality }, kind: { type: 'string', enum: ENUMS.kind }, terms: { type: 'array', items: obj({ word: str, sense: str }) } }) },
+  claims: { type: 'array', items: obj({ id: str, text: str, speaker: str, stated: { type: 'boolean' }, basis: { type: 'string', enum: ENUMS.basis }, modality: { type: 'string', enum: ENUMS.modality }, kind: { type: 'string', enum: ENUMS.kind }, terms: { type: 'array', items: obj({ word: str, sense: str }) } }) },
   arguments: { type: 'array', items: obj({ id: str, premises: { type: 'array', items: str }, conclusion: str, scheme: { type: 'string', enum: ENUMS.scheme }, title: str }) },
   attacks: { type: 'array', items: obj({ from: str, type: { type: 'string', enum: ENUMS.attack }, to: str, at: nullable, note: str }) },
   fallacies: { type: 'array', items: obj({ argument: str, code: { type: 'string', enum: PROPOSABLE_FALLACIES }, severity: { type: 'string', enum: ['fatal', 'weakens'] }, quote: str, why: str }) }
@@ -45,6 +45,8 @@ export const EXTRACTION_SCHEMA = obj({
 export const EXTRACTION_SYSTEM = `You map the reasoning in a transcript so that a reader can check it step by step. Another program judges validity, strength and fallacies afterwards; you only record what the speakers say and how they connect it.
 
 Claims (ids C1, C2, ...): each claim's text is copied verbatim from the transcript: one sentence or clause, the exact words, though you may leave out a leading connective such as "so" or "and". Never paraphrase, merge or complete a claim; a claim whose words are not in the transcript is discarded. Record only what a speaker asserts, including conditionals ("If ..., ...") as single claims. speaker is the label that opens the speaker's turn; when the transcript has no labels (captions), name the speaker as best the text allows (a name used, a role, or SPEAKER 1, SPEAKER 2), consistently. Captions may lack capitals and punctuation: quote their words in order, adding punctuation if you like. basis: evidence for a reported observation or cited fact, definition for a statement of meaning, derived for a claim the speaker concludes from others in the transcript, assumption for anything asserted without support. modality follows the speaker's own hedging. terms lists, for each key word the claim uses, the word and the key of the sense (below) it has in this claim.
+
+Unstated premises: speakers often leave out a premise their inference needs ("Socrates is a man, so he is mortal" leaves out that all men are mortal). Only then, add that premise as a claim with stated false, worded as the most reasonable premise that makes the step work as the speaker intends (the charitable reading, not the weakest), used only as a premise of that argument, with speaker the side making the argument. A supplied premise states only the general link the step needs: it adds no facts, names, numbers or examples the speaker did not give. Every other claim has stated true and is quoted. Never mark a quoted claim unstated, and never supply a conclusion.
 
 Arguments (ids A1, A2, ...): premises and conclusion are claim ids, as the speaker presents the inference. scheme is how the speaker offers it: deductive when the conclusion is meant to follow necessarily, inductive for samples, proportions and generalizations, abductive for an inference to the best explanation, analogical for a comparison.
 
@@ -137,13 +139,14 @@ export function checkProposal(raw, transcript) {
   for (const c of raw.claims ?? []) {
     const id = String(c.id);
     if (ids.has(id)) { rejected.push({ id, kind: 'claim', reason: 'duplicate_id', text: c.text }); continue; }
-    const span = locate(c.text, transcript, turns, c.speaker);
+    const unstated = c.stated === false;
+    const span = unstated ? { start: null, end: null, speaker: String(c.speaker ?? '').trim().toUpperCase() || null } : locate(c.text, transcript, turns, c.speaker);
     if (!span) { rejected.push({ id, kind: 'claim', reason: 'not_in_transcript', text: c.text }); continue; }
     ids.add(id);
     const kept = {
       // A conclusion quoted with its "so" or "therefore" is the claim without it.
       id, text: String(c.text).trim().replace(/\s+/g, ' ').replace(/^(?:(?:so|therefore|thus|hence|and)[, ]+)+/i, ''),
-      basis: ENUMS.basis.includes(c.basis) ? c.basis : 'assumption',
+      basis: unstated ? 'assumption' : ENUMS.basis.includes(c.basis) ? c.basis : 'assumption',
       modality: ENUMS.modality.includes(c.modality) ? c.modality : 'plausible',
       kind: ENUMS.kind.includes(c.kind) ? c.kind : 'empirical',
       terms: [],
@@ -158,10 +161,12 @@ export function checkProposal(raw, transcript) {
       if (known.word !== word) { rejected.push({ id: `${id}:${word}`, kind: 'term-use', reason: 'sense_of_another_word' }); continue; }
       if (!kept.terms.some((x) => x.word === word)) kept.terms.push({ word, sense });
     }
-    if (turns[0]?.unlabelled && c.speaker) { kept.span.speaker = String(c.speaker).trim().toUpperCase(); kept.span.speakerProposed = true; }
+    if (unstated) kept.unstated = true;
+    else if (turns[0]?.unlabelled && c.speaker) { kept.span.speaker = String(c.speaker).trim().toUpperCase(); kept.span.speakerProposed = true; }
     else if (c.speaker && String(c.speaker).trim().toUpperCase() !== span.speaker) kept.speakerAsProposed = String(c.speaker);
     claims.push(kept);
   }
+  const unstatedIds = new Set(claims.filter((c) => c.unstated).map((c) => c.id));
   const args = [];
   const argIds = new Set();
   for (const a of raw.arguments ?? []) {
@@ -169,8 +174,20 @@ export function checkProposal(raw, transcript) {
     const premises = (a.premises ?? []).map(String);
     const ok = premises.length > 0 && ids.has(String(a.conclusion)) && premises.every((p) => ids.has(p)) && !premises.includes(String(a.conclusion)) && !argIds.has(id) && !ids.has(id);
     if (!ok) { rejected.push({ id, kind: 'argument', reason: 'premise_or_conclusion_missing' }); continue; }
+    if (unstatedIds.has(String(a.conclusion))) { rejected.push({ id, kind: 'argument', reason: 'unstated_conclusion' }); continue; }
     argIds.add(id);
-    args.push({ id, premises, conclusion: String(a.conclusion), scheme: ENUMS.scheme.includes(a.scheme) ? a.scheme : 'deductive', title: String(a.title ?? id) });
+    const kept = { id, premises, conclusion: String(a.conclusion), scheme: ENUMS.scheme.includes(a.scheme) ? a.scheme : 'deductive', title: String(a.title ?? id) };
+    // Every premise supplied: the speaker gave a bare claim and the model built the step.
+    if (premises.every((p) => unstatedIds.has(p))) kept.reconstructed = true;
+    args.push(kept);
+  }
+  // A supplied premise must be the premise of a kept argument; it speaks for that argument's side.
+  for (const c of claims.filter((x) => x.unstated)) {
+    const uses = args.filter((a) => a.premises.includes(c.id));
+    if (!uses.length) { rejected.push({ id: c.id, kind: 'claim', reason: 'unstated_unused', text: c.text }); claims.splice(claims.indexOf(c), 1); ids.delete(c.id); continue; }
+    const side = claims.find((x) => x.id === uses[0].conclusion)?.span.speaker;
+    if (side) c.span.speaker = side;
+    c.completes = uses.map((a) => a.id);
   }
   const attacks = [];
   for (const x of raw.attacks ?? []) {
@@ -230,11 +247,13 @@ export function proposalToCase(p, { accept = null } = {}) {
   for (const c of u.claims) {
     lines.push(`${c.id} [${c.modality}, ${c.basis}, ${c.kind}, ${party[c.id]}]: ${one(c.text).replace(/=>/g, '⇒')}`);
     if (c.terms.length) lines.push(`  terms: ${c.terms.map((t) => `${t.word}=${t.sense}`).join(', ')}`);
+    if (c.unstated) lines.push(`  unstated: supplied to complete ${c.completes.join(', ')}; not said in the transcript`);
   }
   lines.push('');
   for (const a of u.args) {
     lines.push(`${a.id} [${a.scheme}, ${party[a.conclusion]}]: ${a.premises.join(', ')} => ${a.conclusion}`);
     lines.push(`  title: ${one(a.title)}`);
+    if (a.reconstructed) lines.push('  notes: reconstructed by the model; none of its premises was said');
   }
   if (u.attacks.length) lines.push('');
   for (const x of u.attacks) lines.push(`${x.from} ${ATTACK_WORD[x.type]} ${x.to}${x.at ? ` at ${x.at}` : ''}: ${x.note || x.type}`);

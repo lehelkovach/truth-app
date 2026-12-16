@@ -38,6 +38,7 @@ export async function mapTranscript({ input = {}, propose, fetcher = fetchYouTub
   const caseText = proposalToCase(proposal);
   const result = compose(caseText);
   const claims = proposal.claims.map((c) => {
+    if (c.unstated) return { id: c.id, text: c.text, quote: null, speaker: c.span.speaker, speakerProposed: !!c.span.speakerProposed, unstated: true, completes: c.completes, at: null, link: null };
     const at = read.timeAt(c.span.start);
     return { id: c.id, text: c.text, quote: read.transcript.slice(c.span.start, c.span.end), speaker: c.span.speaker, speakerProposed: !!c.span.speakerProposed, at, link: linkAt(video, at) };
   });
