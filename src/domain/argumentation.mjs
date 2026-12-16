@@ -25,7 +25,7 @@ import { analyzeSyllogism, soundnessOf } from '../logic/syllogism.mjs';
 import { analyzeInductive, analyzePropositional } from '../logic/forms.mjs';
 
 export const EVALUATOR_ID = 'truth.native';
-export const EVALUATOR_VERSION = '0.6.0';
+export const EVALUATOR_VERSION = '0.7.0';
 
 export const MODALITIES = ['speculative', 'possible', 'plausible', 'probable', 'certain'];
 const ATTACK_OPERATORS = ['attacks', 'rebut', 'undercut', 'undermine'];
@@ -42,8 +42,14 @@ export function modalityRank(m) {
  *   arguments concluding that claim; `independent` lists claims established
  *   without argument. Omit the last three for a plain Dung framework.
  */
-export function evaluateGrounded({ arguments: args, attacks, premises = {}, supports = {}, independent = new Set(), rejected = {} }) {
+export function evaluateGrounded({ arguments: args, attacks, premises = {}, supports = {}, independent = new Set(), rejected = {}, claimNodes = [] }) {
   const indep = independent instanceof Set ? independent : new Set(independent);
+  // A claim said as an objection is itself a node (an argument with no
+  // premises beyond the claim). Its own standing is read without that node,
+  // so the node can depend on the claim and the claim on the node.
+  const objections = new Set(claimNodes);
+  args = [...args, ...claimNodes.filter((c) => !args.includes(c))];
+  for (const c of objections) premises = { ...premises, [c]: [c] };
   // `rejected[arg]` is a reason an argument fails before any attack is weighed
   // (its deductive form is invalid). It neither supports nor defeats.
   const label = Object.fromEntries(args.map((a) => [a, a in rejected ? 'rejected' : 'undecided']));
@@ -54,13 +60,23 @@ export function evaluateGrounded({ arguments: args, attacks, premises = {}, supp
   }
   const derivation = {};
   for (const a of args) if (a in rejected) derivation[a] = { label: 'rejected', round: 0, reason: rejected[a], attackers: [...attackers[a]] };
-  const claimStatus = (claim) => {
+  const baseStatus = (claim) => {
     if (indep.has(claim) || !(claim in supports)) return supports[claim] ? 'open' : indep.has(claim) ? 'established' : 'defeated';
     const sup = supports[claim];
     if (sup.some((a) => label[a] === 'accepted')) return 'established';
     if (sup.length === 0 || sup.every((a) => label[a] === 'rejected')) return 'defeated';
     return 'open';
   };
+  // A claim attacked directly stands only while its node is not defeated, unless
+  // every attack on it is an undercut: that grants the claim and denies only
+  // that it tells against its target, so the objection falls and the claim stands.
+  const denied = new Set(attacks.filter((x) => objections.has(x.to) && x.operator !== 'undercut').map((x) => x.to));
+  const claimStatus = (claim) => {
+    const base = baseStatus(claim);
+    if (!objections.has(claim) || !denied.has(claim) || base === 'defeated') return base;
+    return label[claim] === 'rejected' ? 'defeated' : label[claim] === 'undecided' && base === 'established' ? 'open' : base;
+  };
+  const premiseStatus = (node, p) => (objections.has(node) && p === node ? baseStatus(p) : claimStatus(p));
   let changed = true;
   let round = 0;
   while (changed) {
@@ -71,16 +87,16 @@ export function evaluateGrounded({ arguments: args, attacks, premises = {}, supp
       const atk = attackers[a];
       const acceptedAttacker = atk.find((x) => label[x] === 'accepted');
       const prem = premises[a] ?? [];
-      const defeatedPremise = prem.find((p) => claimStatus(p) === 'defeated');
+      const defeatedPremise = prem.find((p) => premiseStatus(a, p) === 'defeated');
       if (acceptedAttacker) {
         label[a] = 'rejected';
         derivation[a] = { label: 'rejected', round, reason: `attacked by accepted ${acceptedAttacker}`, attackers: [...atk] };
         changed = true;
       } else if (defeatedPremise) {
         label[a] = 'rejected';
-        derivation[a] = { label: 'rejected', round, reason: `premise ${defeatedPremise} is defeated (no accepted argument supports it)`, attackers: [...atk] };
+        derivation[a] = { label: 'rejected', round, reason: objections.has(a) && defeatedPremise === a ? `${a} is itself defeated (no accepted argument supports it)` : `premise ${defeatedPremise} is defeated (no accepted argument supports it)`, attackers: [...atk] };
         changed = true;
-      } else if (atk.every((x) => label[x] === 'rejected') && prem.every((p) => claimStatus(p) === 'established')) {
+      } else if (atk.every((x) => label[x] === 'rejected') && prem.every((p) => premiseStatus(a, p) === 'established')) {
         label[a] = 'accepted';
         derivation[a] = {
           label: 'accepted',
@@ -99,10 +115,11 @@ export function evaluateGrounded({ arguments: args, attacks, premises = {}, supp
   }
   const claims = {};
   for (const c of new Set([...Object.keys(supports), ...indep])) claims[c] = claimStatus(c);
+  const plain = args.filter((a) => !objections.has(a));
   return {
-    accepted: args.filter((a) => label[a] === 'accepted'),
-    rejected: args.filter((a) => label[a] === 'rejected'),
-    undecided: args.filter((a) => label[a] === 'undecided'),
+    accepted: plain.filter((a) => label[a] === 'accepted'),
+    rejected: plain.filter((a) => label[a] === 'rejected'),
+    undecided: plain.filter((a) => label[a] === 'undecided'),
     labels: label,
     claims,
     derivation
@@ -251,11 +268,13 @@ export function evaluateSnapshot(snapshot, options = {}) {
   // A fallacy a person accepted as fatal (by keeping its annotation): the
   // premises give the conclusion no support, so the inference is rejected too.
   for (const ann of unitsOfKind(snapshot, 'annotation')) {
-    if (ann.annotationType !== 'fallacy' || ann.severity !== 'fatal' || !(ann.targetRef in snapshot.units) || ann.targetRef in rejected) continue;
+    if (ann.annotationType !== 'fallacy' || ann.severity !== 'fatal' || ann.contested || !(ann.targetRef in snapshot.units) || ann.targetRef in rejected) continue;
     if (snapshot.units[ann.targetRef].kind !== 'argument') continue;
     rejected[ann.targetRef] = `an accepted fallacy: ${(FALLACIES[ann.name]?.name ?? ann.name).replace(/_/g, ' ')}${ann.text ? ` (${ann.text})` : ''}`;
   }
-  const result = evaluateGrounded({ arguments: args.map((a) => a.id), attacks: edges, premises, supports, independent, rejected });
+  // Claims that attack, or are attacked, directly (a bare objection and the answers to it).
+  const claimNodes = [...new Set(edges.flatMap((e) => [e.from, e.to]).filter((id) => snapshot.units[id]?.kind === 'claim'))];
+  const result = evaluateGrounded({ arguments: args.map((a) => a.id), attacks: edges, premises, supports, independent, rejected, claimNodes });
   // Claims that are independently established but also argued for: report supporters.
   const verdicts = {};
   for (const c of unitsOfKind(snapshot, 'claim')) {

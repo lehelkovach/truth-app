@@ -28,7 +28,9 @@ export function drill(map, id) {
       node,
       supportedBy: into(map, id, 'concludes').map((e) => ({ ...byId(map, e.from), premises: premisesOf(map, e.from) })),
       usedIn: outOf(map, id, 'premise').map((e) => byId(map, e.to)),
-      terms: outOf(map, id, 'uses').map((e) => byId(map, e.to))
+      terms: outOf(map, id, 'uses').map((e) => byId(map, e.to)),
+      attackers: into(map, id, 'attacks').map((e) => ({ ...byId(map, e.from), operator: e.operator, at: e.at })),
+      attacks: outOf(map, id, 'attacks').map((e) => ({ ...byId(map, e.to), operator: e.operator, at: e.at }))
     };
   }
   if (node.kind === 'inference') {
@@ -89,6 +91,9 @@ export function layoutFlow(map, { only = null, perRow = 4 } = {}) {
   for (const n of drawn) rankOf(n.id);
   // A starting claim sits just above the first step that uses it, not in one wide top row.
   for (const n of drawn) if (!parents[n.id].length && children[n.id].length) rank[n.id] = Math.max(0, Math.min(...children[n.id].map((c) => rank[c])) - 1);
+  // A bare objection (a claim that only attacks) sits beside what it attacks.
+  const attacksOf = (id) => map.edges.filter((e) => e.role === 'attacks' && e.from === id && ids.has(e.to)).map((e) => e.to);
+  for (let pass = 0; pass < 2; pass++) for (const n of drawn) if (!parents[n.id].length && !children[n.id].length && attacksOf(n.id).length) rank[n.id] = Math.min(...attacksOf(n.id).map((t) => rank[t]));
   const rows = [];
   for (const n of drawn) (rows[rank[n.id]] ??= []).push(n);
   const filled = rows.filter(Boolean);
@@ -188,6 +193,13 @@ function inferenceLine(i) {
   return `${go(i, `${short(i.id)} ${i.title ?? ''}`.trim())}${what ? ` <span class="tf-id">${esc(what)}</span>` : ''}`;
 }
 
+/** One side of an attack: an argument by its id and title, a claim (a bare objection) by its words. */
+function attackItem(a, withLabel) {
+  const name = a.kind === 'claim' ? go(a) : go(a, `${short(a.id)} ${a.title ?? ''}`);
+  const state = a.kind === 'claim' ? a.objection : a.label;
+  return `<li>${name} <span class="tf-id">${esc(a.operator)}${a.at ? ` at ${esc(short(a.at))}` : ''}${withLabel && state ? `, ${esc(state)}` : ''}</span></li>`;
+}
+
 function detailHtml(map, id) {
   const d = drill(map, id);
   if (!d) return '<p class="tf-id">Click a box to see what it says and what it rests on.</p>';
@@ -195,12 +207,14 @@ function detailHtml(map, id) {
   if (n.kind === 'claim') {
     const t = trace(map, id);
     return `<h2>${esc(n.label)}</h2>
-${badge(n.standing, STANDING[n.standing])}${badge(n.basis)}${badge(n.modality)}${n.thesis ? badge('thesis') : ''}${n.assumption ? badge('assumption', 'yellow') : ''}${n.unsupported ? badge('no support given', 'red') : ''}${n.unstated ? badge('not said', 'yellow') : ''}
+${badge(n.standing, STANDING[n.standing])}${badge(n.basis)}${badge(n.modality)}${n.thesis ? badge('thesis') : ''}${n.assumption ? badge('assumption', 'yellow') : ''}${n.unsupported ? badge('no support given', 'red') : ''}${n.unstated ? badge('not said', 'yellow') : ''}${n.objection ? badge(`objection ${n.objection}`, LABEL[n.objection]) : ''}
 ${n.unstated ? `<p><i>Not said by the speaker: ${esc(n.unstated)}. Delete it from the case text to judge the step as it was said.</i></p>` : ''}
 ${idLines(n)}
 ${d.supportedBy.length ? `<h4>Supported by</h4><ul>${d.supportedBy.map((i) => `<li>${inferenceLine(i)}<ul>${i.premises.map((p) => `<li>${go(p)}</li>`).join('')}</ul></li>`).join('')}</ul>` : `<h4>Supported by</h4><p>${n.assumption ? 'Nothing: it is assumed.' : n.basis === 'derived' ? 'No argument is given for it.' : `Nothing in this case argues for it; it is held as ${esc(n.basis)}.`}</p>`}
 ${t.restsOn.length ? `<h4>Rests on</h4><ul>${t.restsOn.map((c) => `<li>${go(c)} <span class="tf-id">${esc(c.basis)}${c.standing ? `, ${esc(c.standing)}` : ''}</span></li>`).join('')}</ul>` : ''}
 ${d.usedIn.length ? `<h4>Used as a premise in</h4><ul>${d.usedIn.map((i) => `<li>${inferenceLine(i)}</li>`).join('')}</ul>` : ''}
+${d.attacks.length ? `<h4>Objects to</h4><ul>${d.attacks.map((a) => attackItem(a, true)).join('')}</ul>` : ''}
+${d.attackers.length ? `<h4>Answered by</h4><ul>${d.attackers.map((a) => attackItem(a, true)).join('')}</ul>` : ''}
 ${d.terms.length ? `<h4>Terms</h4><p>${d.terms.map((x) => `<button type="button" class="tf-chip" data-go="${esc(x.id)}">${esc(x.label)}</button>`).join('')}</p>` : ''}
 ${n.sources?.length ? `<h4>Sources</h4><ul>${n.sources.map((s) => `<li>${esc(s.title ?? s.id)}${s.url ? ` <span class="tf-id">${esc(s.url)}</span>` : ''}</li>`).join('')}</ul>` : ''}`;
   }
@@ -209,7 +223,7 @@ ${n.sources?.length ? `<h4>Sources</h4><ul>${n.sources.map((s) => `<li>${esc(s.t
 ${badge(n.reasoning === 'unclassified' ? 'form not read' : n.reasoning)}${badge(n.verdict ? words(n.verdict) : '', VERDICT[n.verdict])}${badge(n.label, LABEL[n.label])}${n.soundness ? badge(n.soundness, n.soundness === 'sound' ? 'green' : n.soundness === 'unsound' ? 'red' : 'yellow') : ''}
 ${idLines(n)}
 ${n.form ? `<h4>Form</h4><p>${esc(n.form)}</p>` : n.reasoning === 'unclassified' ? '<h4>Form</h4><p>The sentences are not in a form the checkers read, so there is no formal verdict. It is judged by the attacks made on it.</p>' : ''}
-${n.fallacies?.length ? `<h4>Fallacy</h4><ul>${n.fallacies.map((f) => `<li><b>${esc(f.name)}</b> <span class="tf-id">${esc(f.source)}${f.severity ? ` · ${esc(f.severity === 'fatal' ? 'no support at all' : 'weakens it')}` : ''}</span>${f.message ? `<br>${esc(f.message)}` : ''}${f.note ? `<br><i>${esc(f.note)}</i>` : ''}${f.test ? `<br><span class="tf-id">Check: ${esc(f.test)}</span>` : ''}</li>`).join('')}</ul>` : ''}
+${n.fallacies?.length ? `<h4>Fallacy</h4><ul>${n.fallacies.map((f) => `<li><b>${esc(f.name)}</b> <span class="tf-id">${esc(f.source)}${f.severity ? ` · ${esc(f.severity === 'fatal' ? 'no support at all' : 'weakens it')}` : ''}</span>${f.message ? `<br>${esc(f.message)}` : ''}${f.note ? `<br><i>${esc(f.note)}</i>` : ''}${f.contested ? `<br><b>Contested</b>${f.contested.by ? ` by ${esc(short(f.contested.by))}` : ''}: ${esc(f.contested.text)}` : ''}${f.test ? `<br><span class="tf-id">Check: ${esc(f.test)}</span>` : ''}</li>`).join('')}</ul>` : ''}
 ${n.counterexample ? `<h4>Counterexample</h4><p>The premises are true and the conclusion false when:</p><table>${Object.entries(n.counterexample).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v ? 'true' : 'false'}</td></tr>`).join('')}</table>` : ''}
 ${n.questions?.length ? `<h4>Open questions</h4><ul>${n.questions.map((q) => `<li>${esc(q)}</li>`).join('')}</ul>` : ''}
 ${n.soundnessReason ? `<h4>Soundness</h4><p>${esc(n.soundnessReason)}</p>` : ''}
@@ -217,8 +231,8 @@ ${n.reason ? `<h4>Why it ${esc(n.label ?? 'is labelled so')}</h4><p>${esc(n.reas
 <h4>Premises</h4><ul>${d.premises.map((p) => `<li>${go(p)} <span class="tf-id">${esc(p.basis)}${p.standing ? `, ${esc(p.standing)}` : ''}</span></li>`).join('')}</ul>
 <h4>Conclusion</h4><p>${d.conclusion ? go(d.conclusion) : 'none'}</p>
 ${n.warrant ? `<h4>Warrant</h4><p>${esc(n.warrant)}</p>` : ''}
-${d.attackers.length ? `<h4>Attacked by</h4><ul>${d.attackers.map((a) => `<li>${go(a, `${short(a.id)} ${a.title ?? ''}`)} <span class="tf-id">${esc(a.operator)}${a.at ? ` at ${esc(short(a.at))}` : ''}, ${esc(a.label ?? '')}</span></li>`).join('')}</ul>` : ''}
-${d.attacks.length ? `<h4>Attacks</h4><ul>${d.attacks.map((a) => `<li>${go(a, `${short(a.id)} ${a.title ?? ''}`)} <span class="tf-id">${esc(a.operator)}</span></li>`).join('')}</ul>` : ''}`;
+${d.attackers.length ? `<h4>Attacked by</h4><ul>${d.attackers.map((a) => attackItem(a, true)).join('')}</ul>` : ''}
+${d.attacks.length ? `<h4>Attacks</h4><ul>${d.attacks.map((a) => attackItem(a, false)).join('')}</ul>` : ''}`;
   }
   return `<h2>${esc(n.label)}</h2>
 ${badge(n.termKind)}${n.equivocal ? badge('used in more than one sense', 'red') : ''}
@@ -272,6 +286,8 @@ export function mountFlowChart(el, map, { selected = null, onSelect = null, view
     if (!p || !p.size) return null;
     const set = new Set(p);
     for (const e of map.edges) if (e.role === 'attacks' && set.has(e.to) && node[e.to]?.kind === 'inference') set.add(e.from);
+    // ...and the replies to those objections, two exchanges deep.
+    for (let k = 0; k < 2; k++) for (const e of map.edges) if (e.role === 'attacks' && set.has(e.to) && node[e.to]?.kind === 'claim' && node[e.to]?.objection) set.add(e.from);
     for (const x of [...set]) if (node[x]?.kind === 'inference') for (const e of map.edges) if ((e.role === 'premise' && e.to === x) || (e.role === 'concludes' && e.from === x)) set.add(e.role === 'premise' ? e.from : e.to);
     return set;
   };
@@ -286,7 +302,7 @@ export function mountFlowChart(el, map, { selected = null, onSelect = null, view
       const n = node[b.id];
       const cls = ['tf-node', `tf-${n.kind}`, n.state && n.state !== 'none' && n.state !== 'unchecked' ? `tf-${n.state}` : '', n.assumption ? 'tf-assumption' : '', n.unstated ? 'tf-unstated' : '', n.thesis ? 'tf-thesis' : ''].filter(Boolean).join(' ');
       const kicker = n.kind === 'claim'
-        ? [short(n.id), n.unstated ? 'not said' : n.basis, n.standing].filter(Boolean).join(' · ')
+        ? [short(n.id), n.unstated ? 'not said' : n.objection ? 'objection' : n.basis, n.objection ?? n.standing].filter(Boolean).join(' · ')
         : [n.reasoning !== 'unclassified' ? n.reasoning : null, n.verdict ? words(n.verdict) : null, n.label].filter(Boolean).join(' · ');
       const text = n.kind === 'claim' ? n.label : `${short(n.id)}${n.form ? ` · ${n.form}` : n.fallacies?.[0] ? ` · ${n.fallacies[0].name}` : n.title ? ` · ${n.title}` : ''}`;
       return `<button type="button" class="${cls}" data-id="${esc(n.id)}" title="${esc(n.kind === 'claim' ? n.label : n.title ?? n.id)}" style="left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px"><span class="tf-t">${esc(text)}</span><span class="tf-k">${esc(kicker)}</span></button>`;

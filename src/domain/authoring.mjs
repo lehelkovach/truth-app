@@ -113,15 +113,17 @@ export function compileCase(c, { provenance = null, message = null } = {}) {
       where: f.where ? (f.where.startsWith('premise:') ? `premise:${claimRef(f.where.slice(8))}` : f.where) : 'inference',
       severity: f.severity ?? 'weakens',
       byRef: posRef(f.by),
-      text: f.explanation
+      text: f.explanation,
+      contested: f.contested ? { byRef: posRef(f.contested.by), text: f.contested.text } : undefined
     });
   });
+  const claimIds = new Set((c.propositions ?? []).map((p) => p.id));
   for (const x of c.attacks ?? []) {
     rel({
       id: `rel:${x.id}`,
       operator: x.type ?? 'rebut',
-      from: argRef(x.attacker),
-      to: x.target === '*' ? 'argument:*' : argRef(x.target),
+      from: claimIds.has(x.attacker) ? claimRef(x.attacker) : argRef(x.attacker),
+      to: x.target === '*' ? 'argument:*' : claimIds.has(x.target) ? claimRef(x.target) : argRef(x.target),
       targetRef: x.target_ref ? claimRef(x.target_ref) : undefined,
       note: x.note
     });

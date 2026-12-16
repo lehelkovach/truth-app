@@ -26,7 +26,7 @@ const ENUMS = {
 };
 
 // Fallacies the model may propose: the catalogue, less those the evaluators find themselves.
-export const PROPOSABLE_FALLACIES = Object.keys(FALLACIES).filter((k) => !['equivocation', 'unsupported_premise'].includes(k));
+export const PROPOSABLE_FALLACIES = Object.keys(FALLACIES).filter((k) => !['equivocation', 'unsupported_premise', 'circular_reasoning'].includes(k));
 
 const str = { type: 'string' };
 const nullable = { type: ['string', 'null'] };
@@ -38,7 +38,7 @@ export const EXTRACTION_SCHEMA = obj({
   terms: { type: 'array', items: obj({ key: str, word: str, definition: nullable }) },
   claims: { type: 'array', items: obj({ id: str, text: str, speaker: str, stated: { type: 'boolean' }, basis: { type: 'string', enum: ENUMS.basis }, modality: { type: 'string', enum: ENUMS.modality }, kind: { type: 'string', enum: ENUMS.kind }, terms: { type: 'array', items: obj({ word: str, sense: str }) } }) },
   arguments: { type: 'array', items: obj({ id: str, premises: { type: 'array', items: str }, conclusion: str, scheme: { type: 'string', enum: ENUMS.scheme }, title: str }) },
-  attacks: { type: 'array', items: obj({ from: str, type: { type: 'string', enum: ENUMS.attack }, to: str, at: nullable, note: str }) },
+  attacks: { type: 'array', items: obj({ from: { type: 'string', description: 'the attacking argument id, or a claim id when the objection is a single claim' }, type: { type: 'string', enum: ENUMS.attack }, to: str, at: nullable, note: str }) },
   fallacies: { type: 'array', items: obj({ argument: str, code: { type: 'string', enum: PROPOSABLE_FALLACIES }, severity: { type: 'string', enum: ['fatal', 'weakens'] }, quote: str, why: str }) }
 });
 
@@ -50,7 +50,7 @@ Unstated premises: speakers often leave out a premise their inference needs ("So
 
 Arguments (ids A1, A2, ...): premises and conclusion are claim ids, as the speaker presents the inference. scheme is how the speaker offers it: deductive when the conclusion is meant to follow necessarily, inductive for samples, proportions and generalizations, abductive for an inference to the best explanation, analogical for a comparison.
 
-Attacks go from one argument to another: rebut when the attacker's conclusion contradicts the target's conclusion, undercut when it denies that the target's premises support its conclusion, undermine when it denies one of the target's premises (at is that premise's claim id; otherwise at is null).
+Attacks: from is the attacker and to is what it attacks. Either may be an argument id or a claim id: when a speaker objects with a single claim and gives no reasons for it ("the trial excluded everyone over sixty"), the attack comes from that claim id; do not build an argument around a bare objection. A reply to an objection attacks the objection (an argument or a claim id). When two speakers deny each other, record an attack in each direction. rebut when the attacker contradicts the target's conclusion (or the target claim), undercut when it denies that the target's premises support its conclusion (or, against an objection, grants the claim but denies that it tells against what it attacks), undermine when it denies one of the target argument's premises (at is that premise's claim id; otherwise at is null).
 
 Terms are senses of words. List only the words the dispute or an inference turns on. Each entry is one sense of one word: key (lowercase, e.g. "end-goal"), word (as it appears, lowercase, e.g. "end") and definition (the meaning it has where it is used: a speaker's own definition when one is given, otherwise a short neutral gloss of that meaning; null only if the meaning cannot be told). When a word is used in different senses in different claims, list each sense separately and give each claim the sense it actually has there, even when the speaker treats them as one: that is how an equivocation is found. Do not split senses that are the same.
 
@@ -190,9 +190,13 @@ export function checkProposal(raw, transcript) {
     c.completes = uses.map((a) => a.id);
   }
   const attacks = [];
+  const node = (id) => argIds.has(id) || claims.some((c) => c.id === id && !c.unstated);
+  // A claim that objects to something may be undercut ("true, but it does not show that").
+  const objects = (id) => (raw.attacks ?? []).some((y) => String(y.from) === id && !argIds.has(id));
   for (const x of raw.attacks ?? []) {
     const target = args.find((a) => a.id === String(x.to));
-    const ok = argIds.has(String(x.from)) && target && x.from !== x.to && ENUMS.attack.includes(x.type);
+    const onClaim = x.type === 'rebut' || (x.type === 'undercut' && objects(String(x.to)));
+    const ok = node(String(x.from)) && node(String(x.to)) && x.from !== x.to && ENUMS.attack.includes(x.type) && (target || onClaim);
     const at = x.type === 'undermine' ? (target?.premises.includes(String(x.at)) ? String(x.at) : null) : null;
     if (!ok || (x.type === 'undermine' && !at)) { rejected.push({ id: `attack:${x.from}>${x.to}`, kind: 'attack', reason: ok ? 'undermine_without_premise' : 'attacker_or_target_missing' }); continue; }
     attacks.push({ from: String(x.from), type: x.type, to: String(x.to), at, note: String(x.note ?? '').replace(/\s+/g, ' ').trim() });
@@ -227,7 +231,7 @@ function accepted(p, accept) {
   for (const a of args) for (const c of [...a.premises, a.conclusion]) claimIds.add(c);
   const claims = p.claims.filter((c) => claimIds.has(c.id));
   const used = new Set(claims.flatMap((c) => c.terms.map((t) => t.sense)));
-  return { claims, args, attacks: p.attacks.filter((x) => argIds.has(x.from) && argIds.has(x.to)), terms: p.terms.filter((t) => used.has(t.key)), fallacies: (p.fallacies ?? []).filter((f) => argIds.has(f.argument)) };
+  return { claims, args, attacks: p.attacks.filter((x) => [x.from, x.to].every((id) => argIds.has(id) || claimIds.has(id))), terms: p.terms.filter((t) => used.has(t.key)), fallacies: (p.fallacies ?? []).filter((f) => argIds.has(f.argument)) };
 }
 
 /** The proposal (or the accepted part of it) as composer text. */

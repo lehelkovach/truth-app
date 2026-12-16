@@ -27,7 +27,9 @@ One statement per line. Indented lines are properties of the statement above.
 | `C1 [certain, definition, risk]: text` | A claim. Brackets, any order: modality (speculative, possible, plausible, probable, certain), basis (evidence, definition, assumption, derived), kind (empirical, predictive, normative, definitional, conceptual), party id. Properties: `logic:`, `terms:`, `source: Title \| url`, `predicate: pred agent=key patient=key`, `notes:`. |
 | `A1 [deductive, risk]: C1, C2 => C3` | An argument. Brackets: scheme, party id. Properties: `title:`, `warrant:`, `source:`, `notes:`. |
 | `B1 undercuts A1: note` | An attack: `undercuts`, `rebuts`, `undermines … at <premise>`, `supports`, `qualifies`. |
+| `C7 rebuts A1: note` | An objection made with a bare claim: the attacker (or the target) may be a claim id. A claim in an attack is a node of the attack graph: it stands while nothing defeats it. Attacks may run both ways (a mutual rebuttal: both contested). An undercut of an objecting claim grants the claim and defeats only the objection. |
 | `fallacy A1 equivocation [inference, weakens, skeptic]: why` | A fallacy annotation from the catalogue (`truth fallacies`). |
+| `contest fallacy A1 equivocation [author]: why not` | A speaker denies a fallacy charge. The charge stays, marked contested: a contested fatal charge no longer rejects the step, which is shown as contested (yellow). |
 
 `terms:` is a comma list; a bare word resolves by exact label or alias, and
 `word=conceptKey` pins it. `logic:` uses concept keys as identifiers:

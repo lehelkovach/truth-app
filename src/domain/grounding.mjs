@@ -76,7 +76,7 @@ export function equivocations(snapshot, attackEdges = []) {
     if (!from || !to) continue;
     const senseOf = (arg) => {
       const m = new Map();
-      for (const id of [...arg.premiseRefs, arg.conclusionRef]) for (const [sym, t] of symbolMap(snapshot.units[id] ?? {})) if (t.status === 'resolved') m.set(sym, t.conceptRef);
+      for (const id of arg.kind === 'claim' ? [arg.id] : [...arg.premiseRefs, arg.conclusionRef]) for (const [sym, t] of symbolMap(snapshot.units[id] ?? {})) if (t.status === 'resolved') m.set(sym, t.conceptRef);
       return m;
     };
     const a = senseOf(from);

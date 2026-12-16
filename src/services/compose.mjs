@@ -62,6 +62,7 @@ export function parseComposer(text) {
   let attackN = 0;
   let sourceN = 0;
   const err = (line, message) => errors.push({ line, message });
+  const contests = [];
   const span = (id, line, start, end) => { spans[id] = { line, start, end }; };
   const partyOf = (tokens, line) => {
     const p = tokens.find((t) => partyIds.has(t));
@@ -132,6 +133,10 @@ export function parseComposer(text) {
       span(`concept:${key}`, line, 0, noComment.length);
       return;
     }
+    if ((m = /^contest\s+fallacy\s+([A-Za-z0-9_-]+)\s+([a-z_]+)(?:\s*\[([^\]]*)\])?\s*:\s*(.*)$/i.exec(s))) {
+      contests.push({ argument: m[1], name: m[2], by: partyOf(splitList(m[3]), line), text: m[4].trim(), line });
+      return;
+    }
     if ((m = /^fallacy\s+([A-Za-z0-9_-]+)\s+([a-z_]+)(?:\s*\[([^\]]*)\])?\s*:\s*(.*)$/i.exec(s))) {
       const opts = splitList(m[3]);
       const f = { argument: m[1], name: m[2], explanation: m[4].trim(), where: opts.find((o) => o === 'inference' || o === 'conclusion' || o.startsWith('premise:')) ?? 'inference', severity: opts.find((o) => ['fatal', 'weakens', 'note'].includes(o)) ?? 'weakens', by: partyOf(opts, line) };
@@ -168,6 +173,12 @@ export function parseComposer(text) {
     }
     err(line, `cannot parse "${s}"`);
   });
+  // A speaker denies a fallacy charge: the charge stays, marked contested.
+  for (const k of contests) {
+    const f = c.fallacies.find((x) => x.argument === k.argument && x.name === k.name);
+    if (f) f.contested = { by: k.by, text: k.text };
+    else err(k.line, `no ${k.name} charge on ${k.argument} to contest`);
+  }
   if (!c.parties.length) { c.parties.push({ id: 'author', name: 'Author' }); for (const p of c.propositions) p.party ??= 'author'; for (const a of c.arguments) a.party ??= 'author'; }
   else { for (const p of c.propositions) p.party ??= c.parties[0].id; for (const a of c.arguments) a.party ??= c.parties[0].id; }
   return { case: c, spans, errors };

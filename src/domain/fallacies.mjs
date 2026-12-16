@@ -44,6 +44,7 @@ const entries = [
   ['composition', 'ambiguity', 'Inferring that the whole has a property because its parts have it.', 'Does the property survive being combined (a team of good players, a wall of light bricks)?'],
   ['division', 'ambiguity', 'Inferring that the parts have a property because the whole has it.', 'Does the property belong to the whole only as a whole?'],
   ['whataboutism', 'relevance', 'Answering a charge by pointing to a different wrong by the other side.', 'If the other wrong is real, does it make the first charge false?'],
+  ['circular_reasoning', 'presumption', 'A chain of support that returns to its own starting claim, so the claim ends up supporting itself.', 'Follow each premise back to what supports it: do you reach the conclusion again?'],
   ['begging_the_question', 'presumption', 'A premise assumes, in other words, the conclusion it is meant to support.', 'Would anyone who doubts the conclusion accept the premise?'],
   ['false_equivalence', 'analogy', 'Treating two things as equal in the respect that matters when they differ greatly in it.', 'Name the respect being compared: are the two really alike in it, and in degree?'],
   ['moving_the_goalposts', 'presumption', 'Raising the standard of evidence after it has been met, so no evidence can count.', 'What evidence would have settled it, stated before it arrived?'],

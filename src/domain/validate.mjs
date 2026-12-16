@@ -148,8 +148,9 @@ export function snapshotInvariantProblems(snapshot) {
     else if (r.operator !== 'undermine') problems.push(`${id}: only undermine may target argument:*`);
     if (r.from === r.to) problems.push(`${id}: relation from a unit to itself`);
     if (['rebut', 'undercut', 'undermine', 'attacks'].includes(r.operator)) {
-      if (kindOf(r.from) !== 'argument') problems.push(`${id}: ${r.operator} must come from an argument (got ${kindOf(r.from)})`);
-      if (!wildcard && kindOf(r.to) !== 'argument') problems.push(`${id}: ${r.operator} must target an argument (got ${kindOf(r.to)})`);
+      // An objection may be a bare claim, and a claim may be answered directly.
+      if (!['argument', 'claim'].includes(kindOf(r.from))) problems.push(`${id}: ${r.operator} must come from an argument or a claim (got ${kindOf(r.from)})`);
+      if (!wildcard && !['argument', 'claim'].includes(kindOf(r.to))) problems.push(`${id}: ${r.operator} must target an argument or a claim (got ${kindOf(r.to)})`);
     }
     if (r.operator === 'undermine') {
       if (!r.targetRef) problems.push(`${id}: undermine must name the premise in targetRef`);

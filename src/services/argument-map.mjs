@@ -43,7 +43,8 @@ function inferenceVerdict(a, evaluation) {
 
 function inferenceState(v, label, scheme) {
   if (label === 'defeated') return 'red';
-  if (v.fallacies.some((f) => f.code === 'equivocation' || (f.source === 'annotated' && f.severity === 'fatal'))) return 'red';
+  if (v.fallacies.some((f) => f.code === 'equivocation' || f.code === 'circular_reasoning' || (f.source === 'annotated' && f.severity === 'fatal' && !f.contested))) return 'red';
+  if (v.fallacies.some((f) => f.contested)) return 'yellow';
   if (v.verdict === 'invalid') return scheme === 'deductive' || v.family === 'logic_ir' ? 'red' : 'yellow';
   if (label === 'contested') return 'yellow';
   if (['conditionally_valid', 'moderate', 'weak'].includes(v.verdict)) return 'yellow';
@@ -77,13 +78,17 @@ export function buildArgumentMap({ snapshot, evaluation, ksgIds = {} }) {
     const said = senses.map((s) => `"${s.definition ?? s.label}" in ${s.claims.map((c) => c.split(':')[1]).join(', ')}`).join(' but ');
     return { code: 'equivocation', name: 'Equivocation', source: 'detected', word: f.symbol, senses, message: `'${f.symbol}' means ${said}, so the premises do not connect.` };
   });
+  const circular = new Map((evaluation.findings ?? []).filter((f) => f.code === 'CIRCULAR' && f.argument).map((f) => [f.argument, `The support for ${f.claim.split(':')[1]} runs in a circle back to itself, so it gives no independent reason.`]));
+  // A claim said as an objection (or answered directly) is a node in the attack graph.
+  const objectionNodes = new Set((evaluation.edges ?? []).flatMap((e) => [e.from, e.to]).filter((id) => snapshot.units[id]?.kind === 'claim'));
   const nodes = [];
   for (const u of units) {
     if (u.kind === 'claim') {
       const standing = evaluation.claims?.[u.id] ?? (u.basis === 'derived' ? 'open' : 'established');
       nodes.push({
         id: u.id, kind: 'claim', ids: idsOf(u), label: u.text, modality: u.modality ?? null, basis: u.basis ?? null, claimKind: u.claimKind ?? null,
-        assumption: u.basis === 'assumption', unstated: u.unstated ?? null, unsupported: u.basis === 'derived' && !supported.has(u.id), thesis: u.id === thesis, standing,
+        assumption: u.basis === 'assumption', unstated: u.unstated ?? null,
+        objection: objectionNodes.has(u.id) ? WORD[evaluation.labels?.[u.id]] ?? null : null, unsupported: u.basis === 'derived' && !supported.has(u.id), thesis: u.id === thesis, standing,
         party: u.positionRef ?? null,
         sources: (u.sourceRefs ?? []).map((s) => snapshot.units[s]).filter(Boolean).map((s) => ({ id: s.id, title: s.title ?? s.text ?? s.id, url: s.url ?? null })),
         grounding: evaluation.grounding?.[u.id]?.state ?? 'none',
@@ -93,8 +98,9 @@ export function buildArgumentMap({ snapshot, evaluation, ksgIds = {} }) {
       const v = inferenceVerdict(u, evaluation);
       const shift = equivocationOf(u.id);
       if (shift.length) v.fallacies = [...v.fallacies, ...shift];
+      if (circular.has(u.id)) v.fallacies = [...v.fallacies, { code: 'circular_reasoning', name: 'Circular reasoning', source: 'detected', message: circular.get(u.id) }];
       const label = WORD[evaluation.labels?.[u.id]] ?? 'not evaluated';
-      const annotated = units.filter((x) => x.kind === 'annotation' && x.annotationType === 'fallacy' && x.targetRef === u.id).map((x) => ({ code: x.name, name: (FALLACIES[x.name]?.name ?? x.name).replace(/_/g, ' '), message: x.text ?? '', source: 'annotated', by: x.byRef ?? null, severity: x.severity ?? 'weakens', test: FALLACIES[x.name]?.test ?? null }));
+      const annotated = units.filter((x) => x.kind === 'annotation' && x.annotationType === 'fallacy' && x.targetRef === u.id).map((x) => ({ code: x.name, name: (FALLACIES[x.name]?.name ?? x.name).replace(/_/g, ' '), message: x.text ?? '', source: 'annotated', by: x.byRef ?? null, severity: x.severity ?? 'weakens', test: FALLACIES[x.name]?.test ?? null, ...(x.contested ? { contested: { by: x.contested.byRef ?? null, text: x.contested.text ?? '' } } : {}) }));
       const merged = mergeFallacies(v.fallacies, annotated);
       nodes.push({
         id: u.id, kind: 'inference', ids: idsOf(u), title: u.title ?? u.id, scheme: u.scheme ?? null, warrant: u.warrant ?? null, party: u.positionRef ?? null,
