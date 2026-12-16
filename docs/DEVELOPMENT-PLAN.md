@@ -75,7 +75,7 @@ rung at a time as these gates need it, shared with KnowShowGo's LS ladder.
 | **G11** Given what you accept | Tick the premises you accept and see the conclusions you are committed to, and which you would have to give up; the logic is the same for everyone, only the starting points differ; no winner is declared | `test/commitments.test.mjs` | after G10 |
 | **G12** AIF in and out | Import and export the Argument Interchange Format, so real annotated debate corpora (AIFdb) can be loaded as answer keys and other tools can read TruthApp maps; licences checked before any corpus is stored | `test/aif.test.mjs` | after G11 |
 | **Later** | Chess openings as branching arguments (an engine's evaluation as ground truth); a scientific model and its rivals, with the reasons one is the best explanation and citations as evidence objects | — | not yet scheduled |
-| **G8** Shareable | A public, read-only link to a mapped argument | — | after G9; needs the owner's word to publish |
+| **G8** Shareable | A public, read-only link to a mapped argument | — | after G9; needs the owner's word to publish. Step one done 2026-12-16: `truth flow case.truth --html out.html` writes one self-contained page (chart, map, who said what; nothing fetched) that opens from disk or on a phone; writing it publishes nothing (`test/standalone.test.mjs`) |
 
 ### What G3 stores (so the viewer can read KnowShowGo alone)
 

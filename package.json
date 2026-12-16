@@ -22,7 +22,7 @@
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "bench:extract": "node scripts/extract-benchmark.mjs --runs 3",
-    "lint": "node --check src/app.mjs && node --check src/cli.mjs && node --check src/services/extract.mjs && node --check src/services/score-extraction.mjs && node --check src/adapters/claude.mjs && node --check src/adapters/captions.mjs && node --check src/services/map-transcript.mjs && node --check scripts/serve.mjs && node --check scripts/extract-benchmark.mjs && node --check public/app.mjs && node --check public/flowchart.mjs && node --check scripts/ksg-contract-server.mjs && node --check scripts/ksg-live-smoke.mjs && node --check scripts/ksg-local-server.mjs",
+    "lint": "node --check src/app.mjs && node --check src/cli.mjs && node --check src/services/extract.mjs && node --check src/services/score-extraction.mjs && node --check src/adapters/claude.mjs && node --check src/adapters/captions.mjs && node --check src/services/map-transcript.mjs && node --check src/services/standalone.mjs && node --check scripts/serve.mjs && node --check scripts/extract-benchmark.mjs && node --check public/app.mjs && node --check public/flowchart.mjs && node --check scripts/ksg-contract-server.mjs && node --check scripts/ksg-live-smoke.mjs && node --check scripts/ksg-local-server.mjs",
     "check": "npm run lint && npm test",
     "ksg:smoke": "node scripts/ksg-live-smoke.mjs",
     "ksg:server": "node scripts/ksg-contract-server.mjs",

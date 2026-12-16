@@ -79,8 +79,8 @@ export function buildArgumentMap({ snapshot, evaluation, ksgIds = {} }) {
     return { code: 'equivocation', name: 'Equivocation', source: 'detected', word: f.symbol, senses, message: `'${f.symbol}' means ${said}, so the premises do not connect.` };
   });
   const circular = new Map((evaluation.findings ?? []).filter((f) => f.code === 'CIRCULAR' && f.argument).map((f) => [f.argument, `The support for ${f.claim.split(':')[1]} runs in a circle back to itself, so it gives no independent reason.`]));
-  // A claim said as an objection (or answered directly) is a node in the attack graph.
-  const objectionNodes = new Set((evaluation.edges ?? []).flatMap((e) => [e.from, e.to]).filter((id) => snapshot.units[id]?.kind === 'claim'));
+  // A claim said as an objection (it attacks something) is a node in the attack graph.
+  const objectionNodes = new Set((evaluation.edges ?? []).map((e) => e.from).filter((id) => snapshot.units[id]?.kind === 'claim'));
   const nodes = [];
   for (const u of units) {
     if (u.kind === 'claim') {

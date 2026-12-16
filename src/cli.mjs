@@ -21,6 +21,9 @@
  *                   a model proposes the reasoning (spends model budget); writes composer
  *                   text to edit and accept, and <out>.proposal.json with spans and what
  *                   was set aside. --proposal replays a saved raw answer without a model call
+ *   truth flow      <case.truth> --html out.html [--title T] [--transcript t.txt --proposal raw.json]
+ *                   one self-contained page: the flow chart, the map and (with the
+ *                   transcript and the model's saved answer) who said each claim
  *   truth bundle    <fixture-dir> --out public/data/<name>.json
  *   truth demo      <fixture-dir>
  */
@@ -232,6 +235,27 @@ const commands = {
     console.log(`wrote ${flags.out}: ${proposal.claims.length} claims, ${proposal.arguments.length} arguments, ${proposal.attacks.length} attacks proposed by ${proposal.model}`);
     for (const r of proposal.rejected) console.log(`  set aside ${r.id}: ${r.reason}${r.text ? ` ("${r.text}")` : ''}`);
     console.log(`nothing is judged yet: edit ${flags.out}, then run truth compose on it (or paste it in the composer) to accept it`);
+    return 0;
+  },
+
+  async flow({ positional, flags }) {
+    if (!positional[0] || !flags.html) { console.log('usage: truth flow <case.truth> --html out.html [--title T] [--transcript t.txt --proposal raw.json]'); return 1; }
+    const { renderStandalone } = await import('./services/standalone.mjs');
+    let said = [];
+    let model = null;
+    if (flags.transcript && flags.proposal) {
+      const { mapTranscript } = await import('./services/map-transcript.mjs');
+      const output = JSON.parse(readFileSync(flags.proposal, 'utf8'));
+      const m = await mapTranscript({ input: { text: readFileSync(flags.transcript, 'utf8') }, propose: async () => ({ output, model: flags.model ?? 'a model', usage: null }) });
+      said = m.claims;
+      model = m.model;
+    }
+    const text = readFileSync(positional[0], 'utf8');
+    const r = compose(text);
+    if (!r.ok) { for (const d of r.diagnostics.filter((x) => x.state === 'red')) console.log(`line ${d.line?.line ?? '?'}: ${d.message}`); return 1; }
+    const title = flags.title ?? /^issue\s*:\s*(.+)$/im.exec(text)?.[1]?.trim() ?? 'Argument map';
+    writeFileSync(flags.html, renderStandalone({ map: r.map, title, said, model, source: flags.source ?? null }));
+    console.log(`wrote ${flags.html}`);
     return 0;
   },
 
